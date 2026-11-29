@@ -10,15 +10,30 @@ def roots():
     return CFG["roots"]
 
 
+def narrative_prefixes():
+    """Каталоги наборов-таблиц (не файлы шаблона). См. narrative_sets в reqs.config.yaml."""
+    out = []
+    for item in CFG.get("narrative_sets") or []:
+        out.append(pathlib.Path(item).as_posix().strip("/"))
+    return out
+
+
+def is_narrative(path):
+    rel = path.relative_to(ROOT).as_posix()
+    return any(rel == prefix or rel.startswith(prefix + "/") for prefix in narrative_prefixes())
+
+
 def files(root=None):
-    """Все файлы требований (без README и без сгенерированных копий _catalog)."""
+    """Все файлы требований (без README, без _catalog и без наборов-таблиц)."""
     for base in roots():
         if root and base != root:
             continue
         d = ROOT / base
         if d.exists():
             yield from sorted(p for p in d.rglob("*.md")
-                              if p.name != "README.md" and GENERATED_DIR not in p.relative_to(ROOT).parts)
+                              if p.name != "README.md"
+                              and GENERATED_DIR not in p.relative_to(ROOT).parts
+                              and not is_narrative(p))
 
 
 def generated_files():

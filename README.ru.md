@@ -40,6 +40,10 @@ python3 -m pip install -r requirements-docs.txt && make site
 9. **Типовое один раз**: требование для класса решений лежит в каталоге, проект принимает, уточняет или исключает его с обоснованием.
 10. **Приоритет по MoSCoW** (M, S, C, W) в проекте; MUST, SHOULD и MAY в каталоге означают силу формулировки.
 
+## Наборы требований продуктов
+
+`requirements/linked-workspace/` — требования к продукту [linked-workspace](https://github.com/mess-systems/linked-workspace) таблицами по областям, по образцу редакции 2 skills-registry. Это не файлы шаблона: у них нет front matter. Каталог перечислен в `narrative_sets` в `reqs.config.yaml`, чтобы валидатор не читал его как отдельные требования. Текст на русском.
+
 ## Состав
 | Путь | Что |
 |---|---|
