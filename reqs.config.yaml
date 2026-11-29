@@ -32,7 +32,7 @@ contours: [corp, product]
 naming_standard:
   repo: https://github.com/mess-systems/naming-standard
   version: v2.7
-  commit: 2d688b7
+  commit: effe1f5
   capabilities:
     iam: [sso, directory, pki, spiffe, secrets, passwords, b2b]
     gov: [cmdb, archrepo, adr, policy, catalog, demo, audit]
@@ -41,7 +41,7 @@ naming_standard:
     net: [dns, mesh, ingress, egress, firewall]
     infra: [compute, storage, backup, k8s]
     sdlc: [git, ci, oci, packages, gitops, flags, hub-cache]
-    adlc: [registry, sandbox, evals]
+    adlc: [registry, sandbox, evals, skills, delivery]
     ai: [gateway, inference, stt, tts, ocr, llm-traces, kb, docs, guard, assistant]
     data: [warehouse, orchestrate, transform, ingest, data-catalog, bi, docstore, convert, sql, cache, objects]
     collab: [chat, wiki, intranet, video]
@@ -51,8 +51,6 @@ naming_standard:
     api: [gateway-api, portal-api]
     edge: [lb]
     device: [endpoint, vdi]
-  pending:
-    adlc: [skills, delivery]
 
 # Матрицы проверок blueprints: ссылки вида <папка>#M<n>. BLUEPRINTS=../blueprints включает сверку.
 blueprints:
