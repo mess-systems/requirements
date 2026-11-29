@@ -91,3 +91,9 @@ adr_pattern: "^ADR-[0-9]{3}$"
 
 # Выпуск каталога (тег catalog-vX.Y.Z после одобрения). Проект фиксирует его в adoption.yaml.
 catalog_release: 0.1.0
+
+# Наборы требований продукта таблицами по областям (образец: skills-registry, редакция 2).
+# Это не файлы шаблона: нет front matter, валидатор схемы их не разбирает.
+# Приватность текстов проверяется как у остальных Markdown в requirements/.
+narrative_sets:
+  - requirements/linked-workspace
