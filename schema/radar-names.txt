@@ -67,7 +67,6 @@ mem0|Mem0
 mikrotik|MikroTik
 mkdocs|MkDocs
 n8n|n8n
-netbird|NetBird
 netbox|NetBox
 nftables|nftables
 nix|Nix and NixOS
