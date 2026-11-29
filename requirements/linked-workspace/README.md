@@ -2,7 +2,7 @@
 
 Дата: 29.11.2026. Статус: черновик, редакция 1. Продукт: [linked-workspace от mess.systems](https://github.com/mess-systems/linked-workspace), репозиторий `mess-systems/linked-workspace`. Лицензия кода продукта — AGPL-3.0-only, документация продукта — CC BY 4.0. Тексты этого каталога входят в репозиторий [mess-systems/requirements](https://github.com/mess-systems/requirements) и распространяются по его CC BY 4.0.
 
-Образец формы: требования [skills-registry, редакция 2](https://github.com/mess-systems/skills-registry/blob/main/docs/requirements/skills-registry-requirements.ru.md) — идентификатор, формулировка, критерий приёмки, MoSCoW, фаза. Имена ресурсов, владельцы и коды окружений — по [стандарту именования mess.systems](https://github.com/mess-systems/naming-standard) и по связи пакета со стандартом в [docs/naming-standard.md](https://github.com/mess-systems/requirements/blob/main/docs/naming-standard.md). Где стандарт или шаблон пакета не покрывает этот набор, вопрос стоит в [open-questions.md](open-questions.md).
+Образец формы: требования [skills-registry, редакция 2](https://github.com/mess-systems/skills-registry/blob/main/docs/requirements/skills-registry-requirements.ru.md) — идентификатор, формулировка, критерий приёмки, MoSCoW, фаза. Имена ресурсов, владельцы и коды окружений — по [стандарту именования mess.systems](https://github.com/mess-systems/naming-standard) и по связи пакета со стандартом в [docs/naming-standard.md](https://github.com/mess-systems/requirements/blob/main/docs/naming-standard.md). Ответы на вопросы набора записаны в [open-questions.md](open-questions.md), все они решены 29.11.2026.
 
 Требования описывают, каким продукт должен быть. Текущий код их не задаёт. Код нужен только для [coverage.md](coverage.md): есть, частично, нет. Сверка с планом переработки — [refactor-divergences.md](refactor-divergences.md). Требования главнее плана.
 
@@ -24,7 +24,13 @@ linked-workspace — открытое рабочее место для опис�
 - `LW-NFR-<ОБЛАСТЬ>-NNN` — нефункциональное требование.
 - Область — короткий код из таблицы ниже. Номер трёхзначный, внутри области не переиспользуется.
 - Приоритет MoSCoW: Must, Should, Could, Won't. В этой редакции строк Won't нет: отказ от функции записан в «Вне границ». Буквы пакета `M`, `S`, `C`, `W` означают то же самое.
-- Фаза: `v0.1` — первая версия после переработки; `v0.2` — контур с внешними компонентами, MCP, аудит и доступность интерфейса; `v1.0` — каталоги, lineage, ревью как процесс, масштаб. Must поздней фазы не входит в v0.1. Состав v0.1 — [v0.1-scope.md](v0.1-scope.md).
+- Фаза: `v0.1` — первая версия после переработки; `v0.2` — wiki, отчёт качества, контур с внешними компонентами, MCP, аудит, доступность интерфейса и перенос набора в файлы шаблона; `v1.0` — каталог OpenMetadata, lineage, ревью как процесс, масштаб. Must поздней фазы не входит в v0.1. Состав v0.1 — [v0.1-scope.md](v0.1-scope.md).
+
+## После фиксации v0.1
+
+Пока состав v0.1 не зафиксирован, набор остаётся таблицами, а каталог перечислен в `narrative_sets`. После фиксации строки переносятся в файлы шаблона, прежний идентификатор пишется в `source`, и каталог удаляется из `narrative_sets`. Это [LW-NFR-TST-005](non-functional/tst.md).
+
+## Области
 
 | Код | Файл | О чём |
 |---|---|---|
@@ -61,12 +67,12 @@ linked-workspace — открытое рабочее место для опис�
 | [coverage.md](coverage.md) | статус в коде `main` на коммите `d4d53ed` |
 | [v0.1-scope.md](v0.1-scope.md) | Must фазы v0.1 |
 | [refactor-divergences.md](refactor-divergences.md) | расхождения с планом `refactor/v1-clean` |
-| [open-questions.md](open-questions.md) | вопросы к Павлу |
+| [open-questions.md](open-questions.md) | вопросы и решения от 29.11.2026 |
 
 ## Вне границ
 
 - Публичный сервис, который mess.systems хостит для чужих моделей. Публикация экземпляра — решение организации, не функция приложения. Способ публикации из ADR продукта (собственный NetBird Reverse Proxy) в этот набор не входит.
-- Встроенная многоарендность: одно развёртывание хранит данные одной границы организации. Вторая организация — второй экземпляр.
+- Встроенная многоарендность. Для v0.1 подтверждено: одна граница организации — один экземпляр. Вторая организация — второй экземпляр.
 - Встроенные Keycloak, Apache APISIX, agentgateway, Open Policy Agent, своя база паролей, свой поставщик моделей.
 - Второй формат модели, чтение прежней формы, миграция документов и поле версии формата.
 - Автоматическое применение изменений агента без человека.
@@ -97,7 +103,7 @@ linked-workspace — открытое рабочее место для опис�
 | CycloneDX, ECMA-424 | [cyclonedx.org/specification/overview](https://cyclonedx.org/specification/overview/) |
 | gitleaks | [github.com/gitleaks/gitleaks](https://github.com/gitleaks/gitleaks) |
 | публичный реестр npm | [docs.npmjs.com, registry](https://docs.npmjs.com/cli/v10/using-npm/registry) |
-| OpenLineage | [openlineage.io/docs](https://openlineage.io/docs/) |
+| OpenMetadata | [open-metadata.org](https://open-metadata.org/) |
 | OWASP LLM01 Prompt Injection | [genai.owasp.org](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) |
 | Bun | [bun.sh](https://bun.sh/) |
 
@@ -123,11 +129,11 @@ linked-workspace — открытое рабочее место для опис�
 | NFR-PERF | 4 | 2 | 2 | 0 |
 | NFR-OPS | 9 | 8 | 1 | 0 |
 | NFR-SEC | 8 | 6 | 2 | 0 |
-| NFR-TST | 4 | 3 | 1 | 0 |
-| **Итого** | **104** | **78** | **23** | **3** |
+| NFR-TST | 5 | 4 | 1 | 0 |
+| **Итого** | **105** | **79** | **23** | **3** |
 
 | Фаза | Требований |
 |---|---|
-| v0.1 | 51 |
-| v0.2 | 39 |
-| v1.0 | 14 |
+| v0.1 | 49 |
+| v0.2 | 43 |
+| v1.0 | 13 |

@@ -36,7 +36,7 @@ flowchart LR
 
 Приложение и четыре внешних компонента — отдельные сервисы. Браузер входит через Apache APISIX. Учётные записи — Keycloak (OIDC). Решения — Open Policy Agent. LLM и MCP — agentgateway. Приложение видит их через адаптеры и переменные, не через встроенные клиенты этих продуктов.
 
-Имена ресурсов развёртывания, когда они появятся, следуют стандарту: namespace `<product>-<env>`, образ `<registry>/<product>/<service>:<tag>`, метки `mess.systems/product`, `mess.systems/owner`, `mess.systems/env`. Код продукта и коды domain и service в каталоге ещё не зафиксированы (Q-1, Q-2). В критериях приёмки нет адреса, IP и пути к секрету. Коды окружений: `dev`, `tst`, `stg`, `prd`, для песочницы продукта ещё `sbx`. Владелец — группа `role-…`, не человек.
+Имена ресурсов развёртывания следуют стандарту. Код продукта — `linked-workspace`: namespace `linked-workspace-<env>`, образ `<registry>/linked-workspace/linked-workspace:<tag>`. Домен стандарта — `gov`, возможность — `archrepo`. `service.name` — `linked-workspace`. Метки: `mess.systems/product` = `linked-workspace`, `mess.systems/owner` = `team-architecture`, `mess.systems/env` — код окружения. `team-architecture` — нейтральное имя, не реальная группа доступа. В критериях приёмки нет адреса, IP и пути к секрету. Коды окружений: `dev`, `tst`, `stg`, `prd`, для песочницы продукта ещё `sbx`. Владелец — группа, не человек.
 
 ```mermaid
 flowchart LR

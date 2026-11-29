@@ -8,13 +8,13 @@
 - **частично** — сделана только часть приёмки, что именно сказано в комментарии;
 - **нет** — не начато.
 
-Сводка считает все 104 требования. Отдельно — только Must.
+Сводка считает все требования набора. Отдельно — только Must.
 
 | Срез | Всего | есть | частично | нет |
 |---|---|---|---|---|
-| Все требования | 104 | 23 | 37 | 44 |
-| Только Must | 78 | 20 | 34 | 24 |
-| Must фазы v0.1 | 51 | 20 | 25 | 6 |
+| Все требования | 105 | 23 | 37 | 45 |
+| Только Must | 79 | 20 | 34 | 25 |
+| Must фазы v0.1 | 49 | 19 | 24 | 6 |
 
 ## MDL
 
@@ -25,10 +25,10 @@
 | [LW-FR-MDL-003](functional/mdl.md) | v0.1 | Must | есть | packages/arch-core/src/schema/arch-project.ts | Проверки ссылок и тесты схемы есть. |
 | [LW-FR-MDL-004](functional/mdl.md) | v0.1 | Must | есть | packages/arch-core/src/schema/arch-project.ts | Дубликат идентификатора отвергается. |
 | [LW-FR-MDL-005](functional/mdl.md) | v0.1 | Must | есть | packages/arch-core/src/schema/compose-time-layers.ts | Дельты слоёв и тест сложения есть. |
-| [LW-FR-MDL-006](functional/mdl.md) | v0.1 | Must | частично | docs/ARCHJSON-LLM-PLAYBOOK.md | Текст для LLM есть. Опубликованной JSON Schema нет, в тексте остаётся поле версии. |
+| [LW-FR-MDL-006](functional/mdl.md) | v0.1 | Must | частично | docs/ARCHJSON-LLM-PLAYBOOK.md | Текст для LLM есть. Опубликованной JSON Schema с URI в `$schema` нет, в тексте остаётся поле версии. |
 | [LW-FR-MDL-007](functional/mdl.md) | v0.1 | Must | есть | packages/arch-cli | Команда validate:archjson возвращает ненулевой код на ошибке схемы. |
 | [LW-FR-MDL-008](functional/mdl.md) | v0.2 | Should | есть | packages/arch-core/src/schema/arch-types.ts | Не больше 100 непустых строковых ключей. |
-| [LW-FR-MDL-009](functional/mdl.md) | v0.1 | Must | нет | packages/arch-core/src/schema/arch-project.ts | Поле версии формата обязательно, ветки прежней формы в коде есть. |
+| [LW-FR-MDL-009](functional/mdl.md) | v0.1 | Must | нет | packages/arch-core/src/schema/arch-project.ts | Поле версии формата обязательно. URI ревизии в `$schema` нет. Ветки прежней формы в коде есть. |
 
 ## META
 
@@ -68,7 +68,7 @@
 
 | ID | Фаза | MoSCoW | Статус | Где | Комментарий |
 |---|---|---|---|---|---|
-| [LW-FR-REV-001](functional/rev.md) | v0.2 | Must | нет |  | Комментариев, привязанных к объекту модели, нет. |
+| [LW-FR-REV-001](functional/rev.md) | v0.2 | Must | нет |  | Отдельного файла комментариев рядом с моделью нет. |
 | [LW-FR-REV-002](functional/rev.md) | v0.1 | Must | частично | packages/arch-agent | Агент отдаёт предложение, человек его применяет. Общего diff для любого proposal нет. |
 | [LW-FR-REV-003](functional/rev.md) | v1.0 | Should | нет |  | Состояний ревью набора нет. |
 | [LW-FR-REV-004](functional/rev.md) | v0.2 | Should | нет |  | История сохранений в интерфейсе не показывается. |
@@ -89,8 +89,8 @@
 
 | ID | Фаза | MoSCoW | Статус | Где | Комментарий |
 |---|---|---|---|---|---|
-| [LW-FR-WIK-001](functional/wik.md) | v0.1 | Must | есть | apps/workspace/src/workspace/pages.ts | Страницы Markdown создаются, правятся и удаляются. |
-| [LW-FR-WIK-002](functional/wik.md) | v0.1 | Must | частично | apps/workspace/src/client/shell.ts | Ссылка на страницу открывает её. Ссылка на element показывает сообщение и не выделяет узел. |
+| [LW-FR-WIK-001](functional/wik.md) | v0.2 | Must | есть | apps/workspace/src/workspace/pages.ts | Страницы Markdown создаются, правятся и удаляются. |
+| [LW-FR-WIK-002](functional/wik.md) | v0.2 | Must | частично | apps/workspace/src/client/shell.ts | Ссылка на страницу открывает её. Ссылка на element показывает сообщение и не выделяет узел. |
 | [LW-FR-WIK-003](functional/wik.md) | v0.2 | Must | частично | apps/workspace/src/client/shell.ts | Предпросмотр страницы есть. Полнота разметки и вставки view не закрыта. |
 | [LW-FR-WIK-004](functional/wik.md) | v0.2 | Should | нет |  | Поиска по страницам и именам elements нет. |
 
@@ -136,9 +136,9 @@
 |---|---|---|---|---|---|
 | [LW-FR-DAT-001](functional/dat.md) | v0.1 | Must | частично | packages/arch-core/src/io/archjson.ts | Файл читается после записи. Кругового сравнения графа со слоем нет. |
 | [LW-FR-DAT-002](functional/dat.md) | v0.2 | Must | нет |  | История сохранений с автором и откатом не ведётся. |
-| [LW-FR-DAT-003](functional/dat.md) | v1.0 | Should | нет |  | Отчёта качества нет. |
+| [LW-FR-DAT-003](functional/dat.md) | v0.2 | Should | нет |  | Отчёта качества нет. |
 | [LW-FR-DAT-004](functional/dat.md) | v1.0 | Should | нет |  | Команды и экрана цепочки relations нет. |
-| [LW-FR-DAT-005](functional/dat.md) | v1.0 | Should | нет |  | Выгрузки в каталог нет. |
+| [LW-FR-DAT-005](functional/dat.md) | v1.0 | Should | нет |  | Адаптера OpenMetadata нет. |
 | [LW-FR-DAT-006](functional/dat.md) | v1.0 | Could | нет |  | Ключ внешнего набора в выгрузке lineage не определён. |
 | [LW-FR-DAT-007](functional/dat.md) | v0.1 | Must | есть | packages/arch-import/src/compose-to-archjson.ts | Импорт compose даёт документ схемы и покрыт тестом. |
 | [LW-FR-DAT-008](functional/dat.md) | v0.1 | Must | частично | apps/workspace/src/workspace/hydrate.ts | Автосохранение пишет файлы. Теста удаления кэша сессии нет. |
@@ -147,7 +147,7 @@
 
 | ID | Фаза | MoSCoW | Статус | Где | Комментарий |
 |---|---|---|---|---|---|
-| [LW-FR-I18N-001](functional/i18n.md) | v0.2 | Must | нет |  | Каталогов строк EN, RU и zh нет. |
+| [LW-FR-I18N-001](functional/i18n.md) | v0.2 | Must | нет |  | Каталогов строк EN, RU и zh-CN нет. |
 | [LW-FR-I18N-002](functional/i18n.md) | v0.1 | Must | частично |  | Поля модели ничем не переводятся. Переключателя языка и теста неизменности файла нет. |
 | [LW-FR-I18N-003](functional/i18n.md) | v0.1 | Must | частично |  | Смена языка не реализована, поэтому файл из-за неё не переписывается. Проверки нет. |
 
@@ -203,4 +203,5 @@
 | [LW-NFR-TST-001](non-functional/tst.md) | v0.1 | Must | нет |  | Идентификаторы этого набора в тестах продукта не встречаются. |
 | [LW-NFR-TST-002](non-functional/tst.md) | v0.1 | Must | частично | tools/fixtures | Фикстуры моделей есть. Тройки «минимальный, битая ссылка, чужая форма» как приёмки нет. |
 | [LW-NFR-TST-003](non-functional/tst.md) | v0.2 | Must | нет | apps/workspace/src/main.ts | Теста маршрутов на временном порту нет. |
-| [LW-NFR-TST-004](non-functional/tst.md) | v1.0 | Should | есть |  | Пока Q-3 открыт, маркер OpenFastTrace не требуется. В коде маркеров нет, и это совпадает с текущей приёмкой. |
+| [LW-NFR-TST-004](non-functional/tst.md) | v1.0 | Should | есть |  | Пока перенос в файлы шаблона не сделан, маркер OpenFastTrace не требуется. В коде маркеров нет, и это совпадает с текущей приёмкой. |
+| [LW-NFR-TST-005](non-functional/tst.md) | v0.2 | Must | нет |  | Каталог набора всё ещё в narrative_sets. Перенос строк в файлы шаблона не начат. |
