@@ -32,9 +32,9 @@ contours: [corp, product]
 naming_standard:
   repo: https://github.com/mess-systems/naming-standard
   version: v2.7
-  commit: effe1f5
+  commit: 3cc6fdd
   capabilities:
-    iam: [sso, directory, pki, spiffe, secrets, passwords, b2b]
+    iam: [sso, directory, pki, spiffe, secrets, passwords, b2b, authz]
     gov: [cmdb, archrepo, adr, policy, catalog, demo, audit]
     sec: [siem, vuln, ids, scan]
     obs: [dashboards, metrics, logs, traces, alerts]

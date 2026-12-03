@@ -1,0 +1,51 @@
+id: iam-access-management
+kind: class
+title: Управление доступами
+version: 0.1.0
+status: draft
+owner: role-security-engineers
+blueprint: iam-access-management
+blueprint_status: draft
+description: >-
+  Профиль типовой архитектуры iam-access-management: жизненный цикл учётных записей, привилегированный и
+  аварийный доступ, пересмотр прав, аутентификация и устройства, нагрузки и секреты, внешние пользователи
+  и подрядчики. Включает сквозной набор ent-baseline и добавляет требования из разделов 5 и 10.2 blueprint.
+  Источник формулировок: сам blueprint и его справочник.
+includes: [ent-baseline@0.1]
+items:
+  - {id: T-IAM-009, stage: 2}
+  - {id: T-IAM-010, stage: 1}
+  - {id: T-IAM-011, stage: 2}
+  - {id: T-IAM-012, stage: 1}
+  - {id: T-IAM-013, stage: 2}
+  - {id: T-IAM-014, stage: 1}
+  - {id: T-IAM-015, stage: 2}
+  - {id: T-IAM-016, stage: 1}
+  - {id: T-IAM-017, stage: 2}
+  - {id: T-IAM-018, stage: 1}
+  - {id: T-IAM-019, stage: 1}
+  - {id: T-IAM-020, stage: 1}
+  - {id: T-IAM-021, stage: 1}
+  - {id: T-IAM-022, stage: 1}
+  - {id: T-IAM-023, stage: 1}
+  - {id: T-IAM-024, stage: 3}
+  - {id: T-IAM-025, stage: 2}
+  - {id: T-IAM-026, stage: 2}
+  - {id: T-IAM-027, stage: 1}
+  - {id: T-IAM-028, stage: 1}
+  - {id: T-IAM-029, stage: 2}
+  - {id: T-IAM-030, stage: 1}
+  - {id: T-IAM-031, stage: 2}
+  - {id: T-DEVICE-001, stage: 2}
+  - {id: T-IAM-032, stage: 1}
+  - {id: T-IAM-033, stage: 1}
+  - {id: T-IAM-034, stage: 1}
+  - {id: T-IAM-035, stage: 1}
+  - {id: T-SEC-002, stage: 2}
+  - {id: T-SEC-003, stage: 2}
+backlog:
+  - {source: "blueprint iam-access-management, раздел 2.2", note: "переход к целевому этапу: запись содержимого привилегированных сессий, нужна карточка радара для продукта класса PAM"}
+  - {source: "blueprint iam-access-management, справочник, раздел 7.5", note: "ограничение kubectl exec только в свой под: ждёт решения по открытым вопросам о точности ограничения"}
+  - {source: "blueprint iam-access-management, справочник, раздел 5.2", note: "условный доступ по риску входа и месту: формулировка после выбора продукта"}
+  - {source: "blueprint iam-access-management, раздел 10.1", note: "изменения прав как код через GitOps: домен sdlc, код gitops, отдельное типовое требование"}
+  - {source: "blueprint iam-access-management, справочник, раздел 7.7", note: "защита основной ветки: повторное согласование после новых изменений, архивирование неиспользуемых репозиториев; домен sdlc, код git"}

@@ -606,6 +606,45 @@
     "path": "catalog/ai/T-AI-006.md"
   },
   {
+    "id": "T-DEVICE-001",
+    "title": "Допуск к корпоративным данным по состоянию устройства",
+    "type": "DEVICE",
+    "scope": "device",
+    "capability": "endpoint",
+    "status": "proposed",
+    "version": 1,
+    "owner": "role-security-engineers",
+    "level": "SHOULD",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "params": {
+      "screen_lock_minutes": {
+        "type": "integer",
+        "default": 15,
+        "unit": "мин",
+        "description": "предел бездействия до блокировки экрана"
+      }
+    },
+    "source": [
+      "Типовая архитектура iam-access-management, раздел 6",
+      "Справочник, разделы 5.4-5.7"
+    ],
+    "basis": [
+      "nist-800-207"
+    ],
+    "checks": [
+      "iam-access-management#M24"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/device/T-DEVICE-001.md"
+  },
+  {
     "id": "T-GOV-001",
     "title": "Журнал аудита действий пользователей и агентов",
     "type": "GOV",
@@ -921,6 +960,1071 @@
     "path": "catalog/iam/T-IAM-008.md"
   },
   {
+    "id": "T-IAM-009",
+    "title": "Реестр сервисных и технических учётных записей с владельцем",
+    "type": "IAM",
+    "scope": "iam",
+    "capability": "directory",
+    "status": "proposed",
+    "version": 1,
+    "owner": "role-security-engineers",
+    "level": "MUST",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "params": {
+      "registry_review_days": {
+        "type": "integer",
+        "default": 180,
+        "unit": "дн",
+        "description": "максимальный интервал пересмотра записей реестра"
+      },
+      "inactive_days": {
+        "type": "integer",
+        "default": 90,
+        "unit": "дн",
+        "description": "срок без входов, после которого запись попадает в отчёт"
+      }
+    },
+    "source": [
+      "Типовая архитектура iam-access-management, раздел 5.1, пункт 1",
+      "Справочник, разделы 2.4, 2.5, 10.4"
+    ],
+    "basis": [
+      "nist-800-53r5",
+      "cis-controls-v8-1"
+    ],
+    "checks": [
+      "iam-access-management#M14"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/iam/T-IAM-009.md"
+  },
+  {
+    "id": "T-IAM-010",
+    "title": "Отдельная административная учётная запись для привилегированных действий",
+    "type": "IAM",
+    "scope": "iam",
+    "capability": "directory",
+    "status": "proposed",
+    "version": 1,
+    "owner": "role-security-engineers",
+    "level": "MUST",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "source": [
+      "Типовая архитектура iam-access-management, раздел 5.1, пункт 1",
+      "Справочник, раздел 2.3"
+    ],
+    "basis": [
+      "nist-800-53r5",
+      "iso-27001-2022"
+    ],
+    "checks": [
+      "iam-access-management#M4"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/iam/T-IAM-010.md"
+  },
+  {
+    "id": "T-IAM-011",
+    "title": "Привилегированный доступ на ограниченное время и с основанием",
+    "type": "IAM",
+    "scope": "iam",
+    "capability": "authz",
+    "status": "proposed",
+    "version": 1,
+    "owner": "role-security-engineers",
+    "level": "MUST",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "params": {
+      "jit_max_hours": {
+        "type": "integer",
+        "default": 8,
+        "unit": "ч",
+        "description": "максимальный срок одной выдачи привилегированного доступа"
+      }
+    },
+    "source": [
+      "Типовая архитектура iam-access-management, раздел 5.1, пункт 2",
+      "Справочник, разделы 2.3, 4.5"
+    ],
+    "basis": [
+      "nist-800-53r5",
+      "cis-controls-v8-1"
+    ],
+    "checks": [
+      "iam-access-management#M5",
+      "iam-access-management#M6"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/iam/T-IAM-011.md"
+  },
+  {
+    "id": "T-IAM-012",
+    "title": "Аварийная учётная запись: запечатанный секрет, оповещение, смена после использования",
+    "type": "IAM",
+    "scope": "iam",
+    "capability": "authz",
+    "status": "proposed",
+    "version": 1,
+    "owner": "role-security-engineers",
+    "level": "MUST",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "params": {
+      "alert_minutes": {
+        "type": "integer",
+        "default": 5,
+        "unit": "мин",
+        "description": "срок оповещения об использовании аварийной записи"
+      },
+      "review_days": {
+        "type": "integer",
+        "default": 2,
+        "unit": "раб. дн",
+        "description": "срок разбора использования"
+      }
+    },
+    "source": [
+      "Типовая архитектура iam-access-management, раздел 5.1, пункт 2",
+      "Справочник, разделы 2.3, 4.6, 10.5"
+    ],
+    "basis": [
+      "nist-800-53r5"
+    ],
+    "checks": [
+      "iam-access-management#M7"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [
+        "T-IAM-002"
+      ],
+      "verified_by": []
+    },
+    "path": "catalog/iam/T-IAM-012.md"
+  },
+  {
+    "id": "T-IAM-013",
+    "title": "Проверка конфликтов обязанностей при выдаче прав",
+    "type": "IAM",
+    "scope": "iam",
+    "capability": "authz",
+    "status": "proposed",
+    "version": 1,
+    "owner": "role-security-engineers",
+    "level": "SHOULD",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "source": [
+      "Типовая архитектура iam-access-management, раздел 5.1, пункт 8",
+      "Справочник, раздел 3.4"
+    ],
+    "basis": [
+      "nist-800-53r5",
+      "iso-27001-2022"
+    ],
+    "checks": [
+      "iam-access-management#M8"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/iam/T-IAM-013.md"
+  },
+  {
+    "id": "T-IAM-014",
+    "title": "Периодический пересмотр прав доступа",
+    "type": "IAM",
+    "scope": "iam",
+    "capability": "authz",
+    "status": "proposed",
+    "version": 1,
+    "owner": "role-security-engineers",
+    "level": "MUST",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "params": {
+      "privileged_review_days": {
+        "type": "integer",
+        "default": 90,
+        "unit": "дн",
+        "description": "интервал пересмотра привилегированных и внешних учётных записей"
+      },
+      "general_review_days": {
+        "type": "integer",
+        "default": 365,
+        "unit": "дн",
+        "description": "интервал пересмотра базовых и должностных ролей"
+      },
+      "review_response_days": {
+        "type": "integer",
+        "default": 10,
+        "unit": "раб. дн",
+        "description": "срок ответа ревьюера в цикле"
+      }
+    },
+    "source": [
+      "Типовая архитектура iam-access-management, раздел 5.1, пункт 8",
+      "Справочник, разделы 4.4, 10.3"
+    ],
+    "basis": [
+      "nist-800-53r5",
+      "cis-controls-v8-1",
+      "iso-27001-2022"
+    ],
+    "checks": [
+      "iam-access-management#M10"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/iam/T-IAM-014.md"
+  },
+  {
+    "id": "T-IAM-015",
+    "title": "Отзыв прежних ролей при переводе сотрудника",
+    "type": "IAM",
+    "scope": "iam",
+    "capability": "directory",
+    "status": "proposed",
+    "version": 1,
+    "owner": "role-security-engineers",
+    "level": "MUST",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "params": {
+      "transition_days": {
+        "type": "integer",
+        "default": 14,
+        "unit": "дн",
+        "description": "переходное окно для прежних ролей"
+      }
+    },
+    "source": [
+      "Типовая архитектура iam-access-management, раздел 5.1, пункт 6",
+      "Справочник, раздел 4.3"
+    ],
+    "basis": [
+      "nist-800-53r5"
+    ],
+    "checks": [
+      "iam-access-management#M11"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/iam/T-IAM-015.md"
+  },
+  {
+    "id": "T-IAM-016",
+    "title": "Блокировка доступа при увольнении и окончании договора",
+    "type": "IAM",
+    "scope": "iam",
+    "capability": "directory",
+    "status": "proposed",
+    "version": 1,
+    "owner": "role-security-engineers",
+    "level": "MUST",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "params": {
+      "privileged_revoke_days": {
+        "type": "integer",
+        "default": 1,
+        "unit": "раб. дн",
+        "description": "срок отзыва привилегированных ролей и ключей"
+      },
+      "ownership_transfer_days": {
+        "type": "integer",
+        "default": 3,
+        "unit": "раб. дн",
+        "description": "срок передачи владения"
+      }
+    },
+    "source": [
+      "Типовая архитектура iam-access-management, раздел 5.1, пункт 6",
+      "Справочник, раздел 4.3, 10.6"
+    ],
+    "basis": [
+      "nist-800-53r5",
+      "cis-controls-v8-1"
+    ],
+    "checks": [
+      "iam-access-management#M12"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/iam/T-IAM-016.md"
+  },
+  {
+    "id": "T-IAM-017",
+    "title": "Автоматическая блокировка неиспользуемых учётных записей",
+    "type": "IAM",
+    "scope": "iam",
+    "capability": "directory",
+    "status": "proposed",
+    "version": 1,
+    "owner": "role-security-engineers",
+    "level": "SHOULD",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "params": {
+      "inactive_days": {
+        "type": "integer",
+        "default": 90,
+        "unit": "дн",
+        "description": "срок без входов до блокировки"
+      }
+    },
+    "source": [
+      "Типовая архитектура iam-access-management, раздел 5.1, пункт 7",
+      "Справочник, разделы 2.5, 4.4"
+    ],
+    "basis": [
+      "cis-controls-v8-1",
+      "nist-800-53r5"
+    ],
+    "checks": [
+      "iam-access-management#M13"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/iam/T-IAM-017.md"
+  },
+  {
+    "id": "T-IAM-018",
+    "title": "Фишингоустойчивый второй фактор для привилегированных и внешних пользователей",
+    "type": "IAM",
+    "scope": "iam",
+    "capability": "sso",
+    "status": "proposed",
+    "version": 1,
+    "owner": "role-security-engineers",
+    "level": "MUST",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "source": [
+      "Типовая архитектура iam-access-management, раздел 5.1, пункт 3",
+      "Справочник, раздел 5.3"
+    ],
+    "basis": [
+      "nist-800-63b"
+    ],
+    "checks": [
+      "iam-access-management#M2"
+    ],
+    "realizations": [
+      "webauthn"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [
+        "T-IAM-002"
+      ],
+      "verified_by": []
+    },
+    "path": "catalog/iam/T-IAM-018.md"
+  },
+  {
+    "id": "T-IAM-019",
+    "title": "Запрет SMS и голосовых вызовов как фактора аутентификации",
+    "type": "IAM",
+    "scope": "iam",
+    "capability": "sso",
+    "status": "proposed",
+    "version": 1,
+    "owner": "role-security-engineers",
+    "level": "SHOULD",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "params": {
+      "migration_days": {
+        "type": "integer",
+        "default": 30,
+        "unit": "дн",
+        "description": "срок перевода существующих регистраций"
+      }
+    },
+    "source": [
+      "Типовая архитектура iam-access-management, раздел 5.1, пункт 3",
+      "Справочник, раздел 5.3"
+    ],
+    "basis": [
+      "nist-800-63b"
+    ],
+    "checks": [
+      "iam-access-management#M3"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/iam/T-IAM-019.md"
+  },
+  {
+    "id": "T-IAM-020",
+    "title": "Регистрация и восстановление аутентификаторов без ослабления защиты",
+    "type": "IAM",
+    "scope": "iam",
+    "capability": "sso",
+    "status": "proposed",
+    "version": 1,
+    "owner": "role-security-engineers",
+    "level": "SHOULD",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "source": [
+      "Типовая архитектура iam-access-management, раздел 5.2",
+      "Справочник, раздел 5.3"
+    ],
+    "basis": [
+      "nist-800-63b"
+    ],
+    "checks": [
+      "iam-access-management#M16",
+      "iam-access-management#M27"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/iam/T-IAM-020.md"
+  },
+  {
+    "id": "T-IAM-021",
+    "title": "Отзыв утерянного аутентификатора в заданный срок",
+    "type": "IAM",
+    "scope": "iam",
+    "capability": "sso",
+    "status": "proposed",
+    "version": 1,
+    "owner": "role-security-engineers",
+    "level": "MUST",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "params": {
+      "lost_revoke_hours": {
+        "type": "integer",
+        "default": 1,
+        "unit": "ч",
+        "description": "срок отзыва утерянного аутентификатора"
+      }
+    },
+    "source": [
+      "Типовая архитектура iam-access-management, раздел 5.1, пункт 4",
+      "Справочник, раздел 5.3"
+    ],
+    "basis": [
+      "nist-800-63b"
+    ],
+    "checks": [
+      "iam-access-management#M16"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/iam/T-IAM-021.md"
+  },
+  {
+    "id": "T-IAM-022",
+    "title": "Верхний предел срока жизни сессий и токенов",
+    "type": "IAM",
+    "scope": "iam",
+    "capability": "sso",
+    "status": "proposed",
+    "version": 1,
+    "owner": "role-security-engineers",
+    "level": "MUST",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "params": {
+      "idle_minutes": {
+        "type": "integer",
+        "default": 15,
+        "unit": "мин",
+        "description": "предел бездействия до блокировки сессии"
+      },
+      "session_hours": {
+        "type": "integer",
+        "default": 8,
+        "unit": "ч",
+        "description": "предел веб-сессии сотрудника"
+      },
+      "reauth_hours": {
+        "type": "integer",
+        "default": 24,
+        "unit": "ч",
+        "description": "предел до повторной аутентификации"
+      },
+      "privileged_session_hours": {
+        "type": "integer",
+        "default": 4,
+        "unit": "ч",
+        "description": "предел привилегированной сессии"
+      }
+    },
+    "source": [
+      "Типовая архитектура iam-access-management, раздел 5.1, пункт 5",
+      "Справочник, раздел 6.5"
+    ],
+    "basis": [
+      "nist-800-63b"
+    ],
+    "checks": [
+      "iam-access-management#M15"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/iam/T-IAM-022.md"
+  },
+  {
+    "id": "T-IAM-023",
+    "title": "Требования к паролям там, где пароли остаются",
+    "type": "IAM",
+    "scope": "iam",
+    "capability": "passwords",
+    "status": "proposed",
+    "version": 1,
+    "owner": "role-security-engineers",
+    "level": "SHOULD",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "params": {
+      "min_length": {
+        "type": "integer",
+        "default": 15,
+        "unit": "симв.",
+        "description": "минимальная длина одиночного пароля"
+      }
+    },
+    "source": [
+      "Типовая архитектура iam-access-management, раздел 5.2",
+      "Справочник, раздел 5.3"
+    ],
+    "basis": [
+      "nist-800-63b"
+    ],
+    "checks": [
+      "iam-access-management#M17"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/iam/T-IAM-023.md"
+  },
+  {
+    "id": "T-IAM-024",
+    "title": "Идентичность нагрузки вместо статического пароля",
+    "type": "IAM",
+    "scope": "iam",
+    "capability": "spiffe",
+    "status": "proposed",
+    "version": 1,
+    "owner": "role-security-engineers",
+    "level": "SHOULD",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "params": {
+      "identity_minutes": {
+        "type": "integer",
+        "default": 60,
+        "unit": "мин",
+        "description": "максимальный срок жизни идентичности нагрузки"
+      }
+    },
+    "source": [
+      "Типовая архитектура iam-access-management, раздел 5.3",
+      "Справочник, раздел 2.4",
+      "Стандарт именования, соглашения об идентичностях, раздел 8"
+    ],
+    "basis": [
+      "spiffe-id",
+      "nist-800-207"
+    ],
+    "checks": [
+      "iam-access-management#M18"
+    ],
+    "realizations": [
+      "spiffe",
+      "spire"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/iam/T-IAM-024.md"
+  },
+  {
+    "id": "T-IAM-025",
+    "title": "Краткоживущие токены автоматизации с привязкой к источнику",
+    "type": "IAM",
+    "scope": "iam",
+    "capability": "secrets",
+    "status": "proposed",
+    "version": 1,
+    "owner": "role-security-engineers",
+    "level": "MUST",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "params": {
+      "token_minutes": {
+        "type": "integer",
+        "default": 15,
+        "unit": "мин",
+        "description": "предел срока токена автоматизации"
+      }
+    },
+    "source": [
+      "Типовая архитектура iam-access-management, раздел 5.3",
+      "Справочник, разделы 2.4, 6.5"
+    ],
+    "basis": [
+      "nist-800-53r5"
+    ],
+    "checks": [
+      "iam-access-management#M19"
+    ],
+    "realizations": [
+      "openbao"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [
+        "T-IAM-008"
+      ],
+      "verified_by": []
+    },
+    "path": "catalog/iam/T-IAM-025.md"
+  },
+  {
+    "id": "T-IAM-026",
+    "title": "Ротация секретов при уходе владельца и по расписанию",
+    "type": "IAM",
+    "scope": "iam",
+    "capability": "secrets",
+    "status": "proposed",
+    "version": 1,
+    "owner": "role-security-engineers",
+    "level": "MUST",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "params": {
+      "rotate_after_leave_days": {
+        "type": "integer",
+        "default": 3,
+        "unit": "раб. дн",
+        "description": "срок ротации после ухода владельца"
+      },
+      "rotation_days": {
+        "type": "integer",
+        "default": 365,
+        "unit": "дн",
+        "description": "интервал плановой ротации"
+      },
+      "leak_rotation_hours": {
+        "type": "integer",
+        "default": 1,
+        "unit": "ч",
+        "description": "срок ротации утёкшего секрета"
+      }
+    },
+    "source": [
+      "Типовая архитектура iam-access-management, раздел 5.1, пункт 9",
+      "Справочник, раздел 6.3"
+    ],
+    "basis": [
+      "nist-800-53r5"
+    ],
+    "checks": [
+      "iam-access-management#M21"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/iam/T-IAM-026.md"
+  },
+  {
+    "id": "T-IAM-027",
+    "title": "Секреты не попадают в репозитории и образы",
+    "type": "IAM",
+    "scope": "iam",
+    "capability": "secrets",
+    "status": "proposed",
+    "version": 1,
+    "owner": "role-security-engineers",
+    "level": "MUST",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "source": [
+      "Типовая архитектура iam-access-management, раздел 5.4",
+      "Справочник, разделы 2.4, 6.2"
+    ],
+    "basis": [
+      "nist-800-53r5"
+    ],
+    "checks": [
+      "iam-access-management#M20"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/iam/T-IAM-027.md"
+  },
+  {
+    "id": "T-IAM-028",
+    "title": "Именная внешняя учётная запись с датой окончания",
+    "type": "IAM",
+    "scope": "iam",
+    "capability": "b2b",
+    "status": "proposed",
+    "version": 1,
+    "owner": "role-security-engineers",
+    "level": "MUST",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "source": [
+      "Типовая архитектура iam-access-management, раздел 5.1, пункт 10",
+      "Справочник, раздел 2.6"
+    ],
+    "basis": [
+      "nist-800-53r5",
+      "iso-27001-2022"
+    ],
+    "checks": [
+      "iam-access-management#M22"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [
+        "T-IAM-014"
+      ],
+      "verified_by": []
+    },
+    "path": "catalog/iam/T-IAM-028.md"
+  },
+  {
+    "id": "T-IAM-029",
+    "title": "Доступ подрядчика к продуктивной среде только через контролируемый канал",
+    "type": "IAM",
+    "scope": "iam",
+    "capability": "b2b",
+    "status": "proposed",
+    "version": 1,
+    "owner": "role-security-engineers",
+    "level": "MUST",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "params": {
+      "emergency_hours": {
+        "type": "integer",
+        "default": 2,
+        "unit": "ч",
+        "description": "максимальный срок аварийного доступа подрядчика"
+      }
+    },
+    "source": [
+      "Типовая архитектура iam-access-management, раздел 5.1, пункт 10",
+      "Справочник, раздел 7"
+    ],
+    "basis": [
+      "nist-800-53r5"
+    ],
+    "checks": [
+      "iam-access-management#M23"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [
+        "T-IAM-028"
+      ],
+      "verified_by": []
+    },
+    "path": "catalog/iam/T-IAM-029.md"
+  },
+  {
+    "id": "T-IAM-030",
+    "title": "Заявка на доступ с основанием, владельцем и сроком",
+    "type": "IAM",
+    "scope": "iam",
+    "capability": "authz",
+    "status": "proposed",
+    "version": 1,
+    "owner": "role-security-engineers",
+    "level": "MUST",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "source": [
+      "Типовая архитектура iam-access-management, раздел 5.1, пункт 8",
+      "Справочник, разделы 4.2, 10.1"
+    ],
+    "basis": [
+      "nist-800-53r5",
+      "iso-27001-2022"
+    ],
+    "checks": [
+      "iam-access-management#M9"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/iam/T-IAM-030.md"
+  },
+  {
+    "id": "T-IAM-031",
+    "title": "Паспорт роли с владельцем и периодом пересмотра",
+    "type": "IAM",
+    "scope": "iam",
+    "capability": "authz",
+    "status": "proposed",
+    "version": 1,
+    "owner": "role-security-engineers",
+    "level": "SHOULD",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "params": {
+      "passport_review_days": {
+        "type": "integer",
+        "default": 365,
+        "unit": "дн",
+        "description": "интервал пересмотра паспорта роли"
+      }
+    },
+    "source": [
+      "Типовая архитектура iam-access-management, раздел 5.1, пункт 8",
+      "Справочник, раздел 3.2"
+    ],
+    "basis": [
+      "iso-27001-2022"
+    ],
+    "checks": [
+      "iam-access-management#M26"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/iam/T-IAM-031.md"
+  },
+  {
+    "id": "T-IAM-032",
+    "title": "Журнал событий аутентификации",
+    "type": "IAM",
+    "scope": "iam",
+    "capability": "sso",
+    "status": "proposed",
+    "version": 1,
+    "owner": "role-security-engineers",
+    "level": "MUST",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "source": [
+      "Типовая архитектура iam-access-management, раздел 9",
+      "Справочник, разделы 5.3, 6.1"
+    ],
+    "basis": [
+      "nist-800-92",
+      "nist-800-53r5"
+    ],
+    "checks": [
+      "iam-access-management#M29"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [
+        "T-GOV-002"
+      ],
+      "verified_by": []
+    },
+    "path": "catalog/iam/T-IAM-032.md"
+  },
+  {
+    "id": "T-IAM-033",
+    "title": "Журнал изменений учётных записей, ролей и согласований",
+    "type": "IAM",
+    "scope": "iam",
+    "capability": "authz",
+    "status": "proposed",
+    "version": 1,
+    "owner": "role-security-engineers",
+    "level": "MUST",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "source": [
+      "Типовая архитектура iam-access-management, раздел 9",
+      "Справочник, разделы 4.4, 6.1"
+    ],
+    "basis": [
+      "nist-800-53r5",
+      "iso-27001-2022"
+    ],
+    "checks": [
+      "iam-access-management#M30"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/iam/T-IAM-033.md"
+  },
+  {
+    "id": "T-IAM-034",
+    "title": "Уникальные идентификаторы учётных записей без повторного использования",
+    "type": "IAM",
+    "scope": "iam",
+    "capability": "directory",
+    "status": "proposed",
+    "version": 1,
+    "owner": "role-security-engineers",
+    "level": "MUST",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "source": [
+      "Типовая архитектура iam-access-management, раздел 4",
+      "Справочник, раздел 2.2",
+      "Стандарт именования, соглашения об идентичностях, раздел 13"
+    ],
+    "basis": [
+      "iso-27001-2022"
+    ],
+    "checks": [
+      "iam-access-management#M31"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/iam/T-IAM-034.md"
+  },
+  {
+    "id": "T-IAM-035",
+    "title": "Запрет паролей по умолчанию и общих паролей",
+    "type": "IAM",
+    "scope": "iam",
+    "capability": "passwords",
+    "status": "proposed",
+    "version": 1,
+    "owner": "role-security-engineers",
+    "level": "MUST",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "source": [
+      "Типовая архитектура iam-access-management, раздел 5.4",
+      "Справочник, раздел 2.5"
+    ],
+    "basis": [
+      "cis-controls-v8-1",
+      "nist-800-53r5"
+    ],
+    "checks": [
+      "iam-access-management#M32"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/iam/T-IAM-035.md"
+  },
+  {
     "id": "T-INFRA-001",
     "title": "Отказоустойчивое развёртывание в Kubernetes",
     "type": "INFRA",
@@ -1067,6 +2171,92 @@
       "verified_by": []
     },
     "path": "catalog/sec/T-SEC-001.md"
+  },
+  {
+    "id": "T-SEC-002",
+    "title": "Оповещения об аномалиях доступа",
+    "type": "SEC",
+    "scope": "sec",
+    "capability": "siem",
+    "status": "proposed",
+    "version": 1,
+    "owner": "role-security-engineers",
+    "level": "SHOULD",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "params": {
+      "delay_minutes": {
+        "type": "integer",
+        "default": 5,
+        "unit": "мин",
+        "description": "максимальная задержка доставки событий доступа в SIEM"
+      }
+    },
+    "source": [
+      "Типовая архитектура iam-access-management, раздел 9",
+      "Справочник, разделы 6.1, 6.2"
+    ],
+    "basis": [
+      "nist-800-92"
+    ],
+    "checks": [
+      "iam-access-management#M25"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [
+        "T-GOV-001"
+      ],
+      "verified_by": []
+    },
+    "path": "catalog/sec/T-SEC-002.md"
+  },
+  {
+    "id": "T-SEC-003",
+    "title": "Уведомление об инциденте с данными в сжатые сроки",
+    "type": "SEC",
+    "scope": "sec",
+    "capability": "siem",
+    "status": "proposed",
+    "version": 1,
+    "owner": "role-security-engineers",
+    "level": "MUST",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "params": {
+      "notice_period": {
+        "type": "string",
+        "default": "установлен организацией",
+        "unit": "",
+        "description": "срок предварительного уведомления"
+      },
+      "report_period": {
+        "type": "string",
+        "default": "установлен организацией",
+        "unit": "",
+        "description": "срок передачи итогов расследования"
+      }
+    },
+    "source": [
+      "Типовая архитектура iam-access-management, раздел 10.3",
+      "Справочник, раздел 4.7"
+    ],
+    "basis": [
+      "nist-800-53r5"
+    ],
+    "checks": [
+      "iam-access-management#M33"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/sec/T-SEC-003.md"
   },
   {
     "id": "T-GOV-001",

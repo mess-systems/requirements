@@ -75,3 +75,26 @@ sources:
     type: upstream-docs
     title: "Tencent LoopForge v0.4.3, релиз"
     url: https://github.com/Tencent/LoopForge/releases/tag/v0.4.3
+  nist-800-53r5:
+    type: standard
+    title: "NIST SP 800-53 Rev. 5: Security and Privacy Controls for Information Systems and Organizations"
+    url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+    note: семейства AC, IA, AU; номера контролей сверять при адаптации
+  cis-controls-v8-1:
+    type: standard
+    title: "CIS Critical Security Controls v8.1"
+    url: https://www.cisecurity.org/controls/v8-1
+    note: контроли 5 (учётные записи) и 6 (управление доступом)
+  iso-27001-2022:
+    type: standard
+    title: "ISO/IEC 27001:2022, Annex A"
+    url: https://www.iso.org/standard/27001
+    note: платный стандарт; контроли 5.15-5.18, 8.2, 8.5, номера сверять с оригиналом
+  nist-800-207:
+    type: standard
+    title: "NIST SP 800-207: Zero Trust Architecture"
+    url: https://csrc.nist.gov/pubs/sp/800/207/final
+  spiffe-id:
+    type: spec
+    title: "SPIFFE ID"
+    url: https://github.com/spiffe/spiffe/blob/main/standards/SPIFFE-ID.md
