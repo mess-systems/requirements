@@ -55,7 +55,7 @@ naming_standard:
 # Матрицы проверок blueprints: ссылки вида <папка>#M<n>. BLUEPRINTS=../blueprints включает сверку.
 blueprints:
   repo: https://github.com/mess-systems/blueprints
-  commit: 77f8abc
+  commit: c9c9242
 
 # Нейтральность: в разделах «Требование» и «Критерии приёмки» каталога нет названий продуктов.
 # Список названий берётся из schema/radar-names.txt (снимок карточек tech-radar).
