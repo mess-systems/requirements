@@ -32,9 +32,9 @@ contours: [corp, product]
 naming_standard:
   repo: https://github.com/mess-systems/naming-standard
   version: v2.7
-  commit: effe1f5
+  commit: 3cc6fdd
   capabilities:
-    iam: [sso, directory, pki, spiffe, secrets, passwords, b2b]
+    iam: [sso, directory, pki, spiffe, secrets, passwords, b2b, authz]
     gov: [cmdb, archrepo, adr, policy, catalog, demo, audit]
     sec: [siem, vuln, ids, scan]
     obs: [dashboards, metrics, logs, traces, alerts]
@@ -55,7 +55,7 @@ naming_standard:
 # Матрицы проверок blueprints: ссылки вида <папка>#M<n>. BLUEPRINTS=../blueprints включает сверку.
 blueprints:
   repo: https://github.com/mess-systems/blueprints
-  commit: 77f8abc
+  commit: c9c9242
 
 # Нейтральность: в разделах «Требование» и «Критерии приёмки» каталога нет названий продуктов.
 # Список названий берётся из schema/radar-names.txt (снимок карточек tech-radar).

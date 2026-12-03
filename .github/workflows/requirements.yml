@@ -12,9 +12,9 @@ jobs:
       - uses: actions/checkout@v4
       # Словарь naming-standard и матрицы проверок blueprints на зафиксированных коммитах (reqs.config.yaml)
       - uses: actions/checkout@v4
-        with: { repository: mess-systems/naming-standard, ref: 2d688b7985e5414043e1766c089a7ee534794038, path: .ext/naming-standard }
+        with: { repository: mess-systems/naming-standard, ref: 3cc6fdd683e3e64acbfc02eb4ee1c656cc003f12, path: .ext/naming-standard }
       - uses: actions/checkout@v4
-        with: { repository: mess-systems/blueprints, ref: 77f8abc558786651ce9fb601493216b310b9a583, path: .ext/blueprints }
+        with: { repository: mess-systems/blueprints, ref: c9c924295f078dec6411d45a2f25cee2ded2713e, path: .ext/blueprints }
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: pip install -r requirements-dev.txt
