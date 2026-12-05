@@ -118,22 +118,22 @@ Counted from the area tables. Recount when rows change.
 | FR-EDT | 9 | 7 | 2 | 0 |
 | FR-COL | 5 | 5 | 0 | 0 |
 | FR-REV | 4 | 2 | 2 | 0 |
-| FR-RND | 7 | 5 | 2 | 0 |
+| FR-RND | 10 | 6 | 4 | 0 |
 | FR-WIK | 4 | 3 | 1 | 0 |
 | FR-AGT | 9 | 7 | 1 | 1 |
 | FR-ACC | 8 | 7 | 1 | 0 |
 | FR-AUD | 4 | 2 | 2 | 0 |
 | FR-DAT | 8 | 4 | 3 | 1 |
-| FR-I18N | 3 | 3 | 0 | 0 |
+| FR-I18N | 4 | 4 | 0 | 0 |
 | NFR-A11Y | 4 | 3 | 1 | 0 |
 | NFR-PERF | 4 | 2 | 2 | 0 |
 | NFR-OPS | 9 | 8 | 1 | 0 |
 | NFR-SEC | 8 | 6 | 2 | 0 |
-| NFR-TST | 5 | 4 | 1 | 0 |
-| **Total** | **105** | **79** | **23** | **3** |
+| NFR-TST | 6 | 4 | 2 | 0 |
+| **Total** | **110** | **81** | **26** | **3** |
 
 | Phase | Requirements |
 |---|---|
 | v0.1 | 49 |
-| v0.2 | 43 |
+| v0.2 | 48 |
 | v1.0 | 13 |
