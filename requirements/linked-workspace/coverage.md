@@ -12,8 +12,8 @@ The summary counts all requirements of the set. Must only is shown separately.
 
 | Slice | Total | present | partial | missing |
 |---|---|---|---|---|
-| All requirements | 110 | 23 | 37 | 50 |
-| Must only | 81 | 20 | 34 | 27 |
+| All requirements | 118 | 23 | 40 | 55 |
+| Must only | 87 | 20 | 37 | 30 |
 | Must of phase v0.1 | 49 | 19 | 24 | 6 |
 
 ## MDL
@@ -72,6 +72,8 @@ The summary counts all requirements of the set. Must only is shown separately.
 | [LW-FR-REV-002](functional/rev.md) | v0.1 | Must | partial | packages/arch-agent | The agent returns a proposal and a person applies it. No common diff for any proposal. |
 | [LW-FR-REV-003](functional/rev.md) | v1.0 | Should | missing |  | No review states for a change set. |
 | [LW-FR-REV-004](functional/rev.md) | v0.2 | Should | missing |  | Save history is not shown in the UI. |
+| [LW-FR-REV-005](functional/rev.md) | v0.2 | Must | missing |  | No review panel for MCP proposals, no partial accept. |
+| [LW-FR-REV-006](functional/rev.md) | v0.2 | Should | missing |  | No base revision, so no stale state. |
 
 ## RND
 
@@ -105,11 +107,16 @@ The summary counts all requirements of the set. Must only is shown separately.
 | [LW-FR-AGT-002](functional/agt.md) | v0.1 | Must | present | packages/arch-agent | The agent does not apply a change by itself. |
 | [LW-FR-AGT-003](functional/agt.md) | v0.1 | Must | partial | packages/arch-agent | A validation tool exists. No explicit rule against showing an invalid proposal. |
 | [LW-FR-AGT-004](functional/agt.md) | v0.2 | Must | missing | docs/DOCKER.md | The start example has no agentgateway service. |
-| [LW-FR-AGT-005](functional/agt.md) | v0.2 | Must | missing |  | No MCP server. |
+| [LW-FR-AGT-005](functional/agt.md) | v0.2 | Must | partial | apps/workspace/src/workspace/mcp.ts | A hand-written JSON-RPC handler at `/mcp` has read, validate and write tools behind the policy check. A write creates an in-memory proposal and leaves the file unchanged. No MCP SDK, no initialization, no stdio. |
 | [LW-FR-AGT-006](functional/agt.md) | v0.2 | Must | partial | apps/workspace/src/main.ts | REST read and write of models and pages exists. No proposal intake and no common policy check. |
 | [LW-FR-AGT-007](functional/agt.md) | v0.1 | Must | partial | packages/arch-agent | Tools are limited to the working directory. The contract in the prompt still describes the version field. |
 | [LW-FR-AGT-008](functional/agt.md) | v0.2 | Should | missing |  | The request carries a wider snapshot than the selected fragment. |
 | [LW-FR-AGT-009](functional/agt.md) | v1.0 | Could | missing |  | No set of reference requests. |
+| [LW-FR-AGT-010](functional/agt.md) | v0.2 | Must | missing | apps/workspace/src/workspace/mcp.ts | The handler is hand-written and does not use the SDK. No initialization and no stdio command. |
+| [LW-FR-AGT-011](functional/agt.md) | v0.2 | Must | missing |  | `read_model` returns a whole model. No view snapshot, no revision, no operation list. |
+| [LW-FR-AGT-012](functional/agt.md) | v0.2 | Must | partial | apps/workspace/src/workspace/mcp.ts | `write_model` creates a proposal and leaves the file unchanged. No operation list, no base revision, no preview, no catalog check of the proposal. |
+| [LW-FR-AGT-013](functional/agt.md) | v0.2 | Must | missing |  | A proposal stores only the model identifier and the time. No principal, client, source, evidence or confidence. |
+| [LW-FR-AGT-014](functional/agt.md) | v0.2 | Should | missing |  | Proposals are kept in memory with no limit. |
 
 ## ACC
 
@@ -123,6 +130,7 @@ The summary counts all requirements of the set. Must only is shown separately.
 | [LW-FR-ACC-006](functional/acc.md) | v0.2 | Must | partial | apps/workspace/src/main.ts | WebSocket, the agent and the snapshot ask the policy. REST for models and pages does not. |
 | [LW-FR-ACC-007](functional/acc.md) | v1.0 | Should | partial | apps/workspace/src/main.ts | The snapshot can hide fields. No general policy-based redaction of the view. |
 | [LW-FR-ACC-008](functional/acc.md) | v0.2 | Must | partial | packages/arch-collab/src/auth/types.ts | Subject kinds are defined. No rule that distinguishes agent from human. |
+| [LW-FR-ACC-009](functional/acc.md) | v0.2 | Must | partial | apps/workspace/src/workspace/mcp.ts | Each MCP call asks the policy with `read` or `write`. `tools/list` does not depend on the principal. |
 
 ## AUD
 

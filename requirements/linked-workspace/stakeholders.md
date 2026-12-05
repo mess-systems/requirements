@@ -27,7 +27,7 @@ Scenarios: [UC-03](use-cases.md), [UC-04](use-cases.md).
 | ID | Why it matters to this stakeholder |
 |---|---|
 | LW-FR-COL-001…005 | simultaneous editing and one's own undo |
-| LW-FR-REV-001…004 | comment, diff, history |
+| LW-FR-REV-001…006 | comment, diff, history, review of MCP proposals |
 | LW-FR-EDT-003, LW-FR-EDT-009 | keyboard and a clear read-only mode |
 | LW-FR-I18N-001 | UI in EN, RU and zh |
 | LW-NFR-A11Y-001, LW-NFR-A11Y-003, LW-NFR-A11Y-004 | UI accessibility |
@@ -42,7 +42,7 @@ Scenarios: [UC-05](use-cases.md).
 | ID | Why it matters to this stakeholder |
 |---|---|
 | LW-FR-MDL-006, LW-FR-MDL-007 | a published contract and a validation command |
-| LW-FR-AGT-001…009 | proposal, tool limits, MCP and API |
+| LW-FR-AGT-001…014 | proposal, tool limits, MCP and API, canvas snapshot and act |
 | LW-FR-ACC-008 | the agent is a separate principal kind |
 | LW-FR-AUD-002 | the log shows both the agent and the person |
 | LW-NFR-SEC-004 | model text does not become an instruction |
@@ -69,7 +69,7 @@ Scenarios: [UC-07](use-cases.md), [UC-08](use-cases.md).
 
 | ID | Why it matters to this stakeholder |
 |---|---|
-| LW-FR-ACC-001…008 | authentication and authorization ports |
+| LW-FR-ACC-001…009 | authentication and authorization ports |
 | LW-FR-AUD-001…004 | action log |
 | LW-NFR-SEC-001…008 | secrets, registry, SBOM, prompt injection, threat model |
 | LW-FR-AGT-002, LW-FR-AGT-004 | the agent does not write by itself and does not reach the provider around the gateway |
