@@ -1,37 +1,37 @@
-# Редактор и компоновка (EDT)
+# Editor and layout (EDT)
 
-Интерфейс — браузер. Одно действие находится в одном месте. Текст интерфейса в v0.1 может быть на английском; три языка требует LW-FR-I18N-001.
+The UI is a browser. Each action lives in one place. UI text in v0.1 may be in English; three languages are required by LW-FR-I18N-001.
 
-| ID | Требование | Приёмка | MoSCoW | Фаза |
+| ID | Requirement | Acceptance | MoSCoW | Phase |
 |---|---|---|---|---|
-| LW-FR-EDT-001 | Архитектор создаёт, меняет и удаляет element и relation на baseline. Правка на time layer пишет дельту и не меняет baseline. | На baseline новый element виден после перезагрузки. На слое переименование не меняет имя в составленном графе baseline. | Must | v0.1 |
-| LW-FR-EDT-002 | Компоновка: верхняя полоса (workspace, модель, view, состояние сохранения, Import, одно меню Export, Agent, тема, личность), одна полоса инструментов, боковая панель страниц и моделей, холст, один правый док, строка состояния. У одного действия нет второй кнопки. | В разметке одного экрана нет двух элементов, которые вызывают один и тот же обработчик. Export открывает меню с раздельными пунктами, а не набор кнопок на полосе. | Must | v0.1 |
-| LW-FR-EDT-003 | Сочетания клавиш собраны в одном реестре. Справка открывается клавишей `?` и из меню. Сочетание из таблицы ниже выполняется, когда фокус не в поле ввода. | Автотест реестра: каждая строка таблицы связана с действием. Нажатие `?` показывает те же строки. | Must | v0.1 |
-| LW-FR-EDT-004 | Темы System, Light и Dark. System следует `prefers-color-scheme`. Цвета и размеры берутся из токенов [mess-systems/brand](https://github.com/mess-systems/brand) и из семантических токенов, которые на них ссылаются. На одном экране не больше одного элемента цвета signal. | Переключение темы меняет холст без перезагрузки. Проверка сборки падает, если копия токенов разошлась с brand. Проверка сборки падает на шестнадцатеричном цвете вне файла токенов и на втором signal-элементе одного экрана. | Must | v0.1 |
-| LW-FR-EDT-005 | На холсте есть выбор, перемещение, изменение размера, соединение, копирование и отмена своего шага. | Перемещение узла меняет координаты во view. Отмена возвращает прежние координаты этого шага. | Must | v0.1 |
-| LW-FR-EDT-006 | Инспектор element и relation редактирует имя, описание, документацию, тип, метки и properties. | Смена имени в инспекторе видна на холсте и в сохранённом element. Тип вне каталога инспектор не сохраняет. | Should | v0.2 |
-| LW-FR-EDT-007 | Команда раскладки расставляет узлы активного view и пишет новые координаты во view. | После раскладки координаты в файле отличаются от исходных и документ проходит схему. | Should | v0.2 |
-| LW-FR-EDT-008 | У view есть сетка, привязка к сетке, масштаб, вписывание в экран и миникарта. | Включение сетки и привязки сохраняется на время сессии. Вписывание оставляет все узлы view внутри видимой области. | Must | v0.1 |
-| LW-FR-EDT-009 | В режиме только чтения все действия записи недоступны и у каждого показано, почему. Строка состояния называет режим. | Кнопка создания element не выполняет запись. У неё есть доступное имя и текст причины. | Must | v0.2 |
+| LW-FR-EDT-001 | An architect creates, changes and deletes elements and relations on the baseline. An edit on a time layer writes a delta and does not change the baseline. | On the baseline, a new element is visible after reload. On a layer, a rename does not change the name in the composed baseline graph. | Must | v0.1 |
+| LW-FR-EDT-002 | Layout: a top bar (workspace, model, view, save state, Import, a single Export menu, Agent, theme, identity), one toolbar, a side panel for pages and models, the canvas, one right dock, and a status bar. No action has a second button. | The markup of one screen has no two controls that call the same handler. Export opens a menu with separate items, not a set of buttons on the bar. | Must | v0.1 |
+| LW-FR-EDT-003 | Keyboard shortcuts are collected in one registry. Help opens with the `?` key and from the menu. A shortcut from the table below runs when focus is not in an input field. | Registry autotest: every row of the table is bound to an action. Pressing `?` shows the same rows. | Must | v0.1 |
+| LW-FR-EDT-004 | Themes System, Light and Dark. System follows `prefers-color-scheme`. Colors and sizes come from the [mess-systems/brand](https://github.com/mess-systems/brand) tokens and from semantic tokens that reference them. One screen has at most one element in the signal color. | Switching the theme changes the canvas without reload. The build check fails if the token copy has drifted from brand. The build check fails on a hexadecimal color outside the token file and on a second signal element on one screen. | Must | v0.1 |
+| LW-FR-EDT-005 | The canvas supports selection, moving, resizing, connecting, copying and undoing one's own step. | Moving a node changes its coordinates in the view. Undo restores the previous coordinates of that step. | Must | v0.1 |
+| LW-FR-EDT-006 | The element and relation inspector edits name, description, documentation, type, labels and properties. | A name change in the inspector is visible on the canvas and in the saved element. The inspector does not save a type outside the catalog. | Should | v0.2 |
+| LW-FR-EDT-007 | The layout command arranges the nodes of the active view and writes the new coordinates to the view. | After layout, the coordinates in the file differ from the original ones and the document passes the schema. | Should | v0.2 |
+| LW-FR-EDT-008 | A view has a grid, snap to grid, zoom, fit to screen and a minimap. | Turning grid and snapping on persists for the session. Fit keeps all view nodes inside the visible area. | Must | v0.1 |
+| LW-FR-EDT-009 | In read-only mode all write actions are unavailable, and each one shows why. The status bar names the mode. | The create-element button does not perform a write. It has an accessible name and a reason text. | Must | v0.2 |
 
-## Клавиатура
+## Keyboard
 
-Основной модификатор — Ctrl в Linux и Windows, Command в macOS. В таблице он записан как Ctrl.
+The primary modifier is Ctrl on Linux and Windows and Command on macOS. The table writes it as Ctrl.
 
-| Клавиши | Действие |
+| Keys | Action |
 |---|---|
-| Ctrl+Z, Ctrl+Shift+Z, Ctrl+Y | отмена и повтор своего шага |
-| Ctrl+C, Ctrl+V, Ctrl+D | копировать, вставить, дублировать |
-| Ctrl+G, Ctrl+Shift+G | собрать в группу и разобрать группу |
-| Ctrl+S | записать модель или страницу текущего полотна |
-| Delete, Backspace | удалить выбор |
-| Escape | отменить режим или снять выбор |
-| Space (удерживать) | двигать полотно |
-| Alt (удерживать) | временно выключить привязку |
-| V, C | инструмент выбора и инструмент связи |
-| N | меню нового element |
-| G, M, L, A | сетка, миникарта, библиотека, агент |
-| F | вписать view |
-| +, −, 0 | масштаб больше, меньше, сброс |
-| ? | справка по сочетаниям |
-| Ctrl+E | меню экспорта |
+| Ctrl+Z, Ctrl+Shift+Z, Ctrl+Y | undo and redo one's own step |
+| Ctrl+C, Ctrl+V, Ctrl+D | copy, paste, duplicate |
+| Ctrl+G, Ctrl+Shift+G | group and ungroup |
+| Ctrl+S | save the model or page of the current canvas |
+| Delete, Backspace | delete the selection |
+| Escape | cancel the mode or clear the selection |
+| Space (hold) | pan the canvas |
+| Alt (hold) | temporarily disable snapping |
+| V, C | selection tool and connection tool |
+| N | new element menu |
+| G, M, L, A | grid, minimap, library, agent |
+| F | fit the view |
+| +, −, 0 | zoom in, zoom out, reset |
+| ? | shortcut help |
+| Ctrl+E | export menu |

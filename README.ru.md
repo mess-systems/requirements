@@ -42,7 +42,7 @@ python3 -m pip install -r requirements-docs.txt && make site
 
 ## Наборы требований продуктов
 
-`requirements/linked-workspace/` — требования к продукту [linked-workspace](https://github.com/mess-systems/linked-workspace) таблицами по областям, по образцу редакции 2 skills-registry. Это не файлы шаблона: у них нет front matter. Каталог перечислен в `narrative_sets` в `reqs.config.yaml`, чтобы валидатор не читал его как отдельные требования. Текст на русском.
+`requirements/linked-workspace/` — требования к продукту [linked-workspace](https://github.com/mess-systems/linked-workspace) таблицами по областям, по образцу редакции 2 skills-registry. Это не файлы шаблона: у них нет front matter. Каталог перечислен в `narrative_sets` в `reqs.config.yaml`, чтобы валидатор не читал его как отдельные требования. Текст на английском (переведён 05.12.2026, идентификаторы, приоритеты, фазы и статусы не менялись).
 
 ## Состав
 | Путь | Что |

@@ -1,97 +1,97 @@
-# linked-workspace: требования
+# linked-workspace: requirements
 
-Дата: 29.11.2026. Статус: черновик, редакция 1. Продукт: [linked-workspace от mess.systems](https://github.com/mess-systems/linked-workspace), репозиторий `mess-systems/linked-workspace`. Лицензия кода продукта — AGPL-3.0-only, документация продукта — CC BY 4.0. Тексты этого каталога входят в репозиторий [mess-systems/requirements](https://github.com/mess-systems/requirements) и распространяются по его CC BY 4.0.
+Date: 2026-11-29. Status: draft, revision 1. English translation: 2026-12-05 (identifiers, structure, priorities, phases and statuses unchanged). Product: [linked-workspace from mess.systems](https://github.com/mess-systems/linked-workspace), repository `mess-systems/linked-workspace`. The product code is licensed AGPL-3.0-only, the product documentation CC BY 4.0. The texts in this directory are part of the [mess-systems/requirements](https://github.com/mess-systems/requirements) repository and are distributed under its CC BY 4.0.
 
-Образец формы: требования [skills-registry, редакция 2](https://github.com/mess-systems/skills-registry/blob/main/docs/requirements/skills-registry-requirements.ru.md) — идентификатор, формулировка, критерий приёмки, MoSCoW, фаза. Имена ресурсов, владельцы и коды окружений — по [стандарту именования mess.systems](https://github.com/mess-systems/naming-standard) и по связи пакета со стандартом в [docs/naming-standard.md](https://github.com/mess-systems/requirements/blob/main/docs/naming-standard.md). Ответы на вопросы набора записаны в [open-questions.md](open-questions.md), все они решены 29.11.2026.
+Form template: the [skills-registry requirements, revision 2](https://github.com/mess-systems/skills-registry/blob/main/docs/requirements/skills-registry-requirements.ru.md): identifier, statement, acceptance criterion, MoSCoW, phase. Resource names, owners and environment codes follow the [mess.systems naming standard](https://github.com/mess-systems/naming-standard) and the package's link to the standard in [docs/naming-standard.md](https://github.com/mess-systems/requirements/blob/main/docs/naming-standard.md). Answers to the set's questions are recorded in [open-questions.md](open-questions.md); all of them were resolved on 2026-11-29.
 
-Требования описывают, каким продукт должен быть. Текущий код их не задаёт. Код нужен только для [coverage.md](coverage.md): есть, частично, нет. Сверка с планом переработки — [refactor-divergences.md](refactor-divergences.md). Требования главнее плана.
+The requirements describe what the product must be. The current code does not define them. Code matters only for [coverage.md](coverage.md): present, partial, missing. The comparison with the refactoring plan is in [refactor-divergences.md](refactor-divergences.md). The requirements take precedence over the plan.
 
-## Что это за продукт
+## What the product is
 
-linked-workspace — открытое рабочее место для описания архитектуры, которое организация ставит у себя. Модель, представления и страницы wiki связаны: представление — это вид модели, а не отдельный рисунок. Модель лежит файлами `.archjson`, которые можно хранить в git и проверять в CI. Несколько человек правят холст одновременно. Агент может предложить изменение; применяет его человек.
+linked-workspace is an open workplace for describing architecture that an organization runs itself. The model, views and wiki pages are linked: a view is a view of the model, not a separate drawing. The model is stored as `.archjson` files that can be kept in git and checked in CI. Several people edit the canvas at the same time. An agent can propose a change; a person applies it.
 
-Один процесс отдаёт интерфейс, wiki, модель и совместную правку. Внешние компоненты — поставщик учётных записей, шлюз HTTP, шлюз LLM/MCP, точка политик — не встроены в приложение. Они подключаются конфигурацией и адаптерами.
+One process serves the UI, the wiki, the model and collaborative editing. External components (identity provider, HTTP gateway, LLM/MCP gateway, policy decision point) are not built into the application. They are connected through configuration and adapters.
 
-## Границы
+## Scope
 
-В границах: формат `.archjson` и его схема; каталог типов; редактор и темы; совместная правка; комментарии и ревью предложений; рендер и экспорт; wiki; агент, MCP и HTTP API; аутентификация и авторизация; аудит; история, импорт, экспорт, качество и lineage; локальный запуск и запуск рядом с внешними компонентами; наблюдаемость; резервная копия; доступность; интернационализация; тестируемость.
+In scope: the `.archjson` format and its schema; the type catalog; the editor and themes; collaborative editing; comments and proposal review; rendering and export; the wiki; the agent, MCP and HTTP API; authentication and authorization; audit; history, import, export, quality and lineage; local start and start next to external components; observability; backup; accessibility; internationalization; testability.
 
-Вне границ — раздел ниже.
+Out of scope: see the section below.
 
-## Как читать идентификаторы
+## How to read identifiers
 
-- `LW-FR-<ОБЛАСТЬ>-NNN` — функциональное требование.
-- `LW-NFR-<ОБЛАСТЬ>-NNN` — нефункциональное требование.
-- Область — короткий код из таблицы ниже. Номер трёхзначный, внутри области не переиспользуется.
-- Приоритет MoSCoW: Must, Should, Could, Won't. В этой редакции строк Won't нет: отказ от функции записан в «Вне границ». Буквы пакета `M`, `S`, `C`, `W` означают то же самое.
-- Фаза: `v0.1` — первая версия после переработки; `v0.2` — wiki, отчёт качества, контур с внешними компонентами, MCP, аудит, доступность интерфейса и перенос набора в файлы шаблона; `v1.0` — каталог OpenMetadata, lineage, ревью как процесс, масштаб. Must поздней фазы не входит в v0.1. Состав v0.1 — [v0.1-scope.md](v0.1-scope.md).
+- `LW-FR-<AREA>-NNN`: functional requirement.
+- `LW-NFR-<AREA>-NNN`: non-functional requirement.
+- The area is a short code from the table below. The number has three digits and is not reused within an area.
+- MoSCoW priority: Must, Should, Could, Won't. This revision has no Won't rows: rejected functions are listed in "Out of scope". The package letters `M`, `S`, `C`, `W` mean the same.
+- Phase: `v0.1` is the first version after the refactoring; `v0.2` adds the wiki, the quality report, the contour with external components, MCP, audit, UI accessibility and moving the set to template files; `v1.0` adds the OpenMetadata catalog, lineage, review as a process, and scale. A Must of a later phase is not part of v0.1. The v0.1 scope is in [v0.1-scope.md](v0.1-scope.md).
 
-## После фиксации v0.1
+## After v0.1 is fixed
 
-Пока состав v0.1 не зафиксирован, набор остаётся таблицами, а каталог перечислен в `narrative_sets`. После фиксации строки переносятся в файлы шаблона, прежний идентификатор пишется в `source`, и каталог удаляется из `narrative_sets`. Это [LW-NFR-TST-005](non-functional/tst.md).
+Until the v0.1 scope is fixed, the set stays as tables and the directory is listed in `narrative_sets`. After it is fixed, the rows move into template files, the former identifier is written to `source`, and the directory is removed from `narrative_sets`. This is [LW-NFR-TST-005](non-functional/tst.md).
 
-## Области
+## Areas
 
-| Код | Файл | О чём |
+| Code | File | Subject |
 |---|---|---|
-| MDL | [functional/mdl.md](functional/mdl.md) | модель и формат `.archjson` |
-| META | [functional/meta.md](functional/meta.md) | метамодель и каталог типов |
-| EDT | [functional/edt.md](functional/edt.md) | редактор и компоновка действий |
-| COL | [functional/col.md](functional/col.md) | совместная правка |
-| REV | [functional/rev.md](functional/rev.md) | комментарии и ревью |
-| RND | [functional/rnd.md](functional/rnd.md) | рендер и экспорт |
+| MDL | [functional/mdl.md](functional/mdl.md) | model and the `.archjson` format |
+| META | [functional/meta.md](functional/meta.md) | metamodel and type catalog |
+| EDT | [functional/edt.md](functional/edt.md) | editor and action layout |
+| COL | [functional/col.md](functional/col.md) | collaborative editing |
+| REV | [functional/rev.md](functional/rev.md) | comments and review |
+| RND | [functional/rnd.md](functional/rnd.md) | rendering and export |
 | WIK | [functional/wik.md](functional/wik.md) | wiki |
-| AGT | [functional/agt.md](functional/agt.md) | агент, MCP, HTTP API, контракт для LLM |
-| ACC | [functional/acc.md](functional/acc.md) | аутентификация и авторизация |
-| AUD | [functional/aud.md](functional/aud.md) | аудит |
-| DAT | [functional/dat.md](functional/dat.md) | история, импорт, каталоги, качество, lineage |
-| I18N | [functional/i18n.md](functional/i18n.md) | интернационализация |
-| A11Y | [non-functional/a11y.md](non-functional/a11y.md) | доступность |
-| PERF | [non-functional/perf.md](non-functional/perf.md) | производительность и масштаб |
-| OPS | [non-functional/ops.md](non-functional/ops.md) | эксплуатация |
-| SEC | [non-functional/sec.md](non-functional/sec.md) | кибербезопасность |
-| TST | [non-functional/tst.md](non-functional/tst.md) | тестируемость |
+| AGT | [functional/agt.md](functional/agt.md) | agent, MCP, HTTP API, LLM contract |
+| ACC | [functional/acc.md](functional/acc.md) | authentication and authorization |
+| AUD | [functional/aud.md](functional/aud.md) | audit |
+| DAT | [functional/dat.md](functional/dat.md) | history, import, catalogs, quality, lineage |
+| I18N | [functional/i18n.md](functional/i18n.md) | internationalization |
+| A11Y | [non-functional/a11y.md](non-functional/a11y.md) | accessibility |
+| PERF | [non-functional/perf.md](non-functional/perf.md) | performance and scale |
+| OPS | [non-functional/ops.md](non-functional/ops.md) | operations |
+| SEC | [non-functional/sec.md](non-functional/sec.md) | cybersecurity |
+| TST | [non-functional/tst.md](non-functional/tst.md) | testability |
 
-Сводка чисел — в конце этого файла. Её нужно пересчитать, если меняется таблица.
+The totals are at the end of this file. Recount them when the tables change.
 
-## Документы набора
+## Documents of the set
 
-| Файл | Что внутри |
+| File | Contents |
 |---|---|
-| [stakeholders.md](stakeholders.md) | стороны: цели, сценарии, свои требования |
-| [use-cases.md](use-cases.md) | сценарии по шагам |
-| [glossary.md](glossary.md) | термины |
-| [architecture-constraints.md](architecture-constraints.md) | швы auth, policy и AI-шлюза, режимы запуска |
-| [functional/](functional/mdl.md) | функциональные требования по областям |
-| [non-functional/](non-functional/ops.md) | нефункциональные требования по областям |
-| [coverage.md](coverage.md) | статус в коде `main` на коммите `d4d53ed` |
-| [v0.1-scope.md](v0.1-scope.md) | Must фазы v0.1 |
-| [refactor-divergences.md](refactor-divergences.md) | расхождения с планом `refactor/v1-clean` |
-| [open-questions.md](open-questions.md) | вопросы и решения от 29.11.2026 |
+| [stakeholders.md](stakeholders.md) | stakeholders: goals, scenarios, their requirements |
+| [use-cases.md](use-cases.md) | step-by-step scenarios |
+| [glossary.md](glossary.md) | terms |
+| [architecture-constraints.md](architecture-constraints.md) | auth, policy and AI gateway seams, run modes |
+| [functional/](functional/mdl.md) | functional requirements by area |
+| [non-functional/](non-functional/ops.md) | non-functional requirements by area |
+| [coverage.md](coverage.md) | status in the `main` code at commit `d4d53ed` |
+| [v0.1-scope.md](v0.1-scope.md) | Musts of phase v0.1 |
+| [refactor-divergences.md](refactor-divergences.md) | divergences from the `refactor/v1-clean` plan |
+| [open-questions.md](open-questions.md) | questions and decisions of 2026-11-29 |
 
-## Вне границ
+## Out of scope
 
-- Публичный сервис, который mess.systems хостит для чужих моделей. Способ публикации экземпляра — решение организации и в этот набор не входит.
-- Встроенная многоарендность. Для v0.1 подтверждено: одна граница организации — один экземпляр. Вторая организация — второй экземпляр.
-- Встроенные Keycloak, Apache APISIX, agentgateway, Open Policy Agent, своя база паролей, свой поставщик моделей.
-- Второй формат модели, чтение прежней формы, миграция документов и поле версии формата.
-- Автоматическое применение изменений агента без человека.
-- Сертификация ArchiMate и текст спецификации The Open Group. «ArchiMate» используется только как прилагательное стиля каталога типов. Товарный знак — The Open Group ([обзор ArchiMate](https://www.opengroup.org/archimate-forum/archimate-overview)).
-- Биллинг, тарифы и публичный интернет-хаб моделей.
-- Обязательная СУБД как источник истины. Долговечная копия — файлы рабочего пространства.
+- A public service that mess.systems hosts for other people's models. How an instance is published is the organization's decision and is not part of this set.
+- Built-in multi-tenancy. Confirmed for v0.1: one organization boundary, one instance. A second organization gets a second instance.
+- Built-in Keycloak, Apache APISIX, agentgateway, Open Policy Agent, an own password store, an own model provider.
+- A second model format, reading the old shape, document migration and a format version field.
+- Automatic application of agent changes without a person.
+- ArchiMate certification and The Open Group specification text. "ArchiMate" is used only as an adjective for the style of the type catalog. The trademark belongs to The Open Group ([ArchiMate overview](https://www.opengroup.org/archimate-forum/archimate-overview)).
+- Billing, pricing plans and a public internet hub of models.
+- A mandatory database as the source of truth. The durable copy is the workspace files.
 
-## Источники
+## Sources
 
-Имена продуктов сверены по этим страницам. В требованиях они значат то, что написано там, а не соседнюю реализацию.
+Product names were checked against these pages. In the requirements they mean what is written there, not a neighbouring implementation.
 
-| Имя | Источник |
+| Name | Source |
 |---|---|
-| linked-workspace, CLI `mess-arch` | [README продукта](https://github.com/mess-systems/linked-workspace) |
-| mess.systems brand, токены | [mess-systems/brand](https://github.com/mess-systems/brand) |
-| Стандарт именования | [naming-standard](https://github.com/mess-systems/naming-standard) |
+| linked-workspace, CLI `mess-arch` | [product README](https://github.com/mess-systems/linked-workspace) |
+| mess.systems brand, tokens | [mess-systems/brand](https://github.com/mess-systems/brand) |
+| Naming standard | [naming-standard](https://github.com/mess-systems/naming-standard) |
 | Keycloak | [keycloak.org](https://www.keycloak.org/) |
 | Apache APISIX | [apisix.apache.org](https://apisix.apache.org/) |
-| agentgateway | [agentgateway.dev](https://agentgateway.dev/), [репозиторий](https://github.com/agentgateway/agentgateway) |
+| agentgateway | [agentgateway.dev](https://agentgateway.dev/), [repository](https://github.com/agentgateway/agentgateway) |
 | Open Policy Agent | [openpolicyagent.org](https://www.openpolicyagent.org/) |
 | OpenTelemetry | [opentelemetry.io, signals](https://opentelemetry.io/docs/concepts/signals/) |
 | Model Context Protocol | [modelcontextprotocol.io](https://modelcontextprotocol.io/) |
@@ -102,16 +102,16 @@ linked-workspace — открытое рабочее место для опис�
 | Docker Compose | [docs.docker.com/compose](https://docs.docker.com/compose/) |
 | CycloneDX, ECMA-424 | [cyclonedx.org/specification/overview](https://cyclonedx.org/specification/overview/) |
 | gitleaks | [github.com/gitleaks/gitleaks](https://github.com/gitleaks/gitleaks) |
-| публичный реестр npm | [docs.npmjs.com, registry](https://docs.npmjs.com/cli/v10/using-npm/registry) |
+| public npm registry | [docs.npmjs.com, registry](https://docs.npmjs.com/cli/v10/using-npm/registry) |
 | OpenMetadata | [open-metadata.org](https://open-metadata.org/) |
 | OWASP LLM01 Prompt Injection | [genai.owasp.org](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) |
 | Bun | [bun.sh](https://bun.sh/) |
 
-## Сводка
+## Totals
 
-Подсчёт по таблицам области. Пересчитать при правке строк.
+Counted from the area tables. Recount when rows change.
 
-| Область | Всего | Must | Should | Could |
+| Area | Total | Must | Should | Could |
 |---|---|---|---|---|
 | FR-MDL | 9 | 8 | 1 | 0 |
 | FR-META | 5 | 3 | 1 | 1 |
@@ -130,9 +130,9 @@ linked-workspace — открытое рабочее место для опис�
 | NFR-OPS | 9 | 8 | 1 | 0 |
 | NFR-SEC | 8 | 6 | 2 | 0 |
 | NFR-TST | 5 | 4 | 1 | 0 |
-| **Итого** | **105** | **79** | **23** | **3** |
+| **Total** | **105** | **79** | **23** | **3** |
 
-| Фаза | Требований |
+| Phase | Requirements |
 |---|---|
 | v0.1 | 49 |
 | v0.2 | 43 |

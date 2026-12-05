@@ -1,20 +1,20 @@
-# Открытые вопросы
+# Open questions
 
-Дата решений: 29.11.2026. Все вопросы ниже решены. Имена людей в ответах не используются.
+Decision date: 2026-11-29. All questions below are resolved. The answers do not use people's names.
 
-| ID | Статус | Ответ |
+| ID | Status | Answer |
 |---|---|---|
-| Q-1 | решено, 29.11.2026 | Код продукта в именах ресурсов — `linked-workspace`. Код `arch` не используется. Namespace имеет вид `linked-workspace-<env>`, метка `mess.systems/product` равна `linked-workspace`. |
-| Q-2 | решено, 29.11.2026 | Домен стандарта именования — `gov`, возможность — `archrepo`. `service.name` равен `linked-workspace`. |
-| Q-3 | решено, 29.11.2026 | Идентификаторы `LW-FR-<область>-NNN` остаются, пока набор лежит таблицами. После фиксации v0.1 строки переносятся в файлы шаблона. Прежний идентификатор записывается в `source`, потому что схема пакета не вмещает область в идентификатор файла. |
-| Q-4 | решено, 29.11.2026 | Исключение `narrative_sets` остаётся временно. После фиксации v0.1 оно удаляется вместе с переносом строк. Задача записана в [LW-NFR-TST-005](non-functional/tst.md) и в разделе «После фиксации v0.1» файла [README.md](README.md). |
-| Q-5 | решено, 29.11.2026 | Код языка китайского интерфейса — `zh-CN`. |
-| Q-6 | решено, 29.11.2026 | Граница v0.1 принята. Wiki (область WIK) и отчёт качества данных (LW-FR-DAT-003) перенесены в v0.2. |
-| Q-7 | решено, 29.11.2026 | Первый адаптер каталога данных — OpenMetadata. Сервер OpenMetadata в образ не входит. |
-| Q-8 | решено, 29.11.2026 | Несовместимая схема объявляется через `$schema` с URI версии схемы. Поля версии формата в документе нет. Отражено в LW-FR-MDL-006 и LW-FR-MDL-009. |
-| Q-9 | решено, 29.11.2026 | Среда выполнения — выбор плана переработки, не требование. Приёмка к ней не привязана. |
-| Q-10 | решено, 29.11.2026 | В v0.1 один экземпляр на границу организации. Встроенной многоарендности нет. |
-| Q-11 | решено, 29.11.2026 | Комментарии хранятся в отдельном файле workspace рядом с моделью и версионируются в git. В `.archjson` они не входят. |
-| Q-12 | решено, 29.11.2026 | Список лицензий для CI утверждает мейнтейнер. В списке нет имени человека. |
-| Q-13 | решено, 29.11.2026 | Отдельный `adoption.yaml` для linked-workspace не нужен. Файл `adoption.yaml` в корне репозитория по-прежнему относится к выдуманному продукту x. |
-| Q-14 | решено, 29.11.2026 | Значение метки `mess.systems/owner` — `team-architecture`. Это нейтральное имя, не реальная группа доступа. |
+| Q-1 | resolved, 2026-11-29 | The product code in resource names is `linked-workspace`. The code `arch` is not used. The namespace has the form `linked-workspace-<env>`, and the label `mess.systems/product` equals `linked-workspace`. |
+| Q-2 | resolved, 2026-11-29 | The naming standard domain is `gov`, the capability is `archrepo`. `service.name` equals `linked-workspace`. |
+| Q-3 | resolved, 2026-11-29 | The `LW-FR-<area>-NNN` identifiers stay while the set is kept as tables. After v0.1 is fixed, the rows move into template files. The former identifier is written to `source`, because the package schema cannot fit the area into a file identifier. |
+| Q-4 | resolved, 2026-11-29 | The `narrative_sets` exception stays temporarily. After v0.1 is fixed it is removed together with moving the rows. The task is recorded in [LW-NFR-TST-005](non-functional/tst.md) and in the "After v0.1 is fixed" section of [README.md](README.md). |
+| Q-5 | resolved, 2026-11-29 | The language code of the Chinese UI is `zh-CN`. |
+| Q-6 | resolved, 2026-11-29 | The v0.1 scope is accepted. The wiki (area WIK) and the data quality report (LW-FR-DAT-003) moved to v0.2. |
+| Q-7 | resolved, 2026-11-29 | The first data catalog adapter is OpenMetadata. The OpenMetadata server is not part of the image. |
+| Q-8 | resolved, 2026-11-29 | An incompatible schema is declared through `$schema` with the schema version URI. The document has no format version field. Reflected in LW-FR-MDL-006 and LW-FR-MDL-009. |
+| Q-9 | resolved, 2026-11-29 | The runtime is a choice of the refactoring plan, not a requirement. Acceptance is not tied to it. |
+| Q-10 | resolved, 2026-11-29 | In v0.1 there is one instance per organization boundary. No built-in multi-tenancy. |
+| Q-11 | resolved, 2026-11-29 | Comments are stored in a separate workspace file next to the model and are versioned in git. They are not part of `.archjson`. |
+| Q-12 | resolved, 2026-11-29 | The licence list for CI is approved by the maintainer. The list contains no person's name. |
+| Q-13 | resolved, 2026-11-29 | A separate `adoption.yaml` for linked-workspace is not needed. The `adoption.yaml` file in the repository root still refers to the fictional product x. |
+| Q-14 | resolved, 2026-11-29 | The value of the `mess.systems/owner` label is `team-architecture`. This is a neutral name, not a real access group. |
