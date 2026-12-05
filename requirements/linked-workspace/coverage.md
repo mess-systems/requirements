@@ -12,8 +12,8 @@ The summary counts all requirements of the set. Must only is shown separately.
 
 | Slice | Total | present | partial | missing |
 |---|---|---|---|---|
-| All requirements | 105 | 23 | 37 | 45 |
-| Must only | 79 | 20 | 34 | 25 |
+| All requirements | 110 | 23 | 37 | 50 |
+| Must only | 81 | 20 | 34 | 27 |
 | Must of phase v0.1 | 49 | 19 | 24 | 6 |
 
 ## MDL
@@ -84,6 +84,9 @@ The summary counts all requirements of the set. Must only is shown separately.
 | [LW-FR-RND-005](functional/rnd.md) | v0.1 | Must | partial | packages/arch-core/src/io/archjson.ts | The file is written and read. No separate round-trip comparison of the composed graph. |
 | [LW-FR-RND-006](functional/rnd.md) | v0.2 | Should | missing | docs/branding.md | PNG and SVG are captured in the light palette. |
 | [LW-FR-RND-007](functional/rnd.md) | v0.2 | Should | partial | apps/workspace/src/workspace/wikilinks.ts | The embed syntax exists. The view is not drawn on the page; there is a jump to the model. |
+| [LW-FR-RND-008](functional/rnd.md) | v0.2 | Must | missing | apps/workspace/src/client/collab-app.ts | The canvas backing store equals the CSS size. The device pixel ratio is not used, on the canvas or on the minimap. |
+| [LW-FR-RND-009](functional/rnd.md) | v0.2 | Should | missing | packages/arch-render/src/editor | Scale is multiplied into fonts and borders without rounding. Zoom steps are 0.9 and 1.1 factors. No minimum label size. |
+| [LW-FR-RND-010](functional/rnd.md) | v0.2 | Should | missing | packages/arch-render/src/editor/nodes.ts | The property line can overlap a two-line title. |
 
 ## WIK
 
@@ -150,6 +153,7 @@ The summary counts all requirements of the set. Must only is shown separately.
 | [LW-FR-I18N-001](functional/i18n.md) | v0.2 | Must | missing |  | No EN, RU and zh-CN string catalogs. |
 | [LW-FR-I18N-002](functional/i18n.md) | v0.1 | Must | partial |  | Model fields are not translated by anything. No language switcher and no file invariance test. |
 | [LW-FR-I18N-003](functional/i18n.md) | v0.1 | Must | partial |  | Language switching is not implemented, so it does not rewrite the file. No check. |
+| [LW-FR-I18N-004](functional/i18n.md) | v0.2 | Must | missing | packages/arch-render/src/editor/constants.ts | The canvas uses a system monospace font. The brand fonts serve only the HTML interface, and the Plex Mono files have no Cyrillic. |
 
 ## A11Y
 
@@ -205,3 +209,4 @@ The summary counts all requirements of the set. Must only is shown separately.
 | [LW-NFR-TST-003](non-functional/tst.md) | v0.2 | Must | missing | apps/workspace/src/main.ts | No route test on a temporary port. |
 | [LW-NFR-TST-004](non-functional/tst.md) | v1.0 | Should | present |  | Until the move to template files is done, the OpenFastTrace marker is not required. The code has no markers, which matches the current acceptance. |
 | [LW-NFR-TST-005](non-functional/tst.md) | v0.2 | Must | missing |  | The set directory is still in narrative_sets. Moving rows to template files has not started. |
+| [LW-NFR-TST-006](non-functional/tst.md) | v0.2 | Should | missing | .github/workflows/ci.yml | CI installs a system font package for the PNG goldens. |
