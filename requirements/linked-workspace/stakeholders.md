@@ -27,7 +27,7 @@ Scenarios: [UC-03](use-cases.md), [UC-04](use-cases.md).
 | ID | Why it matters to this stakeholder |
 |---|---|
 | LW-FR-COL-001…005 | simultaneous editing and one's own undo |
-| LW-FR-REV-001…006 | comment, diff, history, review of MCP proposals |
+| LW-FR-REV-001…007 | comment, diff, history, review of MCP proposals |
 | LW-FR-EDT-003, LW-FR-EDT-009 | keyboard and a clear read-only mode |
 | LW-FR-I18N-001 | UI in EN, RU and zh |
 | LW-NFR-A11Y-001, LW-NFR-A11Y-003, LW-NFR-A11Y-004 | UI accessibility |

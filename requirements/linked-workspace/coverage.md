@@ -12,8 +12,8 @@ The summary counts all requirements of the set. Must only is shown separately.
 
 | Slice | Total | present | partial | missing |
 |---|---|---|---|---|
-| All requirements | 118 | 23 | 40 | 55 |
-| Must only | 87 | 20 | 37 | 30 |
+| All requirements | 119 | 23 | 40 | 56 |
+| Must only | 88 | 20 | 37 | 31 |
 | Must of phase v0.1 | 49 | 19 | 24 | 6 |
 
 ## MDL
@@ -72,8 +72,9 @@ The summary counts all requirements of the set. Must only is shown separately.
 | [LW-FR-REV-002](functional/rev.md) | v0.1 | Must | partial | packages/arch-agent | The agent returns a proposal and a person applies it. No common diff for any proposal. |
 | [LW-FR-REV-003](functional/rev.md) | v1.0 | Should | missing |  | No review states for a change set. |
 | [LW-FR-REV-004](functional/rev.md) | v0.2 | Should | missing |  | Save history is not shown in the UI. |
-| [LW-FR-REV-005](functional/rev.md) | v0.2 | Must | missing |  | No review panel for MCP proposals, no partial accept. |
+| [LW-FR-REV-005](functional/rev.md) | v0.2 | Must | missing |  | No review panel for MCP proposals. Accept all and reject are not implemented. |
 | [LW-FR-REV-006](functional/rev.md) | v0.2 | Should | missing |  | No base revision, so no stale state. |
+| [LW-FR-REV-007](functional/rev.md) | v0.2 | Must | missing |  | No partial accept of a proposal. |
 
 ## RND
 
