@@ -1,11 +1,11 @@
-# Тестируемость (TST)
+# Testability (TST)
 
-Покрытие кодом ведётся в [coverage.md](../coverage.md), пока набор не перенесён в файлы шаблона (LW-NFR-TST-005).
+Code coverage is tracked in [coverage.md](../coverage.md) until the set moves to template files (LW-NFR-TST-005).
 
-| ID | Требование | Приёмка | MoSCoW | Фаза |
+| ID | Requirement | Acceptance | MoSCoW | Phase |
 |---|---|---|---|---|
-| LW-NFR-TST-001 | У каждого Must фазы v0.1 есть автоматическая проверка в CI или явный ручной шаг в [v0.1-scope.md](../v0.1-scope.md). | Таблица v0.1 не содержит Must без ссылки на тест или на ручной шаг. | Must | v0.1 |
-| LW-NFR-TST-002 | В репозитории есть фикстуры: минимальный документ, документ с битой ссылкой, документ чужой формы. | Три фикстуры лежат в дереве. Первая проходит проверку, две другие не проходят. | Must | v0.1 |
-| LW-NFR-TST-003 | Маршруты `/health`, `/ready`, чтение модели, запись модели и отказ политики покрыты тестом на временном порту и временном каталоге. | Тест не использует общий порт машины и удаляет каталог после себя. Отказ политики не меняет файл. | Must | v0.2 |
-| LW-NFR-TST-004 | После переноса в формат шаблона пакета тест ссылается на требование маркером OpenFastTrace `req~<ID>~1`. | Пока LW-NFR-TST-005 не выполнен, маркер не требуется. После переноса проверка трассировки находит маркер у каждого Must v0.1. | Should | v1.0 |
-| LW-NFR-TST-005 | После фиксации состава v0.1 строки этого набора переносятся в файлы шаблона пакета, по одному требованию на файл. Прежний идентификатор `LW-*` записывается в `source`. Каталог `requirements/linked-workspace` удаляется из `narrative_sets`. | В `reqs.config.yaml` нет этого каталога в `narrative_sets`. `make check` проходит на файлах шаблона. У каждой перенесённой строки в `source` есть прежний идентификатор. | Must | v0.2 |
+| LW-NFR-TST-001 | Every Must of phase v0.1 has an automated check in CI or an explicit manual step in [v0.1-scope.md](../v0.1-scope.md). | The v0.1 table contains no Must without a reference to a test or a manual step. | Must | v0.1 |
+| LW-NFR-TST-002 | The repository has fixtures: a minimal document, a document with a broken reference, a document of a foreign shape. | The three fixtures are in the tree. The first passes validation, the other two fail. | Must | v0.1 |
+| LW-NFR-TST-003 | The `/health` and `/ready` routes, model read, model write and policy denial are covered by a test on a temporary port and a temporary directory. | The test does not use a shared machine port and deletes the directory afterwards. A policy denial does not change the file. | Must | v0.2 |
+| LW-NFR-TST-004 | After the move to the package template format, a test refers to a requirement with the OpenFastTrace marker `req~<ID>~1`. | Until LW-NFR-TST-005 is done, the marker is not required. After the move, the trace check finds a marker for every Must of v0.1. | Should | v1.0 |
+| LW-NFR-TST-005 | After the v0.1 scope is fixed, the rows of this set move into package template files, one requirement per file. The former `LW-*` identifier is written to `source`. The `requirements/linked-workspace` directory is removed from `narrative_sets`. | `reqs.config.yaml` has no such directory in `narrative_sets`. `make check` passes on the template files. Every moved row has its former identifier in `source`. | Must | v0.2 |

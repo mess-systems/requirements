@@ -1,13 +1,13 @@
-# Рендер и экспорт (RND)
+# Rendering and export (RND)
 
-Холст, PNG без браузера и SVG рисуются одним конвейером. Экспорт не создаёт второй формат модели.
+The canvas, browserless PNG and SVG are drawn by one pipeline. Export does not create a second model format.
 
-| ID | Требование | Приёмка | MoSCoW | Фаза |
+| ID | Requirement | Acceptance | MoSCoW | Phase |
 |---|---|---|---|---|
-| LW-FR-RND-001 | Холст, PNG и SVG вызывают один конвейер раскладки и фигур. | Тест сравнивает набор фигур холста и SVG для одной фикстуры: те же идентификаторы узлов и рёбер. | Must | v0.1 |
-| LW-FR-RND-002 | Активный view экспортируется в PNG и в SVG. | Оба файла непусты. PNG строится без браузера в команде поставки. | Must | v0.1 |
-| LW-FR-RND-003 | Экспорт Markdown имеет два явных пункта: активный view и все views. Скрытого модификатора у кнопки нет. | Меню содержит оба пункта. Файл «все views» содержит имя каждого view фикстуры. | Must | v0.1 |
-| LW-FR-RND-004 | Активный view экспортируется в Mermaid. Подписи типов в легенде экспорта — на английском, имена elements остаются как в модели. | Результат содержит идентификатор relation и имя element. Блок разбирается парсером Mermaid без ошибки синтаксиса. | Must | v0.1 |
-| LW-FR-RND-005 | Экспорт `.archjson` и повторная загрузка сохраняют множество elements, relations и views, их идентификаторы и имена. | Круговой тест на фикстуре с time layer сравнивает составленный граф до и после. | Must | v0.1 |
-| LW-FR-RND-006 | PNG и SVG можно снять в теме Light и в теме Dark. По умолчанию остаётся Light. | Два PNG одной фикстуры различаются цветом фона, оба читаются как изображения. | Should | v0.2 |
-| LW-FR-RND-007 | Страница wiki может вставить view: синтаксис вставки рисует view на странице, а не только ссылку открыть модель. | Страница с вставкой содержит фигуру узла этой view в предпросмотре. | Should | v0.2 |
+| LW-FR-RND-001 | Canvas, PNG and SVG call one layout and shape pipeline. | A test compares the shape sets of the canvas and SVG for one fixture: the same node and edge identifiers. | Must | v0.1 |
+| LW-FR-RND-002 | The active view is exported to PNG and to SVG. | Both files are non-empty. PNG is built without a browser by a command in the distribution. | Must | v0.1 |
+| LW-FR-RND-003 | Markdown export has two explicit items: the active view and all views. The button has no hidden modifier. | The menu contains both items. The "all views" file contains the name of every view in the fixture. | Must | v0.1 |
+| LW-FR-RND-004 | The active view is exported to Mermaid. Type labels in the export legend are in English; element names stay as in the model. | The result contains a relation identifier and an element name. The block is parsed by the Mermaid parser without a syntax error. | Must | v0.1 |
+| LW-FR-RND-005 | Exporting `.archjson` and loading it again preserves the set of elements, relations and views, their identifiers and names. | A round-trip test on a fixture with a time layer compares the composed graph before and after. | Must | v0.1 |
+| LW-FR-RND-006 | PNG and SVG can be captured in the Light theme and in the Dark theme. Light remains the default. | Two PNGs of one fixture differ in background color, and both read as images. | Should | v0.2 |
+| LW-FR-RND-007 | A wiki page can embed a view: the embed syntax draws the view on the page, not only a link to open the model. | A page with an embed contains a node shape of that view in the preview. | Should | v0.2 |

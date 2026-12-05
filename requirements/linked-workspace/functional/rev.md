@@ -1,10 +1,10 @@
-# Комментарии и ревью (REV)
+# Comments and review (REV)
 
-Комментарий не изменяет elements и relations. Proposal изменяет их только после отдельного действия человека.
+A comment does not change elements and relations. A proposal changes them only after a separate action by a person.
 
-| ID | Требование | Приёмка | MoSCoW | Фаза |
+| ID | Requirement | Acceptance | MoSCoW | Phase |
 |---|---|---|---|---|
-| LW-FR-REV-001 | Комментарий привязан к element, relation или view и лежит в отдельном файле workspace рядом с моделью. Файл версионируется в git. Хранятся автор, текст и время. Удаление комментария не меняет модель. | Комментарий к element виден после перезагрузки. Файл комментариев попадает в git-статус каталога workspace. Файл `.archjson` по элементам и связям совпадает с копией до комментария. | Must | v0.2 |
-| LW-FR-REV-002 | Proposal показывает diff модели. Применение — отдельное действие principal вида `human` с правом записи. До применения файл и холст не меняются. | Отклонённый proposal оставляет тот же канонический документ. Применённый proposal даёт документ, который проходит схему. | Must | v0.1 |
-| LW-FR-REV-003 | Набор изменений имеет состояние `open`, `accepted` или `rejected`. Если политика требует второго человека, автор набора не переводит его в `accepted`. | Автор без второго человека получает отказ. Запись отказа есть в аудите. | Should | v1.0 |
-| LW-FR-REV-004 | История сохранений видна в интерфейсе: кто, когда, какие идентификаторы затронуты. Источник — git каталога workspace или журнал с теми же полями. | После двух сохранений список показывает две записи. Выбор прежней записи восстанавливает документ, который проходит схему. | Should | v0.2 |
+| LW-FR-REV-001 | A comment is attached to an element, relation or view and lives in a separate workspace file next to the model. The file is versioned in git. Author, text and time are stored. Deleting a comment does not change the model. | A comment on an element is visible after reload. The comments file shows up in the git status of the workspace directory. The `.archjson` file matches the pre-comment copy in elements and relations. | Must | v0.2 |
+| LW-FR-REV-002 | A proposal shows a diff of the model. Applying it is a separate action by a principal of kind `human` with write access. Until it is applied, the file and the canvas do not change. | A rejected proposal leaves the same canonical document. An applied proposal gives a document that passes the schema. | Must | v0.1 |
+| LW-FR-REV-003 | A change set has the state `open`, `accepted` or `rejected`. If the policy requires a second person, the author of the set cannot move it to `accepted`. | The author without a second person gets a denial. The denial is recorded in the audit log. | Should | v1.0 |
+| LW-FR-REV-004 | Save history is visible in the UI: who, when, which identifiers were affected. The source is git of the workspace directory or a log with the same fields. | After two saves the list shows two entries. Selecting an earlier entry restores a document that passes the schema. | Should | v0.2 |

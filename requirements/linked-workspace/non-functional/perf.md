@@ -1,10 +1,10 @@
-# Производительность и масштаб (PERF)
+# Performance and scale (PERF)
 
-Пороги измеряются на том классе машины, на котором выполняется CI продукта (размещённый runner Linux), без внешней сети. Числа относятся к фикстурам репозитория, а не к произвольной модели заказчика.
+Thresholds are measured on the machine class that runs the product CI (a hosted Linux runner), without external network. The numbers apply to the repository fixtures, not to an arbitrary customer model.
 
-| ID | Требование | Приёмка | MoSCoW | Фаза |
+| ID | Requirement | Acceptance | MoSCoW | Phase |
 |---|---|---|---|---|
-| LW-NFR-PERF-001 | Проверка документа из 2 000 elements и 4 000 relations завершается не дольше 2 секунд. | Фикстура этого размера проверяется в CI. Время печатается. Прогон длиннее 2 секунд падает. | Must | v0.2 |
-| LW-NFR-PERF-002 | Перемещение одного узла на view из 500 узлов укладывается в 50 миллисекунд кадра в 9 из 10 измерений. | Сценарий без браузерной сети двигает один узел и записывает длительности. Девятый по возрастанию результат не больше 50 миллисекунд. | Must | v0.2 |
-| LW-NFR-PERF-003 | В локальной сессии из 5 клиентов правка одного element на документе из 500 elements видна остальным не позднее 1 секунды. | Стенд пяти клиентов измеряет время от записи до появления нового имени у четвёртого клиента. Порог — 1 секунда. | Should | v1.0 |
-| LW-NFR-PERF-004 | PNG view из 200 узлов строится без браузера не дольше 5 секунд. | Команда рендера фикстуры в CI завершается не дольше 5 секунд и пишет ненулевой файл. | Should | v1.0 |
+| LW-NFR-PERF-001 | Validating a document with 2,000 elements and 4,000 relations finishes in at most 2 seconds. | A fixture of this size is validated in CI. The time is printed. A run longer than 2 seconds fails. | Must | v0.2 |
+| LW-NFR-PERF-002 | Moving one node on a view of 500 nodes fits into a 50 millisecond frame in 9 out of 10 measurements. | A scenario without browser network moves one node and records the durations. The ninth result in ascending order is at most 50 milliseconds. | Must | v0.2 |
+| LW-NFR-PERF-003 | In a local session of 5 clients, an edit of one element in a document of 500 elements is visible to the others within 1 second. | A five-client setup measures the time from the write until the new name appears at the fourth client. The threshold is 1 second. | Should | v1.0 |
+| LW-NFR-PERF-004 | A PNG of a view with 200 nodes is built without a browser in at most 5 seconds. | The fixture render command in CI finishes in at most 5 seconds and writes a non-empty file. | Should | v1.0 |

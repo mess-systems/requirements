@@ -1,11 +1,11 @@
-# Метамодель и каталог типов (META)
+# Metamodel and type catalog (META)
 
-Каталог — данные, которые подставляет организация. Ядро не содержит текст спецификации ArchiMate. Имя «ArchiMate» допустимо только как прилагательное стиля примера. Товарный знак — The Open Group: [обзор ArchiMate](https://www.opengroup.org/archimate-forum/archimate-overview).
+The catalog is data that the organization supplies. The core contains no ArchiMate specification text. The name "ArchiMate" is allowed only as an adjective for the style of an example. The trademark belongs to The Open Group: [ArchiMate overview](https://www.opengroup.org/archimate-forum/archimate-overview).
 
-| ID | Требование | Приёмка | MoSCoW | Фаза |
+| ID | Requirement | Acceptance | MoSCoW | Phase |
 |---|---|---|---|---|
-| LW-FR-META-001 | Каталог типов — документ с коллекциями elements и relations. У типа есть короткое имя, слой и подпись. Пример в репозитории перечисляет имена и слои и не содержит текст спецификации. | В примере нет выдержек спецификации. Тип из примера имеет имя, слой и подпись. | Must | v0.1 |
-| LW-FR-META-002 | Тип element или relation вне активного каталога отвергается проверкой. | Фикстура с типом `NOT_A_TYPE` не проходит, сообщение называет поле `type`. | Must | v0.1 |
-| LW-FR-META-003 | Файл каталога — источник списка типов. Сборка, в которой таблица в коде расходится с файлом, не выпускается. Замена файла меняет допустимые типы без правки текста сообщений валидатора. | Тест равенства файла и таблицы падает на расхождении. После замены файла на каталог из одного типа проверка принимает этот тип и отвергает прежний. | Must | v0.1 |
-| LW-FR-META-004 | Каталог может ограничить, какие типы relation допустимы между какими типами element. Пара вне правила отвергается. | Правило «этот relation только между двумя названными типами» отвергает третий тип на конце. Каталог без правил принимает любую пару известных типов. | Should | v0.2 |
-| LW-FR-META-005 | В одном workspace может быть несколько каталогов. Модель явно ссылается на один каталог. | Две модели в одном workspace проверяются каждая своим каталогом. Модель без ссылки на каталог не выпускается, если каталогов больше одного. | Could | v1.0 |
+| LW-FR-META-001 | The type catalog is a document with collections of elements and relations. A type has a short name, a layer and a label. The example in the repository lists names and layers and contains no specification text. | The example has no excerpts from the specification. A type from the example has a name, a layer and a label. | Must | v0.1 |
+| LW-FR-META-002 | An element or relation type outside the active catalog is rejected by validation. | A fixture with the type `NOT_A_TYPE` fails, and the message names the `type` field. | Must | v0.1 |
+| LW-FR-META-003 | The catalog file is the source of the list of types. A build in which the table in code differs from the file is not released. Replacing the file changes the allowed types without editing the validator message texts. | The test comparing the file and the table fails on a mismatch. After replacing the file with a one-type catalog, validation accepts that type and rejects the previous one. | Must | v0.1 |
+| LW-FR-META-004 | The catalog can restrict which relation types are allowed between which element types. A pair outside the rule is rejected. | The rule "this relation only between two named types" rejects a third type at an end. A catalog without rules accepts any pair of known types. | Should | v0.2 |
+| LW-FR-META-005 | One workspace can contain several catalogs. A model refers to one catalog explicitly. | Two models in one workspace are each validated against their own catalog. A model without a catalog reference is not released if there is more than one catalog. | Could | v1.0 |

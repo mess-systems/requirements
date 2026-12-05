@@ -1,11 +1,11 @@
-# Совместная правка (COL)
+# Collaborative editing (COL)
 
-Реализация этой области — [Yjs](https://github.com/yjs/yjs): CRDT, присутствие, локальная отмена, отдельная проекция для чтения. Замена допустима, если она проходит все критерии этой страницы и ограничение C-10. Смена библиотеки не меняет файл `.archjson`.
+This area is implemented with [Yjs](https://github.com/yjs/yjs): CRDT, presence, local undo, a separate read projection. A replacement is allowed if it passes all criteria on this page and constraint C-10. Changing the library does not change the `.archjson` file.
 
-| ID | Требование | Приёмка | MoSCoW | Фаза |
+| ID | Requirement | Acceptance | MoSCoW | Phase |
 |---|---|---|---|---|
-| LW-FR-COL-001 | Два участника с правом записи правят один view в одной сессии. Сходящееся состояние сессии совпадает с тем, что затем записано в `.archjson`. | Тест двух клиентов: каждый создаёт свой element. После синхронизации оба документа содержат оба идентификатора. | Must | v0.1 |
-| LW-FR-COL-002 | Участник видит отображаемое имя другого участника и его курсор или выделение на холсте. | Второй клиент появляется в списке присутствия в течение 2 секунд после входа в локальной сессии. | Must | v0.1 |
-| LW-FR-COL-003 | Отмена снимает шаги только того участника, который её вызвал. | В тесте двух клиентов отмена у первого оставляет element, созданный вторым. | Must | v0.1 |
-| LW-FR-COL-004 | Сервер — источник решения о записи. Клиент без права записи получает проекцию только для чтения и не меняет документ на сервере. | Сообщение записи от клиента без права не меняет снимок сервера. Проекция не содержит element, который политика скрыла. | Must | v0.2 |
-| LW-FR-COL-005 | Одновременная правка разных elements не теряет ни одну из них. | Два клиента меняют имя разных elements в одном тике. Итог содержит оба новых имени. | Must | v0.1 |
+| LW-FR-COL-001 | Two participants with write access edit one view in one session. The converged session state matches what is then written to `.archjson`. | Two-client test: each creates its own element. After synchronization both documents contain both identifiers. | Must | v0.1 |
+| LW-FR-COL-002 | A participant sees the other participant's display name and their cursor or selection on the canvas. | In a local session, the second client appears in the presence list within 2 seconds after joining. | Must | v0.1 |
+| LW-FR-COL-003 | Undo removes only the steps of the participant who invoked it. | In a two-client test, undo by the first client keeps the element created by the second. | Must | v0.1 |
+| LW-FR-COL-004 | The server decides about writes. A client without write access receives a read-only projection and does not change the document on the server. | A write message from a client without access does not change the server snapshot. The projection does not contain an element that the policy has hidden. | Must | v0.2 |
+| LW-FR-COL-005 | Simultaneous edits of different elements lose neither of them. | Two clients rename different elements in the same tick. The result contains both new names. | Must | v0.1 |

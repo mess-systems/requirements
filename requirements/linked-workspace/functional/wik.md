@@ -1,10 +1,10 @@
 # Wiki (WIK)
 
-Страницы лежат в том же workspace, что и модели.
+Pages live in the same workspace as the models.
 
-| ID | Требование | Приёмка | MoSCoW | Фаза |
+| ID | Requirement | Acceptance | MoSCoW | Phase |
 |---|---|---|---|---|
-| LW-FR-WIK-001 | Страница — файл Markdown в каталоге workspace. Создание, правка и удаление страницы доступны в боковой панели. | Новая страница видна после перезагрузки процесса. Удаление убирает файл из каталога. | Must | v0.2 |
-| LW-FR-WIK-002 | Текст страницы принимает ссылку на другую страницу и ссылку на element. Переход по ссылке на element открывает модель и выделяет этот element. | Фикстура `[[Page]]` открывает страницу. Фикстура `[[el:id]]` выделяет element `id` на холсте. Неизвестный идентификатор показывает сообщение и не меняет модель. | Must | v0.2 |
-| LW-FR-WIK-003 | У страницы есть режим правки и режим предпросмотра. Предпросмотр показывает заголовки, списки, ссылки и вставку view. | Переключение режима не теряет несохранённый текст. Предпросмотр ссылки не исполняет разметку как код страницы. | Must | v0.2 |
-| LW-FR-WIK-004 | Поиск по workspace находит страницу по заголовку и element по имени. | Запрос с именем element из фикстуры возвращает этот идентификатор. Пустой каталог показывает пустой результат, а не ошибку. | Should | v0.2 |
+| LW-FR-WIK-001 | A page is a Markdown file in the workspace directory. Creating, editing and deleting a page is available in the side panel. | A new page is visible after a process restart. Deleting removes the file from the directory. | Must | v0.2 |
+| LW-FR-WIK-002 | Page text accepts a link to another page and a link to an element. Following an element link opens the model and selects that element. | The `[[Page]]` fixture opens the page. The `[[el:id]]` fixture selects element `id` on the canvas. An unknown identifier shows a message and does not change the model. | Must | v0.2 |
+| LW-FR-WIK-003 | A page has an edit mode and a preview mode. The preview shows headings, lists, links and view embeds. | Switching modes does not lose unsaved text. Previewing a link does not execute markup as page code. | Must | v0.2 |
+| LW-FR-WIK-004 | Workspace search finds a page by title and an element by name. | A query with an element name from the fixture returns that identifier. An empty directory shows an empty result, not an error. | Should | v0.2 |
