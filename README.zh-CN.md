@@ -21,7 +21,7 @@ python3 -m pip install -r requirements-docs.txt && make site
 
 ## 产品需求集
 
-`requirements/linked-workspace/` 是 [linked-workspace](https://github.com/mess-systems/linked-workspace) 的需求，按领域分表，体例与 skills-registry 第 2 版相同。这些不是模板文件，没有 front matter。目录写在 `reqs.config.yaml` 的 `narrative_sets` 中，校验器不会把它们当成单条需求。正文为俄语。
+`requirements/linked-workspace/` 是 [linked-workspace](https://github.com/mess-systems/linked-workspace) 的需求，按领域分表，体例与 skills-registry 第 2 版相同。这些不是模板文件，没有 front matter。目录写在 `reqs.config.yaml` 的 `narrative_sets` 中，校验器不会把它们当成单条需求。正文为英语（2026-12-05 翻译，标识符、优先级、阶段和状态未变）。
 
 ## 原则
 1. 一个文件对应一条需求，文件名即 ID，目录即范围。

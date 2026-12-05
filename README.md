@@ -30,7 +30,7 @@ The repository also holds a **catalogue of typical requirements** for classes of
 
 ## Product requirement sets
 
-`requirements/linked-workspace/` holds the requirements for [linked-workspace](https://github.com/mess-systems/linked-workspace) as area tables, in the style of skills-registry revision 2. These are not template files: they have no front matter. The directory is listed in `narrative_sets` in `reqs.config.yaml`, so the validator does not read it as one-file requirements. The text is Russian.
+`requirements/linked-workspace/` holds the requirements for [linked-workspace](https://github.com/mess-systems/linked-workspace) as area tables, in the style of skills-registry revision 2. These are not template files: they have no front matter. The directory is listed in `narrative_sets` in `reqs.config.yaml`, so the validator does not read it as one-file requirements. The text is English (translated on 2026-12-05; identifiers, priorities, phases and statuses unchanged).
 
 ## Principles
 1. **One file, one requirement.** File name is the ID, folder is the scope.
