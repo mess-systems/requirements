@@ -1,88 +1,88 @@
-# Заинтересованные стороны
+# Stakeholders
 
-Нормативный текст требования — в файле области. Здесь у каждой стороны цели, сценарии и список своих требований. Одно требование может стоять у двух сторон, если без него сценарий не выполняется. В метке `mess.systems/owner` стоит `team-architecture`: нейтральное имя группы, не человек и не реальная группа доступа.
+The normative requirement text is in the area file. Here each stakeholder has goals, scenarios and a list of their requirements. One requirement can appear under two stakeholders if a scenario cannot be done without it. The `mess.systems/owner` label holds `team-architecture`: a neutral group name, not a person and not a real access group.
 
-## Архитектор
+## Architect
 
-Цели: держать согласованную модель, а не набор рисунков; показать baseline и задуманное изменение; опубликовать view так, чтобы страница ссылалась на element.
+Goals: keep a consistent model rather than a set of drawings; show the baseline and the intended change; publish a view so that a page links to an element.
 
-Сценарии: [UC-01](use-cases.md), [UC-02](use-cases.md).
+Scenarios: [UC-01](use-cases.md), [UC-02](use-cases.md).
 
-| ID | Зачем стороне |
+| ID | Why it matters to this stakeholder |
 |---|---|
-| LW-FR-MDL-001…009 | один файл модели, который можно проверить |
-| LW-FR-META-001…005 | свой каталог типов, без текста чужой спецификации |
-| LW-FR-EDT-001…009 | рисовать и править view |
-| LW-FR-RND-001…007 | отдать картинку, Markdown, Mermaid и файл |
-| LW-FR-WIK-001…004 | страница рядом с моделью |
-| LW-FR-I18N-002, LW-FR-I18N-003 | имена в модели не переписываются сменой языка |
-| LW-NFR-A11Y-002 | подписи на холсте читаются в обеих темах |
+| LW-FR-MDL-001…009 | one model file that can be validated |
+| LW-FR-META-001…005 | their own type catalog, without someone else's specification text |
+| LW-FR-EDT-001…009 | draw and edit views |
+| LW-FR-RND-001…007 | hand over an image, Markdown, Mermaid and the file |
+| LW-FR-WIK-001…004 | a page next to the model |
+| LW-FR-I18N-002, LW-FR-I18N-003 | model names are not rewritten by a language change |
+| LW-NFR-A11Y-002 | canvas labels are readable in both themes |
 
-## Команда
+## Team
 
-Цели: править один view вместе; обсудить element, не ломая модель; принять или отклонить proposal.
+Goals: edit one view together; discuss an element without breaking the model; accept or reject a proposal.
 
-Сценарии: [UC-03](use-cases.md), [UC-04](use-cases.md).
+Scenarios: [UC-03](use-cases.md), [UC-04](use-cases.md).
 
-| ID | Зачем стороне |
+| ID | Why it matters to this stakeholder |
 |---|---|
-| LW-FR-COL-001…005 | одновременная правка и своя отмена |
-| LW-FR-REV-001…004 | комментарий, diff, история |
-| LW-FR-EDT-003, LW-FR-EDT-009 | клавиатура и понятный режим только чтения |
-| LW-FR-I18N-001 | интерфейс на EN, RU и zh |
-| LW-NFR-A11Y-001, LW-NFR-A11Y-003, LW-NFR-A11Y-004 | доступность интерфейса |
-| LW-NFR-PERF-002, LW-NFR-PERF-003 | правка остаётся отзывчивой |
+| LW-FR-COL-001…005 | simultaneous editing and one's own undo |
+| LW-FR-REV-001…004 | comment, diff, history |
+| LW-FR-EDT-003, LW-FR-EDT-009 | keyboard and a clear read-only mode |
+| LW-FR-I18N-001 | UI in EN, RU and zh |
+| LW-NFR-A11Y-001, LW-NFR-A11Y-003, LW-NFR-A11Y-004 | UI accessibility |
+| LW-NFR-PERF-002, LW-NFR-PERF-003 | editing stays responsive |
 
-## AI-агент
+## AI agent
 
-Цели: прочитать `.archjson`, предложить документ, который проходит схему, не записать его самому. Работать и из интерфейса, и через MCP, и через HTTP API.
+Goals: read `.archjson`, propose a document that passes the schema, and not write it by itself. Work from the UI, through MCP and through the HTTP API.
 
-Сценарии: [UC-05](use-cases.md).
+Scenarios: [UC-05](use-cases.md).
 
-| ID | Зачем стороне |
+| ID | Why it matters to this stakeholder |
 |---|---|
-| LW-FR-MDL-006, LW-FR-MDL-007 | опубликованный контракт и команда проверки |
-| LW-FR-AGT-001…009 | предложение, граница инструментов, MCP и API |
-| LW-FR-ACC-008 | агент — отдельный вид principal |
-| LW-FR-AUD-002 | в журнале видны и агент, и человек |
-| LW-NFR-SEC-004 | текст модели не становится инструкцией |
+| LW-FR-MDL-006, LW-FR-MDL-007 | a published contract and a validation command |
+| LW-FR-AGT-001…009 | proposal, tool limits, MCP and API |
+| LW-FR-ACC-008 | the agent is a separate principal kind |
+| LW-FR-AUD-002 | the log shows both the agent and the person |
+| LW-NFR-SEC-004 | model text does not become an instruction |
 
-## Эксплуатация
+## Operations
 
-Цели: поднять продукт одной командой на своей машине; поставить тот же образ рядом с Keycloak, Apache APISIX, agentgateway и Open Policy Agent; видеть здоровье, метрики, логи и трассы; восстановить каталог данных и обновить образ, не затерев файл.
+Goals: bring the product up with one command on one's own machine; run the same image next to Keycloak, Apache APISIX, agentgateway and Open Policy Agent; see health, metrics, logs and traces; restore the data directory and upgrade the image without overwriting a file.
 
-Сценарии: [UC-06](use-cases.md), [UC-07](use-cases.md), [UC-10](use-cases.md).
+Scenarios: [UC-06](use-cases.md), [UC-07](use-cases.md), [UC-10](use-cases.md).
 
-| ID | Зачем стороне |
+| ID | Why it matters to this stakeholder |
 |---|---|
-| LW-NFR-OPS-001…009 | запуск, конфигурация, здоровье, OTLP, копия, обновление |
-| LW-FR-DAT-008 | файлы переживают кэш сессии |
-| LW-NFR-PERF-001, LW-NFR-PERF-004 | проверка и рендер на заявленном размере |
-| LW-NFR-TST-001…004 | требования можно проверить |
-| LW-NFR-SEC-007 | процесс в контейнере не от root |
+| LW-NFR-OPS-001…009 | start, configuration, health, OTLP, backup, upgrade |
+| LW-FR-DAT-008 | files survive the session cache |
+| LW-NFR-PERF-001, LW-NFR-PERF-004 | validation and rendering at the stated size |
+| LW-NFR-TST-001…004 | requirements can be verified |
+| LW-NFR-SEC-007 | the container process does not run as root |
 
-## Кибербезопасность
+## Cybersecurity
 
-Цели: локально не требовать внешний вход; в compose contour знать, кто действует; решать доступ в одной точке; отличать человека и агента; не утечь секретом; не дать тексту модели перехватить агента; собирать зависимости из публичного реестра.
+Goals: require no external sign-in locally; know who acts in the compose contour; decide access at one point; tell a person from an agent; not leak a secret; not let model text hijack the agent; build dependencies from the public registry.
 
-Сценарии: [UC-07](use-cases.md), [UC-08](use-cases.md).
+Scenarios: [UC-07](use-cases.md), [UC-08](use-cases.md).
 
-| ID | Зачем стороне |
+| ID | Why it matters to this stakeholder |
 |---|---|
-| LW-FR-ACC-001…008 | порты аутентификации и авторизации |
-| LW-FR-AUD-001…004 | журнал действий |
-| LW-NFR-SEC-001…008 | секреты, реестр, SBOM, prompt injection, модель угроз |
-| LW-FR-AGT-002, LW-FR-AGT-004 | агент не пишет сам и не ходит к поставщику мимо шлюза |
+| LW-FR-ACC-001…008 | authentication and authorization ports |
+| LW-FR-AUD-001…004 | action log |
+| LW-NFR-SEC-001…008 | secrets, registry, SBOM, prompt injection, threat model |
+| LW-FR-AGT-002, LW-FR-AGT-004 | the agent does not write by itself and does not reach the provider around the gateway |
 
-## Данные
+## Data
 
-Цели: схема держит ссылки; изменение можно найти и откатить; элемент можно оценить и проследить; запись можно отдать в каталог, не встраивая каталог.
+Goals: the schema keeps references intact; a change can be found and rolled back; an element can be assessed and traced; a record can be handed to a catalog without embedding the catalog.
 
-Сценарии: [UC-01](use-cases.md), [UC-09](use-cases.md), [UC-10](use-cases.md).
+Scenarios: [UC-01](use-cases.md), [UC-09](use-cases.md), [UC-10](use-cases.md).
 
-| ID | Зачем стороне |
+| ID | Why it matters to this stakeholder |
 |---|---|
-| LW-FR-MDL-002…005, LW-FR-MDL-008 | форма модели и предел свойств |
-| LW-FR-META-004, LW-FR-META-005 | допустимые пары типов и несколько каталогов |
-| LW-FR-DAT-001…008 | круговой обмен, история, качество, lineage, каталог, импорт |
-| LW-NFR-OPS-007, LW-NFR-OPS-008 | копия и обновление не портят документы |
+| LW-FR-MDL-002…005, LW-FR-MDL-008 | model shape and the property limit |
+| LW-FR-META-004, LW-FR-META-005 | allowed type pairs and several catalogs |
+| LW-FR-DAT-001…008 | round trip, history, quality, lineage, catalog, import |
+| LW-NFR-OPS-007, LW-NFR-OPS-008 | backup and upgrade do not damage documents |
