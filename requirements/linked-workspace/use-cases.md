@@ -40,7 +40,7 @@ Related: LW-FR-REV-001…004, LW-FR-AGT-002, LW-FR-AGT-003, LW-FR-AUD-002.
 
 ## UC-05. The agent reads the model and proposes an edit
 
-Related: LW-FR-AGT-001…008, LW-FR-MDL-006, LW-NFR-SEC-004, LW-FR-ACC-008.
+Related: LW-FR-AGT-001…014, LW-FR-ACC-009, LW-FR-REV-005, LW-FR-MDL-006, LW-NFR-SEC-004, LW-FR-ACC-008.
 
 1. Without an API address, key and model identifier the agent is off; the rest of the product works.
 2. Through MCP or the HTTP API the agent reads the current workspace to the extent of the request.

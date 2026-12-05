@@ -17,7 +17,7 @@ A constraint is mandatory for all phases, even if the covering requirement is in
 | C-11 | By default the process sends no telemetry outside the organization boundary. The operator sets where OTLP goes. | LW-NFR-OPS-006 |
 | C-12 | UI colors and typography are [mess-systems/brand](https://github.com/mess-systems/brand) tokens and derived semantic tokens. No own set of hexadecimal colors is introduced. | LW-FR-EDT-004 |
 | C-13 | The public repository contains no secrets, internal network addresses, home paths or employer data. The lockfile uses only the public npm registry. | LW-NFR-SEC-001, LW-NFR-SEC-002 |
-| C-14 | The agent and MCP propose a change. A person with write access applies it. | LW-FR-AGT-002, LW-FR-AGT-005 |
+| C-14 | The agent and MCP propose a change. A person with write access applies it. | LW-FR-AGT-002, LW-FR-AGT-005, LW-FR-AGT-012, LW-FR-REV-005 |
 
 ## Run modes
 

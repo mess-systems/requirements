@@ -31,3 +31,5 @@ Each row names a threat and the requirement that covers it, or an accepted risk.
 | TH-10 | The session cache drifts from the files and is taken as the source of truth | LW-FR-DAT-008 |
 | TH-11 | An upgrade rewrites a file that the new schema does not accept | LW-NFR-OPS-008 |
 | TH-12 | An agent principal acts with a person's rights without a separate record | LW-FR-ACC-008, LW-FR-AUD-002 |
+| TH-13 | An MCP client with edit access floods the review queue, or hides a harmful operation among many harmless ones | LW-FR-AGT-014, LW-FR-REV-005 |
+| TH-14 | Text in a proposal (reason, evidence note, element name) instructs the reviewer or another agent | LW-NFR-SEC-004; the review panel shows proposal text as plain text |
