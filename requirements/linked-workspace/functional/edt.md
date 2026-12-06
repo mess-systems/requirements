@@ -35,3 +35,4 @@ The primary modifier is Ctrl on Linux and Windows and Command on macOS. The tabl
 | +, −, 0 | zoom in, zoom out, reset |
 | ? | shortcut help |
 | Ctrl+E | export menu |
+| LW-FR-EDT-010 | Import and export have HTTP entry points that mirror the editor actions: import of an `.archjson` document and export of the model as `.archjson`, Markdown or PNG. They use the same validation and write path as the editor. | An HTTP export as `.archjson` passes the schema. An HTTP import goes through the LW-FR-AGT-015 path and is visible in an open tab. | Should | v0.2 |
