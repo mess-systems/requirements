@@ -115,12 +115,12 @@ Counted from the area tables. Recount when rows change.
 |---|---|---|---|---|
 | FR-MDL | 9 | 8 | 1 | 0 |
 | FR-META | 5 | 3 | 1 | 1 |
-| FR-EDT | 9 | 7 | 2 | 0 |
+| FR-EDT | 10 | 7 | 3 | 0 |
 | FR-COL | 5 | 5 | 0 | 0 |
 | FR-REV | 7 | 4 | 3 | 0 |
-| FR-RND | 10 | 6 | 4 | 0 |
+| FR-RND | 11 | 6 | 5 | 0 |
 | FR-WIK | 4 | 3 | 1 | 0 |
-| FR-AGT | 14 | 11 | 2 | 1 |
+| FR-AGT | 21 | 16 | 4 | 1 |
 | FR-ACC | 9 | 8 | 1 | 0 |
 | FR-AUD | 4 | 2 | 2 | 0 |
 | FR-DAT | 8 | 4 | 3 | 1 |
@@ -130,10 +130,10 @@ Counted from the area tables. Recount when rows change.
 | NFR-OPS | 9 | 8 | 1 | 0 |
 | NFR-SEC | 8 | 6 | 2 | 0 |
 | NFR-TST | 6 | 4 | 2 | 0 |
-| **Total** | **119** | **88** | **28** | **3** |
+| **Total** | **128** | **93** | **32** | **3** |
 
 | Phase | Requirements |
 |---|---|
 | v0.1 | 49 |
-| v0.2 | 57 |
+| v0.2 | 66 |
 | v1.0 | 13 |

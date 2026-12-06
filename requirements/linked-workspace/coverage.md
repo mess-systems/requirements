@@ -12,8 +12,8 @@ The summary counts all requirements of the set. Must only is shown separately.
 
 | Slice | Total | present | partial | missing |
 |---|---|---|---|---|
-| All requirements | 119 | 23 | 40 | 56 |
-| Must only | 88 | 20 | 37 | 31 |
+| All requirements | 128 | 23 | 44 | 61 |
+| Must only | 93 | 20 | 40 | 33 |
 | Must of phase v0.1 | 49 | 19 | 24 | 6 |
 
 ## MDL
@@ -53,6 +53,7 @@ The summary counts all requirements of the set. Must only is shown separately.
 | [LW-FR-EDT-007](functional/edt.md) | v0.2 | Should | present | apps/workspace/src/client/collab-app.ts | elkjs layout writes view coordinates. |
 | [LW-FR-EDT-008](functional/edt.md) | v0.1 | Must | present | packages/arch-render/src/editor/grid.ts | Grid, snapping, zoom, fit and minimap exist. |
 | [LW-FR-EDT-009](functional/edt.md) | v0.2 | Must | partial | apps/workspace/src/client/collab-app.ts | Some buttons are disabled without write access. Not every action shows a reason. |
+| [LW-FR-EDT-010](functional/edt.md) | v0.2 | Should | missing |  | Import and export exist only in the editor. |
 
 ## COL
 
@@ -90,6 +91,7 @@ The summary counts all requirements of the set. Must only is shown separately.
 | [LW-FR-RND-008](functional/rnd.md) | v0.2 | Must | missing | apps/workspace/src/client/collab-app.ts | The canvas backing store equals the CSS size. The device pixel ratio is not used, on the canvas or on the minimap. |
 | [LW-FR-RND-009](functional/rnd.md) | v0.2 | Should | missing | packages/arch-render/src/editor | Scale is multiplied into fonts and borders without rounding. Zoom steps are 0.9 and 1.1 factors. No minimum label size. |
 | [LW-FR-RND-010](functional/rnd.md) | v0.2 | Should | missing | packages/arch-render/src/editor/nodes.ts | The property line can overlap a two-line title. |
+| [LW-FR-RND-011](functional/rnd.md) | v0.2 | Should | partial | packages/arch-render/src/editor/nodes.ts | The title is drawn first, but a node too small for its title is not reported and there is no placement strategy or automatic layout operation. |
 
 ## WIK
 
@@ -118,6 +120,13 @@ The summary counts all requirements of the set. Must only is shown separately.
 | [LW-FR-AGT-012](functional/agt.md) | v0.2 | Must | partial | apps/workspace/src/workspace/mcp.ts | `write_model` creates a proposal and leaves the file unchanged. No operation list, no base revision, no preview, no catalog check of the proposal. |
 | [LW-FR-AGT-013](functional/agt.md) | v0.2 | Must | missing |  | A proposal stores only the model identifier and the time. No principal, client, source, evidence or confidence. |
 | [LW-FR-AGT-014](functional/agt.md) | v0.2 | Should | missing |  | Proposals are kept in memory with no limit. |
+| [LW-FR-AGT-015](functional/agt.md) | v0.2 | Must | partial | apps/workspace/src/main.ts | `PUT` and `save` write the file and answer `ok` without updating an open room. Proposal accept already applies to the room. |
+| [LW-FR-AGT-016](functional/agt.md) | v0.2 | Must | partial | apps/workspace/src/workspace/mcp.ts | `canvas_snapshot` drops relation labels and properties, element tags and documentation, and view containers. |
+| [LW-FR-AGT-017](functional/agt.md) | v0.2 | Must | missing |  | Only `canvas_snapshot` and `canvas_act`. No list, get, proposal status, dry run or events. |
+| [LW-FR-AGT-018](functional/agt.md) | v0.2 | Must | missing |  | No way to propose a new model over MCP. |
+| [LW-FR-AGT-019](functional/agt.md) | v0.2 | Must | partial | apps/workspace/src/workspace/templates.ts | Identifiers carry a random suffix. Errors are plain strings without candidates. |
+| [LW-FR-AGT-020](functional/agt.md) | v0.2 | Should | missing |  | The catalog is a list of type names. |
+| [LW-FR-AGT-021](functional/agt.md) | v0.2 | Should | missing |  | `canvas_act` is capped at 200 operations; there is no import proposal. |
 
 ## ACC
 
