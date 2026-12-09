@@ -1,6 +1,6 @@
 # Покрытие текущим кодом
 
-Дата: 29.11.2026. Код: [mess-systems/linked-workspace](https://github.com/mess-systems/linked-workspace), ветка `main`, коммит `d4d53ed`. Пути в столбце «Где» — от корня этого репозитория. План `refactor/v1-clean` в покрытие не входит: это ещё не код.
+Дата: 10.12.2026. Код: [mess-systems/linked-workspace](https://github.com/mess-systems/linked-workspace), ветка `main`, коммит `f509a9a`. Пути в столбце «Где» — от корня этого репозитория. План `refactor/v1-clean` в покрытие не входит: это ещё не код.
 
 Статусы:
 
@@ -12,9 +12,9 @@
 
 | Срез | Всего | есть | частично | нет |
 |---|---|---|---|---|
-| Все требования | 105 | 23 | 37 | 45 |
-| Только Must | 79 | 20 | 34 | 25 |
-| Must фазы v0.1 | 49 | 19 | 24 | 6 |
+| Все требования | 85 | 35 | 28 | 22 |
+| Только Must | 66 | 33 | 25 | 8 |
+| Must фазы v0.1 | 38 | 18 | 18 | 2 |
 
 ## MDL
 
@@ -52,8 +52,8 @@
 | [LW-FR-EDT-006](functional/edt.md) | v0.2 | Should | частично | apps/workspace/src/client/collab-app.ts | Всплывающая правка узла и ребра есть, не все поля инспектора. |
 | [LW-FR-EDT-007](functional/edt.md) | v0.2 | Should | есть | apps/workspace/src/client/collab-app.ts | Раскладка elkjs пишет координаты view. |
 | [LW-FR-EDT-008](functional/edt.md) | v0.1 | Must | есть | packages/arch-render/src/editor/grid.ts | Сетка, привязка, масштаб, вписывание и миникарта есть. |
-| [LW-FR-EDT-009](functional/edt.md) | v0.2 | Must | частично | apps/workspace/src/client/collab-app.ts | Часть кнопок гаснет без права записи. Причины у каждого действия нет. |
-
+| [LW-FR-EDT-009](functional/edt.md) | v0.2 | Must | есть | apps/workspace/src/client | Read-only режим: write-действия недоступны с причиной (lw-chg-002). |
+| [LW-FR-EDT-010](functional/edt.md) | v0.2 | Must | есть | apps/workspace/src/workspace/proposal-decide.ts | Равные документы, одна история и один аудит на применение (lw-chg-012). |
 ## COL
 
 | ID | Фаза | MoSCoW | Статус | Где | Комментарий |
@@ -72,13 +72,14 @@
 | [LW-FR-REV-002](functional/rev.md) | v0.1 | Must | частично | packages/arch-agent | Агент отдаёт предложение, человек его применяет. Общего diff для любого proposal нет. |
 | [LW-FR-REV-003](functional/rev.md) | v1.0 | Should | нет |  | Состояний ревью набора нет. |
 | [LW-FR-REV-004](functional/rev.md) | v0.2 | Should | нет |  | История сохранений в интерфейсе не показывается. |
-
+| [LW-FR-REV-005](functional/rev.md) | v0.2 | Must | есть | apps/workspace/src/main.ts | Принимает только человек; агенту 403 (lw-chg-012). |
+| [LW-FR-REV-007](functional/rev.md) | v0.2 | Must | есть | apps/workspace/src/client/proposals-ui.ts | Частичное принятие с каскадом зависимых операций (lw-chg-009). |
 ## RND
 
 | ID | Фаза | MoSCoW | Статус | Где | Комментарий |
 |---|---|---|---|---|---|
-| [LW-FR-RND-001](functional/rnd.md) | v0.1 | Must | есть | packages/arch-render/src/editor | Холст, PNG и SVG идут через один конвейер. |
-| [LW-FR-RND-002](functional/rnd.md) | v0.1 | Must | есть | packages/arch-render/src/headless/render.ts | PNG без браузера и SVG активного view есть. |
+| [LW-FR-RND-001](functional/rnd.md) | v0.1 | Must | есть | packages/arch-render/src/editor | Один конвейер холста/PNG/SVG; view.containers рисуются как рамки (lw-chg-021). |
+| [LW-FR-RND-002](functional/rnd.md) | v0.1 | Must | есть | packages/arch-render/src/headless/render.ts | PNG без браузера; merged-шрифты дают латиницу и кириллицу (lw-chg-021). |
 | [LW-FR-RND-003](functional/rnd.md) | v0.1 | Must | частично | packages/arch-export/src/markdown/render-diagram-markdown.ts | Экспорт Markdown есть. Два явных пункта меню не разделены. |
 | [LW-FR-RND-004](functional/rnd.md) | v0.1 | Must | есть | packages/arch-export/src/mermaid/render-mermaid.ts | Экспорт Mermaid есть. |
 | [LW-FR-RND-005](functional/rnd.md) | v0.1 | Must | частично | packages/arch-core/src/io/archjson.ts | Файл пишется и читается. Отдельного кругового сравнения составленного графа нет. |
@@ -98,16 +99,22 @@
 
 | ID | Фаза | MoSCoW | Статус | Где | Комментарий |
 |---|---|---|---|---|---|
-| [LW-FR-AGT-001](functional/agt.md) | v0.1 | Must | частично | packages/arch-agent | Без трёх переменных агент не вызывается. В коде остаётся адрес поставщика по умолчанию. |
+| [LW-FR-AGT-001](functional/agt.md) | v0.1 | Must | есть | apps/workspace/src/client | llm-off hint с именами настроек и ссылкой на docs/agents.md (lw-chg-017). |
 | [LW-FR-AGT-002](functional/agt.md) | v0.1 | Must | есть | packages/arch-agent | Агент не применяет изменение сам. |
 | [LW-FR-AGT-003](functional/agt.md) | v0.1 | Must | частично | packages/arch-agent | Инструмент проверки есть. Отдельного запрета показать невалидный proposal нет. |
 | [LW-FR-AGT-004](functional/agt.md) | v0.2 | Must | нет | docs/DOCKER.md | В примере запуска нет сервиса agentgateway. |
-| [LW-FR-AGT-005](functional/agt.md) | v0.2 | Must | нет |  | MCP-сервера нет. |
-| [LW-FR-AGT-006](functional/agt.md) | v0.2 | Must | частично | apps/workspace/src/main.ts | REST чтения и записи моделей и страниц есть. Приёма proposal и общей проверки политики нет. |
+| [LW-FR-AGT-005](functional/agt.md) | v0.2 | Must | есть | apps/workspace/src/workspace/mcp.ts | Чтение, проверка и запись-proposal по MCP (lw-chg-013, lw-chg-017). |
+| [LW-FR-AGT-006](functional/agt.md) | v0.2 | Must | есть | apps/workspace/src/main.ts | HTTP через те же AuthProvider и PolicyEngine (lw-chg-012). |
 | [LW-FR-AGT-007](functional/agt.md) | v0.1 | Must | частично | packages/arch-agent | Инструменты ограничены рабочим каталогом. Контракт в подсказке всё ещё описывает поле версии. |
 | [LW-FR-AGT-008](functional/agt.md) | v0.2 | Should | нет |  | В запрос уходит более широкий снимок, чем выбранный фрагмент. |
 | [LW-FR-AGT-009](functional/agt.md) | v1.0 | Could | нет |  | Набора эталонных запросов нет. |
-
+| [LW-FR-AGT-015](functional/agt.md) | v0.2 | Must | есть | apps/workspace/src/workspace/proposal-decide.ts | Один путь записи HTTP и MCP; тест lw-chg-012 AC-4. |
+| [LW-FR-AGT-016](functional/agt.md) | v0.2 | Must | есть | apps/workspace/src/workspace/mcp.ts | Ревизия 2026-07-28 на SDK; envelope-less отказ понятный; legacy не обслуживается (lw-chg-013, lw-chg-021). |
+| [LW-FR-AGT-017](functional/agt.md) | v0.2 | Must | есть | apps/workspace/src/workspace/mcp.ts | Полный snapshot, SSE с replay, idempotencyKey (lw-chg-013, lw-chg-016). |
+| [LW-FR-AGT-018](functional/agt.md) | v0.2 | Must | есть | apps/workspace/src/workspace/proposal-document.ts | model_create только proposal; read-back по целевому id (lw-chg-014, lw-chg-021). |
+| [LW-FR-AGT-019](functional/agt.md) | v0.2 | Must | есть | apps/workspace/src/workspace/proposals.ts | Читаемые стабильные id и структурированные ошибки (lw-chg-010). |
+| [LW-FR-AGT-020](functional/agt.md) | v0.2 | Must | есть | packages/arch-core/src | Самоописываемый каталог и describe_type (lw-chg-015). |
+| [LW-FR-AGT-021](functional/agt.md) | v0.2 | Must | есть | apps/workspace/src/workspace/proposal-document.ts | Импорт целого документа одним proposal с лимитом размера (lw-chg-014). |
 ## ACC
 
 | ID | Фаза | MoSCoW | Статус | Где | Комментарий |
@@ -125,7 +132,7 @@
 
 | ID | Фаза | MoSCoW | Статус | Где | Комментарий |
 |---|---|---|---|---|---|
-| [LW-FR-AUD-001](functional/aud.md) | v0.2 | Must | нет |  | Журнала действий с результатом allow или deny нет. |
+| [LW-FR-AUD-001](functional/aud.md) | v0.2 | Must | есть | apps/workspace/src/workspace/audit.ts | Журнал в DATA_DIR для обоих транспортов (lw-chg-021). |
 | [LW-FR-AUD-002](functional/aud.md) | v0.2 | Must | нет |  | Применение предложения не пишет оба субъекта. |
 | [LW-FR-AUD-003](functional/aud.md) | v1.0 | Should | нет |  | Выгрузки журнала нет. |
 | [LW-FR-AUD-004](functional/aud.md) | v1.0 | Should | нет |  | Журнала, который только дописывается, нет. |
