@@ -113,7 +113,7 @@
 | [LW-FR-AGT-017](functional/agt.md) | v0.2 | Must | есть | apps/workspace/src/workspace/mcp.ts | Полный snapshot, SSE с replay, idempotencyKey (lw-chg-013, lw-chg-016). |
 | [LW-FR-AGT-018](functional/agt.md) | v0.2 | Must | есть | apps/workspace/src/workspace/proposal-document.ts | model_create только proposal; read-back по целевому id (lw-chg-014, lw-chg-021). |
 | [LW-FR-AGT-019](functional/agt.md) | v0.2 | Must | есть | apps/workspace/src/workspace/proposals.ts | Читаемые стабильные id и структурированные ошибки (lw-chg-010). |
-| [LW-FR-AGT-020](functional/agt.md) | v0.2 | Must | есть | packages/arch-core/src | Самоописываемый каталог и describe_type (lw-chg-015). |
+| [LW-FR-AGT-020](functional/agt.md) | v0.2 | Must | есть | packages/arch-core/src | Самоописываемый каталог, describe_type и icon packs как данные (lw-chg-015, lw-chg-020). |
 | [LW-FR-AGT-021](functional/agt.md) | v0.2 | Must | есть | apps/workspace/src/workspace/proposal-document.ts | Импорт целого документа одним proposal с лимитом размера (lw-chg-014). |
 ## ACC
 
@@ -198,7 +198,7 @@
 | [LW-NFR-SEC-002](non-functional/sec.md) | v0.1 | Must | частично | .github/workflows/ci.yml | Установка идёт с frozen lockfile. Проверки, что реестр только публичный, в CI нет. |
 | [LW-NFR-SEC-003](non-functional/sec.md) | v0.2 | Must | нет |  | SBOM к выпуску не прилагается. Выпуска образа с таким артефактом нет. |
 | [LW-NFR-SEC-004](non-functional/sec.md) | v0.2 | Must | нет |  | Набора фикстур prompt injection нет. Поля модели не выделены отдельным блоком данных. |
-| [LW-NFR-SEC-005](non-functional/sec.md) | v0.1 | Must | нет | SECURITY.md | Порядок сообщения об уязвимости есть; таблица угроз запланирована в close-out lw-chg-022 (policy-as-data seam). |
+| [LW-NFR-SEC-005](non-functional/sec.md) | v0.2 | Must | есть | requirements/linked-workspace/non-functional/sec.md | Таблица угроз TH-1…TH-15 включая policy-as-data seam, decision-log upload и icon packs (lw-chg-022/023/020). |
 | [LW-NFR-SEC-006](non-functional/sec.md) | v0.2 | Should | нет | apps/workspace/src/main.ts | Для JSON-ответов разрешён любой origin. |
 | [LW-NFR-SEC-007](non-functional/sec.md) | v0.1 | Must | нет | Dockerfile | Инструкция пользователя в образе не задана, процесс запускается от root. |
 | [LW-NFR-SEC-008](non-functional/sec.md) | v0.2 | Should | нет |  | Сверки лицензий зависимостей в CI нет. |

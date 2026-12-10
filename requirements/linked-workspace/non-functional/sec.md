@@ -31,3 +31,6 @@
 | TH-10 | Кэш сессии расходится с файлами и принимается за источник истины | LW-FR-DAT-008 |
 | TH-11 | Обновление переписывает файл, который новая схема не принимает | LW-NFR-OPS-008 |
 | TH-12 | Principal агента действует с правами человека без отдельной записи | LW-FR-ACC-008, LW-FR-AUD-002 |
+| TH-13 | Подмена policy-данных (Rego/data.json) меняет разрешения без кода | LW-NFR-SEC-005, LW-FR-AGT-020: политики как данные версионируются в git, opa test в pinned-образе, fail-closed при недоступности OPA (lw-chg-022) |
+| TH-14 | Подделка или флуд decision-log upload раздувает аудит или скрывает решения | LW-FR-AUD-001, LW-FR-AUD-002: constant-time bearer, metadata-only записи, correlation по decision_id (lw-chg-023) |
+| TH-15 | Vendor icon pack приносит непроверенный SVG или ложную лицензию | LW-NFR-SEC-005: манифест с обязательными license/source, валидация при загрузке, invalid packs skipped (lw-chg-020) |
