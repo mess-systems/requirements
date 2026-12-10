@@ -52,7 +52,7 @@
 | [LW-FR-EDT-006](functional/edt.md) | v0.2 | Should | частично | apps/workspace/src/client/collab-app.ts | Всплывающая правка узла и ребра есть, не все поля инспектора. |
 | [LW-FR-EDT-007](functional/edt.md) | v0.2 | Should | есть | apps/workspace/src/client/collab-app.ts | Раскладка elkjs пишет координаты view. |
 | [LW-FR-EDT-008](functional/edt.md) | v0.1 | Must | есть | packages/arch-render/src/editor/grid.ts | Сетка, привязка, масштаб, вписывание и миникарта есть. |
-| [LW-FR-EDT-009](functional/edt.md) | v0.2 | Must | есть | apps/workspace/src/client | Read-only режим: write-действия недоступны с причиной (lw-chg-002). |
+| [LW-FR-EDT-009](functional/edt.md) | v0.2 | Must | есть | apps/workspace/src/client | Read-only и affordance-гейтинг save/edit с локализованной причиной; чип несохранённого, список изменений, discard без перезагрузки (lw-chg-002, lw-chg-025). |
 | [LW-FR-EDT-010](functional/edt.md) | v0.2 | Must | есть | apps/workspace/src/workspace/proposal-decide.ts | Равные документы, одна история и один аудит на применение (lw-chg-012). |
 ## COL
 
@@ -69,7 +69,7 @@
 | ID | Фаза | MoSCoW | Статус | Где | Комментарий |
 |---|---|---|---|---|---|
 | [LW-FR-REV-001](functional/rev.md) | v0.2 | Must | нет |  | Отдельного файла комментариев рядом с моделью нет. |
-| [LW-FR-REV-002](functional/rev.md) | v0.1 | Must | частично | packages/arch-agent | Агент отдаёт предложение, человек его применяет. Общего diff для любого proposal нет. |
+| [LW-FR-REV-002](functional/rev.md) | v0.2 | Must | есть | packages/arch-core/src/diff.ts | Общий изоморфный diff для любого proposal; review panel с summary и partial accept; save UX без dead-end (lw-chg-009, lw-chg-014, lw-chg-025). |
 | [LW-FR-REV-003](functional/rev.md) | v1.0 | Should | нет |  | Состояний ревью набора нет. |
 | [LW-FR-REV-004](functional/rev.md) | v0.2 | Should | нет |  | История сохранений в интерфейсе не показывается. |
 | [LW-FR-REV-005](functional/rev.md) | v0.2 | Must | есть | apps/workspace/src/main.ts | Принимает только человек; агенту 403 (lw-chg-012). |
@@ -198,7 +198,7 @@
 | [LW-NFR-SEC-002](non-functional/sec.md) | v0.1 | Must | частично | .github/workflows/ci.yml | Установка идёт с frozen lockfile. Проверки, что реестр только публичный, в CI нет. |
 | [LW-NFR-SEC-003](non-functional/sec.md) | v0.2 | Must | нет |  | SBOM к выпуску не прилагается. Выпуска образа с таким артефактом нет. |
 | [LW-NFR-SEC-004](non-functional/sec.md) | v0.2 | Must | нет |  | Набора фикстур prompt injection нет. Поля модели не выделены отдельным блоком данных. |
-| [LW-NFR-SEC-005](non-functional/sec.md) | v0.1 | Must | нет | SECURITY.md | В репозитории продукта есть порядок сообщения об уязвимости. Таблицы угроз TH-1…TH-12 там нет. |
+| [LW-NFR-SEC-005](non-functional/sec.md) | v0.1 | Must | нет | SECURITY.md | Порядок сообщения об уязвимости есть; таблица угроз запланирована в close-out lw-chg-022 (policy-as-data seam). |
 | [LW-NFR-SEC-006](non-functional/sec.md) | v0.2 | Should | нет | apps/workspace/src/main.ts | Для JSON-ответов разрешён любой origin. |
 | [LW-NFR-SEC-007](non-functional/sec.md) | v0.1 | Must | нет | Dockerfile | Инструкция пользователя в образе не задана, процесс запускается от root. |
 | [LW-NFR-SEC-008](non-functional/sec.md) | v0.2 | Should | нет |  | Сверки лицензий зависимостей в CI нет. |
