@@ -1,6 +1,6 @@
 # Coverage by the current code
 
-Date: 2026-11-29. Code: [mess-systems/linked-workspace](https://github.com/mess-systems/linked-workspace), branch `main`, commit `d4d53ed`. Paths in the "Where" column are relative to the root of that repository. The `refactor/v1-clean` plan is not part of the coverage: it is not code yet.
+Date: 2026-12-22 (partial update for #125 / PRs #129-#132 and #127 / PR #133 at commit `cbfa58c`; other rows retain the 2026-11-29 baseline at commit `d4d53ed`). Code: [mess-systems/linked-workspace](https://github.com/mess-systems/linked-workspace), branch `main`. Paths in the "Where" column are relative to the root of that repository. The `refactor/v1-clean` plan is not part of the coverage: it is not code yet.
 
 Statuses:
 
@@ -12,8 +12,8 @@ The summary counts all requirements of the set. Must only is shown separately.
 
 | Slice | Total | present | partial | missing |
 |---|---|---|---|---|
-| All requirements | 128 | 23 | 44 | 61 |
-| Must only | 93 | 20 | 40 | 33 |
+| All requirements | 134 | 33 | 43 | 58 |
+| Must only | 95 | 24 | 39 | 32 |
 | Must of phase v0.1 | 49 | 19 | 24 | 6 |
 
 ## MDL
@@ -29,6 +29,7 @@ The summary counts all requirements of the set. Must only is shown separately.
 | [LW-FR-MDL-007](functional/mdl.md) | v0.1 | Must | present | packages/arch-cli | The validate:archjson command returns a non-zero code on a schema error. |
 | [LW-FR-MDL-008](functional/mdl.md) | v0.2 | Should | present | packages/arch-core/src/schema/arch-types.ts | At most 100 non-empty string keys. |
 | [LW-FR-MDL-009](functional/mdl.md) | v0.1 | Must | missing | packages/arch-core/src/schema/arch-project.ts | The format version field is required. There is no revision URI in `$schema`. Old-shape branches exist in the code. |
+| [LW-FR-MDL-010](functional/mdl.md) | v0.2 | Must | present | schemas/archjson/1.json, packages/arch-core/src/arch-project.ts, apps/workspace/src/workspace/proposal-decide.ts | Optional service-catalog metadata (`owner`, `lifecycle`, `trustBoundary`, `resourceAttrs`, `externalRefs`, `evidence[]`) validated and preserved on proposal accept (#127, PR #133). |
 
 ## META
 
@@ -71,7 +72,7 @@ The summary counts all requirements of the set. Must only is shown separately.
 |---|---|---|---|---|---|
 | [LW-FR-REV-001](functional/rev.md) | v0.2 | Must | missing |  | No separate comments file next to the model. |
 | [LW-FR-REV-002](functional/rev.md) | v0.1 | Must | partial | packages/arch-agent | The agent returns a proposal and a person applies it. No common diff for any proposal. |
-| [LW-FR-REV-003](functional/rev.md) | v1.0 | Should | missing |  | No review states for a change set. |
+| [LW-FR-REV-003](functional/rev.md) | v1.0 | Should | partial | apps/workspace/src/workspace/proposals.ts, apps/workspace/src/workspace/proposal-decide.ts | Proposal states `pending`, `accepted`, `partially-accepted`, `rejected` and `stale` (decided proposals are never stale) implemented in #129; two-person author-separation policy check is not yet enforced. |
 | [LW-FR-REV-004](functional/rev.md) | v0.2 | Should | missing |  | Save history is not shown in the UI. |
 | [LW-FR-REV-005](functional/rev.md) | v0.2 | Must | missing |  | No review panel for MCP proposals. Accept all and reject are not implemented. |
 | [LW-FR-REV-006](functional/rev.md) | v0.2 | Should | missing |  | No base revision, so no stale state. |
@@ -90,8 +91,8 @@ The summary counts all requirements of the set. Must only is shown separately.
 | [LW-FR-RND-007](functional/rnd.md) | v0.2 | Should | partial | apps/workspace/src/workspace/wikilinks.ts | The embed syntax exists. The view is not drawn on the page; there is a jump to the model. |
 | [LW-FR-RND-008](functional/rnd.md) | v0.2 | Must | missing | apps/workspace/src/client/collab-app.ts | The canvas backing store equals the CSS size. The device pixel ratio is not used, on the canvas or on the minimap. |
 | [LW-FR-RND-009](functional/rnd.md) | v0.2 | Should | missing | packages/arch-render/src/editor | Scale is multiplied into fonts and borders without rounding. Zoom steps are 0.9 and 1.1 factors. No minimum label size. |
-| [LW-FR-RND-010](functional/rnd.md) | v0.2 | Should | missing | packages/arch-render/src/editor/nodes.ts | The property line can overlap a two-line title. |
-| [LW-FR-RND-011](functional/rnd.md) | v0.2 | Should | partial | packages/arch-render/src/editor/nodes.ts | The title is drawn first, but a node too small for its title is not reported and there is no placement strategy or automatic layout operation. |
+| [LW-FR-RND-010](functional/rnd.md) | v0.2 | Should | present | packages/arch-render/src/editor/nodes.ts | Node title, subtitle and property line do not overlap across zoom levels and truncate with ellipsis (#125, PR #129). |
+| [LW-FR-RND-011](functional/rnd.md) | v0.2 | Should | present | packages/arch-render/src/editor/nodes.ts, packages/arch-render/src/editor/edge-router.ts, apps/workspace/src/workspace/layout-validation.ts | Placement strategies, automatic layout, layout validation, container-first paint order (`GROUPING` before edges) and header-band label avoidance implemented (#125, PRs #129 and #131). |
 
 ## WIK
 
@@ -101,6 +102,8 @@ The summary counts all requirements of the set. Must only is shown separately.
 | [LW-FR-WIK-002](functional/wik.md) | v0.2 | Must | partial | apps/workspace/src/client/shell.ts | A page link opens the page. An element link shows a message and does not select the node. |
 | [LW-FR-WIK-003](functional/wik.md) | v0.2 | Must | partial | apps/workspace/src/client/shell.ts | Page preview exists. Markup completeness and view embeds are not done. |
 | [LW-FR-WIK-004](functional/wik.md) | v0.2 | Should | missing |  | No search across pages and element names. |
+| [LW-FR-WIK-005](functional/wik.md) | v0.2 | Should | present | apps/workspace/src/workspace/docs-index.ts, apps/workspace/src/workspace/wikilinks.ts, apps/workspace/src/workspace/pages.ts | MADR v4.0.0 ADR and OKF v0.3 note parsing plus deterministic reverse index from frontmatter refs and `[[el:id]]` wikilinks rebuilt from Git files (#127, PR #133). |
+| [LW-FR-WIK-006](functional/wik.md) | v0.2 | Should | present | apps/workspace/src/workspace/mcp.ts, apps/workspace/src/workspace/proposals.ts, apps/workspace/src/workspace/proposal-decide.ts | Read-only `doc_list`, `doc_get`, `doc_search` and proposal-gated `doc_propose` with secret-scan gate over MCP (#127, PR #133). |
 
 ## AGT
 
@@ -115,9 +118,9 @@ The summary counts all requirements of the set. Must only is shown separately.
 | [LW-FR-AGT-007](functional/agt.md) | v0.1 | Must | partial | packages/arch-agent | Tools are limited to the working directory. The contract in the prompt still describes the version field. |
 | [LW-FR-AGT-008](functional/agt.md) | v0.2 | Should | missing |  | The request carries a wider snapshot than the selected fragment. |
 | [LW-FR-AGT-009](functional/agt.md) | v1.0 | Could | missing |  | No set of reference requests. |
-| [LW-FR-AGT-010](functional/agt.md) | v0.2 | Must | missing | apps/workspace/src/workspace/mcp.ts | The handler is hand-written and does not use the SDK. No initialization and no stdio command. |
+| [LW-FR-AGT-010](functional/agt.md) | v0.2 | Must | present | apps/workspace/src/workspace/mcp.ts, apps/workspace/src/workspace/mcp-sdk.test.ts | Official MCP TypeScript SDK over Streamable HTTP `/mcp` and stdio `mess-arch mcp`, revisions `2025-03-26` through `2026-07-28`, `resources/list` and `prompts/list` (#125, PR #129). |
 | [LW-FR-AGT-011](functional/agt.md) | v0.2 | Must | missing |  | `read_model` returns a whole model. No view snapshot, no revision, no operation list. |
-| [LW-FR-AGT-012](functional/agt.md) | v0.2 | Must | partial | apps/workspace/src/workspace/mcp.ts | `write_model` creates a proposal and leaves the file unchanged. No operation list, no base revision, no preview, no catalog check of the proposal. |
+| [LW-FR-AGT-012](functional/agt.md) | v0.2 | Must | present | apps/workspace/src/workspace/mcp.ts, apps/workspace/src/workspace/canvas-ops.ts | `canvas_act` reads room-first (`readCurrentModel`), targets active `viewId`, syncs `viewEdges` for placed relations, exposes schema hints, and returns a validated proposal preview (#125, PRs #129-#132). |
 | [LW-FR-AGT-013](functional/agt.md) | v0.2 | Must | missing |  | A proposal stores only the model identifier and the time. No principal, client, source, evidence or confidence. |
 | [LW-FR-AGT-014](functional/agt.md) | v0.2 | Should | missing |  | Proposals are kept in memory with no limit. |
 | [LW-FR-AGT-015](functional/agt.md) | v0.2 | Must | partial | apps/workspace/src/main.ts | `PUT` and `save` write the file and answer `ok` without updating an open room. Proposal accept already applies to the room. |
@@ -127,6 +130,7 @@ The summary counts all requirements of the set. Must only is shown separately.
 | [LW-FR-AGT-019](functional/agt.md) | v0.2 | Must | partial | apps/workspace/src/workspace/templates.ts | Identifiers carry a random suffix. Errors are plain strings without candidates. |
 | [LW-FR-AGT-020](functional/agt.md) | v0.2 | Should | missing |  | The catalog is a list of type names. |
 | [LW-FR-AGT-021](functional/agt.md) | v0.2 | Should | missing |  | `canvas_act` is capped at 200 operations; there is no import proposal. |
+| [LW-FR-AGT-022](functional/agt.md) | v0.2 | Should | present | apps/workspace/src/workspace/mcp.ts, apps/workspace/src/workspace/docs-index.ts | Read-only `impact_analysis` MCP tool with BFS hop distance, `trustBoundary` crossings, affected owners and linked docs (#127, PR #133). |
 
 ## ACC
 
@@ -163,6 +167,7 @@ The summary counts all requirements of the set. Must only is shown separately.
 | [LW-FR-DAT-006](functional/dat.md) | v1.0 | Could | missing |  | The external dataset key in the lineage export is not defined. |
 | [LW-FR-DAT-007](functional/dat.md) | v0.1 | Must | present | packages/arch-import/src/compose-to-archjson.ts | Compose import gives a schema document and is covered by a test. |
 | [LW-FR-DAT-008](functional/dat.md) | v0.1 | Must | partial | apps/workspace/src/workspace/hydrate.ts | Autosave writes files. No test that deletes the session cache. |
+| [LW-FR-DAT-009](functional/dat.md) | v0.2 | Should | present | packages/arch-cli/src/commands/ingest.ts, packages/arch-cli/src/ingest/, packages/arch-cli/src/commands/import-compose.ts | Read-only `IngestAdapter` contract, deterministic delta runner, `compose` (consolidated with `import:compose`), `k8s` (names-only secrets) and `lineage` adapters emitting evidence-backed proposals (#127, PR #133). |
 
 ## I18N
 
@@ -217,6 +222,7 @@ The summary counts all requirements of the set. Must only is shown separately.
 | [LW-NFR-SEC-006](non-functional/sec.md) | v0.2 | Should | missing | apps/workspace/src/main.ts | Any origin is allowed for JSON responses. |
 | [LW-NFR-SEC-007](non-functional/sec.md) | v0.1 | Must | missing | Dockerfile | The image sets no user instruction; the process runs as root. |
 | [LW-NFR-SEC-008](non-functional/sec.md) | v0.2 | Should | missing |  | No dependency licence check in CI. |
+| [LW-NFR-SEC-009](non-functional/sec.md) | v0.2 | Must | present | apps/workspace/src/workspace/secret-scan.ts, apps/workspace/src/workspace/mcp.ts, packages/arch-cli/src/ingest/runner.ts | Deterministic `secret-scan` gate on MCP write, import, `doc_propose` and ingestion paths reporting field paths without echoing values (#127, PR #133). |
 
 ## TST
 

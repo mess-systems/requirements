@@ -12,6 +12,7 @@ Sign-in and log functions are the ACC and AUD areas. This area covers secrets, t
 | LW-NFR-SEC-006 | When `AUTH_MODE` is not `no-auth`, the CORS response does not allow any origin. In `no-auth`, the origin is limited to the local UI address from the configuration. | A test with a foreign Origin under `oidc` does not get that Origin reflected. | Should | v0.2 |
 | LW-NFR-SEC-007 | The process in the container image does not run as root. | Checking the user in a running container returns an identifier other than root. | Must | v0.1 |
 | LW-NFR-SEC-008 | CI checks dependency licences against a list compatible with AGPL-3.0-only. The maintainer approves the list. A dependency outside the list fails the build. | The list is in the repository and carries a note that the maintainer approved it, without a person's name. A test dependency with a licence outside the list gives a non-zero exit code. This item does not replace a legal opinion. | Should | v0.2 |
+| LW-NFR-SEC-009 | A deterministic `secret-scan` gate protects all MCP write, import, doc-propose and ingestion paths (`validate_operations`, `canvas_act`, `canvas_import`, `doc_propose`, `mess-arch ingest`). It rejects payloads containing private key headers, high-entropy tokens, cloud/API credential patterns or inline basic-auth URLs with a structured error naming the offending field path without echoing the secret value. Infrastructure ingestion carries only secret reference names, never secret values. | Submitting a payload with a private key header, bearer/API token, credentialed URL or high-entropy secret to any write, import, doc-propose or ingest path fails with a structured error naming the field path and containing none of the secret characters; Kubernetes `Secret` manifests and Compose `environment` blocks emit reference names only. | Must | v0.2 |
 
 ## Threat model
 
@@ -33,3 +34,4 @@ Each row names a threat and the requirement that covers it, or an accepted risk.
 | TH-12 | An agent principal acts with a person's rights without a separate record | LW-FR-ACC-008, LW-FR-AUD-002 |
 | TH-13 | An MCP client with edit access floods the review queue, or hides a harmful operation among many harmless ones | LW-FR-AGT-014, LW-FR-REV-005 |
 | TH-14 | Text in a proposal (reason, evidence note, element name) instructs the reviewer or another agent | LW-NFR-SEC-004; the review panel shows proposal text as plain text |
+| TH-15 | A secret or credential enters canonical models or `docs/` through an MCP write, import, doc proposal or artifact ingestion | LW-NFR-SEC-009 |
