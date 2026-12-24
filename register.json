@@ -396,6 +396,93 @@
     "path": "catalog/adlc/T-ADLC-003.md"
   },
   {
+    "id": "T-ADLC-004",
+    "title": "Обязательный прогон evals качества и безопасности в CI перед выпуском",
+    "type": "ADLC",
+    "scope": "adlc",
+    "capability": "evals",
+    "status": "draft",
+    "version": 1,
+    "owner": "role-ml-engineering",
+    "level": "MUST",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "source": [
+      "Каталог возможностей: модуль M-AI-MLSECOPS «Жизненный цикл моделей ИИ, evals и MLSecOps»",
+      "NIST AI RMF 1.0: MEASURE; ISO/IEC 42001:2023: A.6; DevSecOps Assessment Framework: T-MLMODEL-FILE, T-MLMODEL-VLN, T-MLMODEL-ROB"
+    ],
+    "tags": [
+      "evals",
+      "harness"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/adlc/T-ADLC-004.md"
+  },
+  {
+    "id": "T-ADLC-005",
+    "title": "Реестр ИИ-агентов, промптов и подключённых инструментов с владельцем",
+    "type": "ADLC",
+    "scope": "adlc",
+    "capability": "registry",
+    "status": "draft",
+    "version": 1,
+    "owner": "role-ai-governance",
+    "level": "MUST",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "source": [
+      "Каталог возможностей: модуль M-AI-GOV «Управление ИИ, политики, роли и риски ИИ»",
+      "NIST AI RMF 1.0: GOVERN; ISO/IEC 42001:2023: A.2, A.3, A.4, A.8; DevSecOps Assessment Framework: P-MLEDU-KB, P-MLROLE-RESP"
+    ],
+    "tags": [
+      "agents",
+      "registry"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/adlc/T-ADLC-005.md"
+  },
+  {
+    "id": "T-ADLC-006",
+    "title": "Ограничение автономности, прав и лимитов действий агентов",
+    "type": "ADLC",
+    "scope": "adlc",
+    "capability": "delivery",
+    "status": "draft",
+    "version": 1,
+    "owner": "role-ai-engineering",
+    "level": "MUST",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "source": [
+      "Каталог возможностей: модуль M-AI-GUARD «Защита ИИ в эксплуатации, guardrails и мониторинг»",
+      "NIST AI RMF 1.0: MANAGE; ISO/IEC 42001:2023: A.9; DevSecOps Assessment Framework: T-MLGUARD-VLN, T-MLGUARD-DEF"
+    ],
+    "tags": [
+      "agents",
+      "autonomy"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/adlc/T-ADLC-006.md"
+  },
+  {
     "id": "T-AI-001",
     "title": "Вызовы моделей только через корпоративный AI-шлюз",
     "type": "AI",
@@ -606,6 +693,878 @@
     "path": "catalog/ai/T-AI-006.md"
   },
   {
+    "id": "T-AI-007",
+    "title": "Политика ответственного использования ИИ и матрица ролей MLSecOps",
+    "type": "AI",
+    "scope": "ai",
+    "capability": "docs",
+    "status": "draft",
+    "version": 1,
+    "owner": "role-ai-governance",
+    "level": "MUST",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "source": [
+      "Каталог возможностей: модуль M-AI-GOV «Управление ИИ, политики, роли и риски ИИ»",
+      "NIST AI RMF 1.0: GOVERN; ISO/IEC 42001:2023: A.2, A.3, A.4, A.8; DevSecOps Assessment Framework: P-MLEDU-KB, P-MLROLE-RESP"
+    ],
+    "tags": [
+      "ai-governance",
+      "policy"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/ai/T-AI-007.md"
+  },
+  {
+    "id": "T-AI-008",
+    "title": "Единый реестр систем ИИ с классификацией риска и описанием ресурсов",
+    "type": "AI",
+    "scope": "ai",
+    "capability": "docs",
+    "status": "draft",
+    "version": 1,
+    "owner": "role-ai-governance",
+    "level": "MUST",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "source": [
+      "Каталог возможностей: модуль M-AI-GOV «Управление ИИ, политики, роли и риски ИИ»",
+      "NIST AI RMF 1.0: GOVERN; ISO/IEC 42001:2023: A.2, A.3, A.4, A.8; DevSecOps Assessment Framework: P-MLEDU-KB, P-MLROLE-RESP"
+    ],
+    "tags": [
+      "ai-inventory",
+      "risk"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/ai/T-AI-008.md"
+  },
+  {
+    "id": "T-AI-009",
+    "title": "Информирование заинтересованных сторон о применении и ограничениях ИИ",
+    "type": "AI",
+    "scope": "ai",
+    "capability": "assistant",
+    "status": "draft",
+    "version": 1,
+    "owner": "role-ai-governance",
+    "level": "SHOULD",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "source": [
+      "Каталог возможностей: модуль M-AI-GOV «Управление ИИ, политики, роли и риски ИИ»",
+      "NIST AI RMF 1.0: GOVERN; ISO/IEC 42001:2023: A.2, A.3, A.4, A.8; DevSecOps Assessment Framework: P-MLEDU-KB, P-MLROLE-RESP"
+    ],
+    "tags": [
+      "transparency",
+      "ai-governance"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/ai/T-AI-009.md"
+  },
+  {
+    "id": "T-AI-010",
+    "title": "Документирование контекста, назначения и ограничений системы ИИ",
+    "type": "AI",
+    "scope": "ai",
+    "capability": "docs",
+    "status": "draft",
+    "version": 1,
+    "owner": "role-ai-governance",
+    "level": "MUST",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "source": [
+      "Каталог возможностей: модуль M-AI-MAP «Картирование и оценка воздействия систем ИИ»",
+      "NIST AI RMF 1.0: MAP; ISO/IEC 42001:2023: A.5"
+    ],
+    "tags": [
+      "ai-map",
+      "documentation"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/ai/T-AI-010.md"
+  },
+  {
+    "id": "T-AI-011",
+    "title": "Оценка воздействия системы ИИ (AI Impact Assessment)",
+    "type": "AI",
+    "scope": "ai",
+    "capability": "docs",
+    "status": "draft",
+    "version": 1,
+    "owner": "role-ai-governance",
+    "level": "MUST",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "source": [
+      "Каталог возможностей: модуль M-AI-MAP «Картирование и оценка воздействия систем ИИ»",
+      "NIST AI RMF 1.0: MAP; ISO/IEC 42001:2023: A.5"
+    ],
+    "tags": [
+      "aia",
+      "iso42001"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/ai/T-AI-011.md"
+  },
+  {
+    "id": "T-AI-012",
+    "title": "Картирование режимов отказа и точек участия человека",
+    "type": "AI",
+    "scope": "ai",
+    "capability": "guard",
+    "status": "draft",
+    "version": 1,
+    "owner": "role-ml-engineering",
+    "level": "SHOULD",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "source": [
+      "Каталог возможностей: модуль M-AI-MAP «Картирование и оценка воздействия систем ИИ»",
+      "NIST AI RMF 1.0: MAP; ISO/IEC 42001:2023: A.5"
+    ],
+    "tags": [
+      "failure-modes",
+      "hitl"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/ai/T-AI-012.md"
+  },
+  {
+    "id": "T-AI-013",
+    "title": "Проверка безопасности и целостности файлов ML-моделей",
+    "type": "AI",
+    "scope": "ai",
+    "capability": "inference",
+    "status": "draft",
+    "version": 1,
+    "owner": "role-ml-engineering",
+    "level": "MUST",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "source": [
+      "Каталог возможностей: модуль M-AI-MLSECOPS «Жизненный цикл моделей ИИ, evals и MLSecOps»",
+      "NIST AI RMF 1.0: MEASURE; ISO/IEC 42001:2023: A.6; DevSecOps Assessment Framework: T-MLMODEL-FILE, T-MLMODEL-VLN, T-MLMODEL-ROB"
+    ],
+    "tags": [
+      "mlsecops",
+      "model-files"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/ai/T-AI-013.md"
+  },
+  {
+    "id": "T-AI-014",
+    "title": "Анализ ML/LLM-моделей на уязвимости до выпуска",
+    "type": "AI",
+    "scope": "ai",
+    "capability": "guard",
+    "status": "draft",
+    "version": 1,
+    "owner": "role-ml-engineering",
+    "level": "SHOULD",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "source": [
+      "Каталог возможностей: модуль M-AI-MLSECOPS «Жизненный цикл моделей ИИ, evals и MLSecOps»",
+      "NIST AI RMF 1.0: MEASURE; ISO/IEC 42001:2023: A.6; DevSecOps Assessment Framework: T-MLMODEL-FILE, T-MLMODEL-VLN, T-MLMODEL-ROB"
+    ],
+    "basis": [
+      "owasp-llm-top10"
+    ],
+    "tags": [
+      "mlsecops",
+      "vulnerabilities"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/ai/T-AI-014.md"
+  },
+  {
+    "id": "T-AI-015",
+    "title": "Проверка и повышение устойчивости (робастности) моделей",
+    "type": "AI",
+    "scope": "ai",
+    "capability": "guard",
+    "status": "draft",
+    "version": 1,
+    "owner": "role-ml-engineering",
+    "level": "SHOULD",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "source": [
+      "Каталог возможностей: модуль M-AI-MLSECOPS «Жизненный цикл моделей ИИ, evals и MLSecOps»",
+      "NIST AI RMF 1.0: MEASURE; ISO/IEC 42001:2023: A.6; DevSecOps Assessment Framework: T-MLMODEL-FILE, T-MLMODEL-VLN, T-MLMODEL-ROB"
+    ],
+    "tags": [
+      "robustness",
+      "mlsecops"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/ai/T-AI-015.md"
+  },
+  {
+    "id": "T-AI-016",
+    "title": "Воспроизводимый реестр моделей и контроль версий релизов",
+    "type": "AI",
+    "scope": "ai",
+    "capability": "docs",
+    "status": "draft",
+    "version": 1,
+    "owner": "role-ml-engineering",
+    "level": "MUST",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "source": [
+      "Каталог возможностей: модуль M-AI-MLSECOPS «Жизненный цикл моделей ИИ, evals и MLSecOps»",
+      "NIST AI RMF 1.0: MEASURE; ISO/IEC 42001:2023: A.6; DevSecOps Assessment Framework: T-MLMODEL-FILE, T-MLMODEL-VLN, T-MLMODEL-ROB"
+    ],
+    "tags": [
+      "mlops",
+      "registry"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/ai/T-AI-016.md"
+  },
+  {
+    "id": "T-AI-017",
+    "title": "Защитные ограждения (guardrails) на входе, выходе и вызовах инструментов",
+    "type": "AI",
+    "scope": "ai",
+    "capability": "guard",
+    "status": "draft",
+    "version": 1,
+    "owner": "role-ai-engineering",
+    "level": "MUST",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "source": [
+      "Каталог возможностей: модуль M-AI-GUARD «Защита ИИ в эксплуатации, guardrails и мониторинг»",
+      "NIST AI RMF 1.0: MANAGE; ISO/IEC 42001:2023: A.9; DevSecOps Assessment Framework: T-MLGUARD-VLN, T-MLGUARD-DEF"
+    ],
+    "basis": [
+      "owasp-llm-top10"
+    ],
+    "tags": [
+      "guardrails",
+      "runtime"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/ai/T-AI-017.md"
+  },
+  {
+    "id": "T-AI-018",
+    "title": "Регулярное тестирование ИИ на уязвимости в эксплуатации (red-teaming)",
+    "type": "AI",
+    "scope": "ai",
+    "capability": "guard",
+    "status": "draft",
+    "version": 1,
+    "owner": "role-security-engineers",
+    "level": "SHOULD",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "source": [
+      "Каталог возможностей: модуль M-AI-GUARD «Защита ИИ в эксплуатации, guardrails и мониторинг»",
+      "NIST AI RMF 1.0: MANAGE; ISO/IEC 42001:2023: A.9; DevSecOps Assessment Framework: T-MLGUARD-VLN, T-MLGUARD-DEF"
+    ],
+    "tags": [
+      "red-teaming",
+      "mlsecops"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/ai/T-AI-018.md"
+  },
+  {
+    "id": "T-AI-019",
+    "title": "Мониторинг дрейфа качества и механизм аварийной остановки (kill-switch)",
+    "type": "AI",
+    "scope": "ai",
+    "capability": "llm-traces",
+    "status": "draft",
+    "version": 1,
+    "owner": "role-ai-engineering",
+    "level": "MUST",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "source": [
+      "Каталог возможностей: модуль M-AI-GUARD «Защита ИИ в эксплуатации, guardrails и мониторинг»",
+      "NIST AI RMF 1.0: MANAGE; ISO/IEC 42001:2023: A.9; DevSecOps Assessment Framework: T-MLGUARD-VLN, T-MLGUARD-DEF"
+    ],
+    "tags": [
+      "monitoring",
+      "kill-switch"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/ai/T-AI-019.md"
+  },
+  {
+    "id": "T-AI-020",
+    "title": "Оценка и договорные требования к внешним ИИ-провайдерам",
+    "type": "AI",
+    "scope": "ai",
+    "capability": "docs",
+    "status": "draft",
+    "version": 1,
+    "owner": "role-procurement",
+    "level": "MUST",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "source": [
+      "Каталог возможностей: модуль M-AI-VENDOR «Внешние ИИ-провайдеры и третьи стороны»",
+      "ISO/IEC 42001:2023: A.10; NIST AI RMF 1.0: GOVERN, MANAGE"
+    ],
+    "tags": [
+      "ai-vendors",
+      "third-party"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/ai/T-AI-020.md"
+  },
+  {
+    "id": "T-AI-021",
+    "title": "Контроль и фильтрация данных, передаваемых во внешние модели",
+    "type": "AI",
+    "scope": "ai",
+    "capability": "gateway",
+    "status": "draft",
+    "version": 1,
+    "owner": "role-security-engineers",
+    "level": "MUST",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "source": [
+      "Каталог возможностей: модуль M-AI-VENDOR «Внешние ИИ-провайдеры и третьи стороны»",
+      "ISO/IEC 42001:2023: A.10; NIST AI RMF 1.0: GOVERN, MANAGE"
+    ],
+    "tags": [
+      "ai-dlp",
+      "external-ai"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/ai/T-AI-021.md"
+  },
+  {
+    "id": "T-AI-022",
+    "title": "Мониторинг изменений версий, SLA и резервных маршрутов внешних ИИ-API",
+    "type": "AI",
+    "scope": "ai",
+    "capability": "gateway",
+    "status": "draft",
+    "version": 1,
+    "owner": "role-ai-engineering",
+    "level": "SHOULD",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "source": [
+      "Каталог возможностей: модуль M-AI-VENDOR «Внешние ИИ-провайдеры и третьи стороны»",
+      "ISO/IEC 42001:2023: A.10; NIST AI RMF 1.0: GOVERN, MANAGE"
+    ],
+    "tags": [
+      "ai-sla",
+      "fallback"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/ai/T-AI-022.md"
+  },
+  {
+    "id": "T-BIZ-001",
+    "title": "Утверждённый бюджет ИТ и контроль отклонений по статьям",
+    "type": "BIZ",
+    "scope": "biz",
+    "capability": "billing",
+    "status": "draft",
+    "version": 1,
+    "owner": "role-it-finance",
+    "level": "MUST",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "source": [
+      "Каталог возможностей: модуль M-FIN-VENDOR «Бюджет, затраты и поставщики»",
+      "COBIT 7: APO06, APO10; ITIL (Version 5) / ITIL 4: Service financial management, Supplier management"
+    ],
+    "tags": [
+      "finops",
+      "budget"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/biz/T-BIZ-001.md"
+  },
+  {
+    "id": "T-BIZ-002",
+    "title": "Разнесение стоимости ИТ-ресурсов по услугам и продуктам",
+    "type": "BIZ",
+    "scope": "biz",
+    "capability": "billing",
+    "status": "draft",
+    "version": 1,
+    "owner": "role-it-finance",
+    "level": "SHOULD",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "source": [
+      "Каталог возможностей: модуль M-FIN-VENDOR «Бюджет, затраты и поставщики»",
+      "COBIT 7: APO06, APO10; ITIL (Version 5) / ITIL 4: Service financial management, Supplier management"
+    ],
+    "tags": [
+      "finops",
+      "showback"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/biz/T-BIZ-002.md"
+  },
+  {
+    "id": "T-BIZ-003",
+    "title": "Реестр поставщиков с оценкой критичности, SLA и плана выхода",
+    "type": "BIZ",
+    "scope": "biz",
+    "capability": "crm",
+    "status": "draft",
+    "version": 1,
+    "owner": "role-procurement",
+    "level": "MUST",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "source": [
+      "Каталог возможностей: модуль M-FIN-VENDOR «Бюджет, затраты и поставщики»",
+      "COBIT 7: APO06, APO10; ITIL (Version 5) / ITIL 4: Service financial management, Supplier management"
+    ],
+    "tags": [
+      "vendors",
+      "supply-chain"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/biz/T-BIZ-003.md"
+  },
+  {
+    "id": "T-COLLAB-001",
+    "title": "Реестр статей базы знаний с владельцем и сроком пересмотра",
+    "type": "COLLAB",
+    "scope": "collab",
+    "capability": "wiki",
+    "status": "draft",
+    "version": 1,
+    "owner": "role-knowledge-manager",
+    "level": "MUST",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "source": [
+      "Каталог возможностей: модуль M-ORG-KM «Организационные изменения, кадры и знания»",
+      "COBIT 7: APO07, BAI05, BAI08; ITIL (Version 5) / ITIL 4: Workforce and talent management, Organizational change management, Knowledge management"
+    ],
+    "tags": [
+      "knowledge"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/collab/T-COLLAB-001.md"
+  },
+  {
+    "id": "T-COLLAB-002",
+    "title": "Обязательная фиксация знаний при завершении задач и уходе сотрудников",
+    "type": "COLLAB",
+    "scope": "collab",
+    "capability": "wiki",
+    "status": "draft",
+    "version": 1,
+    "owner": "role-knowledge-manager",
+    "level": "SHOULD",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "source": [
+      "Каталог возможностей: модуль M-ORG-KM «Организационные изменения, кадры и знания»",
+      "COBIT 7: APO07, BAI05, BAI08; ITIL (Version 5) / ITIL 4: Workforce and talent management, Organizational change management, Knowledge management"
+    ],
+    "tags": [
+      "knowledge",
+      "offboarding"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/collab/T-COLLAB-002.md"
+  },
+  {
+    "id": "T-DATA-001",
+    "title": "Каталог наборов данных с метаданными и схемами",
+    "type": "DATA",
+    "scope": "data",
+    "capability": "data-catalog",
+    "status": "draft",
+    "version": 1,
+    "owner": "role-data-governance",
+    "level": "MUST",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "source": [
+      "Каталог возможностей: модуль M-DATA-MGT «Управление данными»",
+      "COBIT 7: APO14"
+    ],
+    "tags": [
+      "data-catalog"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/data/T-DATA-001.md"
+  },
+  {
+    "id": "T-DATA-002",
+    "title": "Автоматические проверки качества при приёме и преобразовании",
+    "type": "DATA",
+    "scope": "data",
+    "capability": "ingest",
+    "status": "draft",
+    "version": 1,
+    "owner": "role-data-engineering",
+    "level": "SHOULD",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "source": [
+      "Каталог возможностей: модуль M-DATA-MGT «Управление данными»",
+      "COBIT 7: APO14"
+    ],
+    "tags": [
+      "data-quality"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/data/T-DATA-002.md"
+  },
+  {
+    "id": "T-DATA-003",
+    "title": "Прослеживаемость происхождения данных (lineage)",
+    "type": "DATA",
+    "scope": "data",
+    "capability": "warehouse",
+    "status": "draft",
+    "version": 1,
+    "owner": "role-data-engineering",
+    "level": "SHOULD",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "source": [
+      "Каталог возможностей: модуль M-DATA-MGT «Управление данными»",
+      "COBIT 7: APO14"
+    ],
+    "tags": [
+      "lineage"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/data/T-DATA-003.md"
+  },
+  {
+    "id": "T-DATA-004",
+    "title": "Версионирование миграций схем БД в системе контроля версий",
+    "type": "DATA",
+    "scope": "data",
+    "capability": "sql",
+    "status": "draft",
+    "version": 1,
+    "owner": "role-database-engineering",
+    "level": "MUST",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "source": [
+      "Каталог возможностей: модуль M-DB-CHANGE «Управление изменениями баз данных»",
+      "DORA: Database change management; COBIT 7: BAI06, BAI07"
+    ],
+    "tags": [
+      "database",
+      "migrations"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/data/T-DATA-004.md"
+  },
+  {
+    "id": "T-DATA-005",
+    "title": "Предварительная проверка миграций на совместимость и план восстановления",
+    "type": "DATA",
+    "scope": "data",
+    "capability": "transform",
+    "status": "draft",
+    "version": 1,
+    "owner": "role-database-engineering",
+    "level": "MUST",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "source": [
+      "Каталог возможностей: модуль M-DB-CHANGE «Управление изменениями баз данных»",
+      "DORA: Database change management; COBIT 7: BAI06, BAI07"
+    ],
+    "tags": [
+      "database",
+      "expand-contract"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/data/T-DATA-005.md"
+  },
+  {
+    "id": "T-DATA-006",
+    "title": "Запрет ручных изменений схемы в продуктивных базах данных",
+    "type": "DATA",
+    "scope": "data",
+    "capability": "sql",
+    "status": "draft",
+    "version": 1,
+    "owner": "role-database-engineering",
+    "level": "MUST",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "source": [
+      "Каталог возможностей: модуль M-DB-CHANGE «Управление изменениями баз данных»",
+      "DORA: Database change management; COBIT 7: BAI06, BAI07"
+    ],
+    "tags": [
+      "database",
+      "constraint"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/data/T-DATA-006.md"
+  },
+  {
+    "id": "T-DATA-007",
+    "title": "Происхождение, лицензионная чистота и версионирование ИИ-датасетов",
+    "type": "DATA",
+    "scope": "data",
+    "capability": "data-catalog",
+    "status": "draft",
+    "version": 1,
+    "owner": "role-data-governance",
+    "level": "MUST",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "source": [
+      "Каталог возможностей: модуль M-AI-DATA «Данные и базы знаний для систем ИИ»",
+      "ISO/IEC 42001:2023: A.7; DevSecOps Assessment Framework: T-MLDATA-DT"
+    ],
+    "tags": [
+      "ai-data",
+      "provenance"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/data/T-DATA-007.md"
+  },
+  {
+    "id": "T-DATA-008",
+    "title": "Контроль прав доступа, фильтрация и актуальность баз знаний RAG",
+    "type": "DATA",
+    "scope": "data",
+    "capability": "docstore",
+    "status": "draft",
+    "version": 1,
+    "owner": "role-ai-engineering",
+    "level": "MUST",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "source": [
+      "Каталог возможностей: модуль M-AI-DATA «Данные и базы знаний для систем ИИ»",
+      "ISO/IEC 42001:2023: A.7; DevSecOps Assessment Framework: T-MLDATA-DT"
+    ],
+    "tags": [
+      "rag",
+      "kb"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/data/T-DATA-008.md"
+  },
+  {
+    "id": "T-DATA-009",
+    "title": "Защита выборок и баз знаний от отравления и скрытых инструкций",
+    "type": "DATA",
+    "scope": "data",
+    "capability": "ingest",
+    "status": "draft",
+    "version": 1,
+    "owner": "role-ml-engineering",
+    "level": "SHOULD",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "source": [
+      "Каталог возможностей: модуль M-AI-DATA «Данные и базы знаний для систем ИИ»",
+      "ISO/IEC 42001:2023: A.7; DevSecOps Assessment Framework: T-MLDATA-DT"
+    ],
+    "tags": [
+      "data-poisoning",
+      "mlsecops"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/data/T-DATA-009.md"
+  },
+  {
     "id": "T-DEVICE-001",
     "title": "Допуск к корпоративным данным по состоянию устройства",
     "type": "DEVICE",
@@ -710,6 +1669,557 @@
       "verified_by": []
     },
     "path": "catalog/gov/T-GOV-002.md"
+  },
+  {
+    "id": "T-GOV-003",
+    "title": "Документированная модель управления ИТ и матрица полномочий",
+    "type": "GOV",
+    "scope": "gov",
+    "capability": "policy",
+    "status": "draft",
+    "version": 1,
+    "owner": "role-it-governance",
+    "level": "MUST",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "source": [
+      "Каталог возможностей: модуль M-IT-GOV «Управление ИТ, стратегия и портфель»",
+      "COBIT 7: EDM01, EDM02, EDM04, EDM05; COBIT 7: APO01, APO02, APO05; ITIL (Version 5) / ITIL 4: Strategy management, Portfolio management"
+    ],
+    "basis": [
+      "iso-27001-2022"
+    ],
+    "tags": [
+      "governance",
+      "cobit"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/gov/T-GOV-003.md"
+  },
+  {
+    "id": "T-GOV-004",
+    "title": "Связь стратегии ИТ с измеримыми целями организации",
+    "type": "GOV",
+    "scope": "gov",
+    "capability": "policy",
+    "status": "draft",
+    "version": 1,
+    "owner": "role-it-governance",
+    "level": "MUST",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "source": [
+      "Каталог возможностей: модуль M-IT-GOV «Управление ИТ, стратегия и портфель»",
+      "COBIT 7: EDM01, EDM02, EDM04, EDM05; COBIT 7: APO01, APO02, APO05; ITIL (Version 5) / ITIL 4: Strategy management, Portfolio management"
+    ],
+    "tags": [
+      "strategy"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/gov/T-GOV-004.md"
+  },
+  {
+    "id": "T-GOV-005",
+    "title": "Единый реестр портфеля инициатив с оценкой выгод и затрат",
+    "type": "GOV",
+    "scope": "gov",
+    "capability": "catalog",
+    "status": "draft",
+    "version": 1,
+    "owner": "role-pmo",
+    "level": "MUST",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "source": [
+      "Каталог возможностей: модуль M-IT-GOV «Управление ИТ, стратегия и портфель»",
+      "COBIT 7: EDM01, EDM02, EDM04, EDM05; COBIT 7: APO01, APO02, APO05; ITIL (Version 5) / ITIL 4: Strategy management, Portfolio management"
+    ],
+    "tags": [
+      "portfolio"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/gov/T-GOV-005.md"
+  },
+  {
+    "id": "T-GOV-006",
+    "title": "План коммуникации и отчётности для заинтересованных сторон",
+    "type": "GOV",
+    "scope": "gov",
+    "capability": "policy",
+    "status": "draft",
+    "version": 1,
+    "owner": "role-it-governance",
+    "level": "SHOULD",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "source": [
+      "Каталог возможностей: модуль M-IT-GOV «Управление ИТ, стратегия и портфель»",
+      "COBIT 7: EDM01, EDM02, EDM04, EDM05; COBIT 7: APO01, APO02, APO05; ITIL (Version 5) / ITIL 4: Strategy management, Portfolio management"
+    ],
+    "tags": [
+      "stakeholders"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/gov/T-GOV-006.md"
+  },
+  {
+    "id": "T-GOV-007",
+    "title": "Актуальный репозиторий архитектуры и эталонных моделей",
+    "type": "GOV",
+    "scope": "gov",
+    "capability": "archrepo",
+    "status": "draft",
+    "version": 1,
+    "owner": "role-enterprise-architect",
+    "level": "MUST",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "source": [
+      "Каталог возможностей: модуль M-EA-INNOV «Корпоративная архитектура и инновации»",
+      "COBIT 7: APO03, APO04; ITIL (Version 5) / ITIL 4: Architecture management; DORA: Loosely coupled teams"
+    ],
+    "tags": [
+      "architecture"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/gov/T-GOV-007.md"
+  },
+  {
+    "id": "T-GOV-008",
+    "title": "Фиксация значимых архитектурных решений в формате ADR",
+    "type": "GOV",
+    "scope": "gov",
+    "capability": "adr",
+    "status": "draft",
+    "version": 1,
+    "owner": "role-enterprise-architect",
+    "level": "MUST",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "source": [
+      "Каталог возможностей: модуль M-EA-INNOV «Корпоративная архитектура и инновации»",
+      "COBIT 7: APO03, APO04; ITIL (Version 5) / ITIL 4: Architecture management; DORA: Loosely coupled teams"
+    ],
+    "tags": [
+      "adr",
+      "architecture"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/gov/T-GOV-008.md"
+  },
+  {
+    "id": "T-GOV-009",
+    "title": "Регламент технологических экспериментов и вывода в стандарт",
+    "type": "GOV",
+    "scope": "gov",
+    "capability": "catalog",
+    "status": "draft",
+    "version": 1,
+    "owner": "role-enterprise-architect",
+    "level": "SHOULD",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "source": [
+      "Каталог возможностей: модуль M-EA-INNOV «Корпоративная архитектура и инновации»",
+      "COBIT 7: APO03, APO04; ITIL (Version 5) / ITIL 4: Architecture management; DORA: Loosely coupled teams"
+    ],
+    "tags": [
+      "innovation",
+      "tech-radar"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/gov/T-GOV-009.md"
+  },
+  {
+    "id": "T-GOV-010",
+    "title": "Система менеджмента качества и регулярные метрики процессов",
+    "type": "GOV",
+    "scope": "gov",
+    "capability": "policy",
+    "status": "draft",
+    "version": 1,
+    "owner": "role-grc-manager",
+    "level": "SHOULD",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "source": [
+      "Каталог возможностей: модуль M-GRC-AUDIT «Качество, риски ИТ, соответствие и аудит»",
+      "COBIT 7: EDM03, APO11, APO12, DSS06, MEA01, MEA02, MEA03, MEA04; ITIL (Version 5) / ITIL 4: Risk management, Measurement and reporting, Continual improvement; NIST CSF 2.0: GV.RM, ID.IM"
+    ],
+    "tags": [
+      "quality",
+      "metrics"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/gov/T-GOV-010.md"
+  },
+  {
+    "id": "T-GOV-011",
+    "title": "Единый реестр рисков ИТ и критерии приемлемости риска",
+    "type": "GOV",
+    "scope": "gov",
+    "capability": "policy",
+    "status": "draft",
+    "version": 1,
+    "owner": "role-risk-manager",
+    "level": "MUST",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "source": [
+      "Каталог возможностей: модуль M-GRC-AUDIT «Качество, риски ИТ, соответствие и аудит»",
+      "COBIT 7: EDM03, APO11, APO12, DSS06, MEA01, MEA02, MEA03, MEA04; ITIL (Version 5) / ITIL 4: Risk management, Measurement and reporting, Continual improvement; NIST CSF 2.0: GV.RM, ID.IM"
+    ],
+    "basis": [
+      "iso-27001-2022"
+    ],
+    "tags": [
+      "risk"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/gov/T-GOV-011.md"
+  },
+  {
+    "id": "T-GOV-012",
+    "title": "Матрица внутренних контролей и применимых внешних требований",
+    "type": "GOV",
+    "scope": "gov",
+    "capability": "audit",
+    "status": "draft",
+    "version": 1,
+    "owner": "role-compliance",
+    "level": "MUST",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "source": [
+      "Каталог возможностей: модуль M-GRC-AUDIT «Качество, риски ИТ, соответствие и аудит»",
+      "COBIT 7: EDM03, APO11, APO12, DSS06, MEA01, MEA02, MEA03, MEA04; ITIL (Version 5) / ITIL 4: Risk management, Measurement and reporting, Continual improvement; NIST CSF 2.0: GV.RM, ID.IM"
+    ],
+    "tags": [
+      "compliance",
+      "controls"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/gov/T-GOV-012.md"
+  },
+  {
+    "id": "T-GOV-013",
+    "title": "План независимых проверок и отслеживание замечаний аудита",
+    "type": "GOV",
+    "scope": "gov",
+    "capability": "audit",
+    "status": "draft",
+    "version": 1,
+    "owner": "role-internal-audit",
+    "level": "SHOULD",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "source": [
+      "Каталог возможностей: модуль M-GRC-AUDIT «Качество, риски ИТ, соответствие и аудит»",
+      "COBIT 7: EDM03, APO11, APO12, DSS06, MEA01, MEA02, MEA03, MEA04; ITIL (Version 5) / ITIL 4: Risk management, Measurement and reporting, Continual improvement; NIST CSF 2.0: GV.RM, ID.IM"
+    ],
+    "tags": [
+      "audit",
+      "assurance"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/gov/T-GOV-013.md"
+  },
+  {
+    "id": "T-GOV-014",
+    "title": "План организационных изменений для значимых внедрений",
+    "type": "GOV",
+    "scope": "gov",
+    "capability": "policy",
+    "status": "draft",
+    "version": 1,
+    "owner": "role-change-manager",
+    "level": "SHOULD",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "source": [
+      "Каталог возможностей: модуль M-ORG-KM «Организационные изменения, кадры и знания»",
+      "COBIT 7: APO07, BAI05, BAI08; ITIL (Version 5) / ITIL 4: Workforce and talent management, Organizational change management, Knowledge management"
+    ],
+    "tags": [
+      "ocm"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/gov/T-GOV-014.md"
+  },
+  {
+    "id": "T-GOV-015",
+    "title": "Матрица компетенций и план закрытия дефицита навыков",
+    "type": "GOV",
+    "scope": "gov",
+    "capability": "catalog",
+    "status": "draft",
+    "version": 1,
+    "owner": "role-team-lead",
+    "level": "SHOULD",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "source": [
+      "Каталог возможностей: модуль M-ORG-KM «Организационные изменения, кадры и знания»",
+      "COBIT 7: APO07, BAI05, BAI08; ITIL (Version 5) / ITIL 4: Workforce and talent management, Organizational change management, Knowledge management"
+    ],
+    "tags": [
+      "people",
+      "skills"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/gov/T-GOV-015.md"
+  },
+  {
+    "id": "T-GOV-016",
+    "title": "Утверждённые политики ИБ и порядок исключений",
+    "type": "GOV",
+    "scope": "gov",
+    "capability": "policy",
+    "status": "draft",
+    "version": 1,
+    "owner": "role-ciso",
+    "level": "MUST",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "source": [
+      "Каталог возможностей: модуль M-SEC-GOV «Управление ИБ, политики, роли и риски ИБ»",
+      "COBIT 7: APO13; ITIL (Version 5) / ITIL 4: Information security management; NIST CSF 2.0: GV.OC, GV.RM, GV.RR, GV.PO, GV.OV, ID.RA, ID.IM"
+    ],
+    "basis": [
+      "iso-27001-2022"
+    ],
+    "tags": [
+      "security-policy"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/gov/T-GOV-016.md"
+  },
+  {
+    "id": "T-GOV-017",
+    "title": "Распределение ролей и ответственности в ИБ и DevSecOps",
+    "type": "GOV",
+    "scope": "gov",
+    "capability": "policy",
+    "status": "draft",
+    "version": 1,
+    "owner": "role-ciso",
+    "level": "MUST",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "source": [
+      "Каталог возможностей: модуль M-SEC-GOV «Управление ИБ, политики, роли и риски ИБ»",
+      "COBIT 7: APO13; ITIL (Version 5) / ITIL 4: Information security management; NIST CSF 2.0: GV.OC, GV.RM, GV.RR, GV.PO, GV.OV, ID.RA, ID.IM"
+    ],
+    "tags": [
+      "roles",
+      "security-champions"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/gov/T-GOV-017.md"
+  },
+  {
+    "id": "T-GOV-018",
+    "title": "Целевые метрики и регулярный надзор за программой ИБ",
+    "type": "GOV",
+    "scope": "gov",
+    "capability": "audit",
+    "status": "draft",
+    "version": 1,
+    "owner": "role-ciso",
+    "level": "SHOULD",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "source": [
+      "Каталог возможностей: модуль M-SEC-GOV «Управление ИБ, политики, роли и риски ИБ»",
+      "COBIT 7: APO13; ITIL (Version 5) / ITIL 4: Information security management; NIST CSF 2.0: GV.OC, GV.RM, GV.RR, GV.PO, GV.OV, ID.RA, ID.IM"
+    ],
+    "tags": [
+      "metrics",
+      "oversight"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/gov/T-GOV-018.md"
+  },
+  {
+    "id": "T-GOV-019",
+    "title": "Актуальный реестр конфигурационных единиц и их зависимостей (CMDB)",
+    "type": "GOV",
+    "scope": "gov",
+    "capability": "cmdb",
+    "status": "draft",
+    "version": 1,
+    "owner": "role-configuration-manager",
+    "level": "MUST",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "source": [
+      "Каталог возможностей: модуль M-CMDB-ITAM «Управление активами и конфигурациями (ITAM и CMDB)»",
+      "COBIT 7: BAI09, BAI10; ITIL (Version 5) / ITIL 4: IT asset management, Service configuration management; NIST CSF 2.0: ID.AM"
+    ],
+    "tags": [
+      "cmdb"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/gov/T-GOV-019.md"
+  },
+  {
+    "id": "T-GOV-020",
+    "title": "Учёт жизненного цикла аппаратных и программных активов",
+    "type": "GOV",
+    "scope": "gov",
+    "capability": "cmdb",
+    "status": "draft",
+    "version": 1,
+    "owner": "role-asset-manager",
+    "level": "SHOULD",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "source": [
+      "Каталог возможностей: модуль M-CMDB-ITAM «Управление активами и конфигурациями (ITAM и CMDB)»",
+      "COBIT 7: BAI09, BAI10; ITIL (Version 5) / ITIL 4: IT asset management, Service configuration management; NIST CSF 2.0: ID.AM"
+    ],
+    "tags": [
+      "itam",
+      "assets"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/gov/T-GOV-020.md"
+  },
+  {
+    "id": "T-GOV-021",
+    "title": "Политика владения и жизненного цикла корпоративных данных",
+    "type": "GOV",
+    "scope": "gov",
+    "capability": "policy",
+    "status": "draft",
+    "version": 1,
+    "owner": "role-data-governance",
+    "level": "MUST",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "source": [
+      "Каталог возможностей: модуль M-DATA-MGT «Управление данными»",
+      "COBIT 7: APO14"
+    ],
+    "tags": [
+      "data-governance"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/gov/T-GOV-021.md"
   },
   {
     "id": "T-IAM-001",
@@ -2025,6 +3535,292 @@
     "path": "catalog/iam/T-IAM-035.md"
   },
   {
+    "id": "T-IAM-036",
+    "title": "Реестр секретов с владельцем",
+    "type": "IAM",
+    "scope": "iam",
+    "capability": "secrets",
+    "status": "draft",
+    "version": 1,
+    "owner": "role-security-engineers",
+    "level": "MUST",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "source": [
+      "Пилот каталога возможностей: модуль M-SECRETS «Управление секретами»",
+      "DevSecOps Assessment Framework: T-DEV-SM, T-PROD-SM, T-CODE-SECDN"
+    ],
+    "basis": [
+      "nist-800-53r5"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/iam/T-IAM-036.md"
+  },
+  {
+    "id": "T-IAM-037",
+    "title": "Автоматическая доставка секретов потребителям",
+    "type": "IAM",
+    "scope": "iam",
+    "capability": "secrets",
+    "status": "draft",
+    "version": 1,
+    "owner": "role-security-engineers",
+    "level": "MUST",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "source": [
+      "Пилот каталога возможностей: модуль M-SECRETS «Управление секретами»",
+      "DevSecOps Assessment Framework: T-DEV-SM, T-PROD-SM, T-CODE-SECDN"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/iam/T-IAM-037.md"
+  },
+  {
+    "id": "T-IAM-038",
+    "title": "Динамические секреты для поддерживающих систем",
+    "type": "IAM",
+    "scope": "iam",
+    "capability": "secrets",
+    "status": "draft",
+    "version": 1,
+    "owner": "role-security-engineers",
+    "level": "SHOULD",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "source": [
+      "Пилот каталога возможностей: модуль M-SECRETS «Управление секретами»",
+      "DevSecOps Assessment Framework: T-DEV-SM, T-PROD-SM, T-CODE-SECDN"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/iam/T-IAM-038.md"
+  },
+  {
+    "id": "T-IAM-039",
+    "title": "Отзыв и замена найденного секрета в заданный срок",
+    "type": "IAM",
+    "scope": "iam",
+    "capability": "secrets",
+    "status": "draft",
+    "version": 1,
+    "owner": "role-security-engineers",
+    "level": "MUST",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "params": {
+      "revoke_hours": {
+        "type": "integer",
+        "default": 24,
+        "unit": "ч",
+        "description": "срок отзыва и замены найденного секрета"
+      }
+    },
+    "source": [
+      "Пилот каталога возможностей: модуль M-SECRETS «Управление секретами»",
+      "DevSecOps Assessment Framework: T-DEV-SM, T-PROD-SM, T-CODE-SECDN"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/iam/T-IAM-039.md"
+  },
+  {
+    "id": "T-IAM-040",
+    "title": "Журнал аудита доступа к секретам",
+    "type": "IAM",
+    "scope": "iam",
+    "capability": "secrets",
+    "status": "draft",
+    "version": 1,
+    "owner": "role-security-engineers",
+    "level": "MUST",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "source": [
+      "Пилот каталога возможностей: модуль M-SECRETS «Управление секретами»",
+      "DevSecOps Assessment Framework: T-DEV-SM, T-PROD-SM, T-CODE-SECDN"
+    ],
+    "basis": [
+      "nist-800-92"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/iam/T-IAM-040.md"
+  },
+  {
+    "id": "T-IAM-041",
+    "title": "Передача секретов между людьми только через хранилище",
+    "type": "IAM",
+    "scope": "iam",
+    "capability": "secrets",
+    "status": "draft",
+    "version": 1,
+    "owner": "role-security-engineers",
+    "level": "MUST",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "source": [
+      "Пилот каталога возможностей: модуль M-SECRETS «Управление секретами»",
+      "DevSecOps Assessment Framework: T-DEV-SM, T-PROD-SM, T-CODE-SECDN"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/iam/T-IAM-041.md"
+  },
+  {
+    "id": "T-IAM-042",
+    "title": "Федеративный выход из сессий (single logout) при отзыве доступа",
+    "type": "IAM",
+    "scope": "iam",
+    "capability": "sso",
+    "status": "draft",
+    "version": 1,
+    "owner": "role-iam-engineers",
+    "level": "SHOULD",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "source": [
+      "Каталог возможностей: модуль M-IAM «Управление идентичностями и доступом (IAM)»",
+      "NIST CSF 2.0: PR.AA; COBIT 7: DSS05; ITIL (Version 5) / ITIL 4: Information security management"
+    ],
+    "basis": [
+      "oidc-backchannel-logout"
+    ],
+    "tags": [
+      "sso",
+      "logout"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/iam/T-IAM-042.md"
+  },
+  {
+    "id": "T-IAM-043",
+    "title": "Централизованная точка принятия решений по доступу (PDP/PEP)",
+    "type": "IAM",
+    "scope": "iam",
+    "capability": "authz",
+    "status": "draft",
+    "version": 1,
+    "owner": "role-iam-engineers",
+    "level": "SHOULD",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "source": [
+      "Каталог возможностей: модуль M-IAM «Управление идентичностями и доступом (IAM)»",
+      "NIST CSF 2.0: PR.AA; COBIT 7: DSS05; ITIL (Version 5) / ITIL 4: Information security management"
+    ],
+    "basis": [
+      "nist-800-207"
+    ],
+    "tags": [
+      "authz",
+      "zero-trust"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/iam/T-IAM-043.md"
+  },
+  {
+    "id": "T-IAM-044",
+    "title": "Запись и контроль привилегированных сеансов в продуктивных средах",
+    "type": "IAM",
+    "scope": "iam",
+    "capability": "authz",
+    "status": "draft",
+    "version": 1,
+    "owner": "role-iam-engineers",
+    "level": "SHOULD",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "source": [
+      "Каталог возможностей: модуль M-IAM «Управление идентичностями и доступом (IAM)»",
+      "NIST CSF 2.0: PR.AA; COBIT 7: DSS05; ITIL (Version 5) / ITIL 4: Information security management"
+    ],
+    "tags": [
+      "pam",
+      "production"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/iam/T-IAM-044.md"
+  },
+  {
+    "id": "T-IAM-045",
+    "title": "Обязательный инструктаж по ИБ при онбординге и перед выдачей расширенного доступа",
+    "type": "IAM",
+    "scope": "iam",
+    "capability": "directory",
+    "status": "draft",
+    "version": 1,
+    "owner": "role-security-engineers",
+    "level": "MUST",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "source": [
+      "Каталог возможностей: модуль M-SEC-EDU «Обучение, осведомлённость и культура ИБ»",
+      "NIST CSF 2.0: PR.AT; OWASP SAMM v2.2.0: Education & Guidance; DevSecOps Assessment Framework: P-EDU-AWR, P-EDU-KB"
+    ],
+    "tags": [
+      "onboarding",
+      "awareness"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/iam/T-IAM-045.md"
+  },
+  {
     "id": "T-INFRA-001",
     "title": "Отказоустойчивое развёртывание в Kubernetes",
     "type": "INFRA",
@@ -2062,6 +3858,672 @@
       "verified_by": []
     },
     "path": "catalog/infra/T-INFRA-001.md"
+  },
+  {
+    "id": "T-INFRA-002",
+    "title": "Декларативное описание инфраструктуры как кода",
+    "type": "INFRA",
+    "scope": "infra",
+    "capability": "compute",
+    "status": "draft",
+    "version": 1,
+    "owner": "role-platform-engineering",
+    "level": "MUST",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "source": [
+      "Каталог возможностей: модуль M-PLATFORM «Платформенная инженерия и инфраструктура»",
+      "ITIL (Version 5) / ITIL 4: Infrastructure and platform management; DORA: Flexible infrastructure, Platform engineering"
+    ],
+    "tags": [
+      "iac",
+      "platform"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/infra/T-INFRA-002.md"
+  },
+  {
+    "id": "T-INFRA-003",
+    "title": "Платформенные шаблоны самообслуживания с базовыми политиками",
+    "type": "INFRA",
+    "scope": "infra",
+    "capability": "k8s",
+    "status": "draft",
+    "version": 1,
+    "owner": "role-platform-engineering",
+    "level": "SHOULD",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "source": [
+      "Каталог возможностей: модуль M-PLATFORM «Платформенная инженерия и инфраструктура»",
+      "ITIL (Version 5) / ITIL 4: Infrastructure and platform management; DORA: Flexible infrastructure, Platform engineering"
+    ],
+    "tags": [
+      "idp",
+      "golden-path"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/infra/T-INFRA-003.md"
+  },
+  {
+    "id": "T-INFRA-004",
+    "title": "Логическая и сетевая изоляция сред разработки, теста и продуктива",
+    "type": "INFRA",
+    "scope": "infra",
+    "capability": "storage",
+    "status": "draft",
+    "version": 1,
+    "owner": "role-platform-engineering",
+    "level": "MUST",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "source": [
+      "Каталог возможностей: модуль M-PLATFORM «Платформенная инженерия и инфраструктура»",
+      "ITIL (Version 5) / ITIL 4: Infrastructure and platform management; DORA: Flexible infrastructure, Platform engineering"
+    ],
+    "tags": [
+      "environments",
+      "isolation"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/infra/T-INFRA-004.md"
+  },
+  {
+    "id": "T-INFRA-005",
+    "title": "Определение RTO и RPO по критичности бизнес-услуг",
+    "type": "INFRA",
+    "scope": "infra",
+    "capability": "backup",
+    "status": "draft",
+    "version": 1,
+    "owner": "role-continuity-manager",
+    "level": "MUST",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "source": [
+      "Каталог возможностей: модуль M-CONTINUITY «Непрерывность ИТ-услуг и аварийное восстановление»",
+      "COBIT 7: DSS04; ITIL (Version 5) / ITIL 4: Service continuity management; NIST CSF 2.0: PR.IR, RC.RP"
+    ],
+    "tags": [
+      "bcp",
+      "dr"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/infra/T-INFRA-005.md"
+  },
+  {
+    "id": "T-INFRA-006",
+    "title": "Автоматизированное резервное копирование с защитой копий от удаления",
+    "type": "INFRA",
+    "scope": "infra",
+    "capability": "backup",
+    "status": "draft",
+    "version": 1,
+    "owner": "role-platform-engineering",
+    "level": "MUST",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "source": [
+      "Каталог возможностей: модуль M-CONTINUITY «Непрерывность ИТ-услуг и аварийное восстановление»",
+      "COBIT 7: DSS04; ITIL (Version 5) / ITIL 4: Service continuity management; NIST CSF 2.0: PR.IR, RC.RP"
+    ],
+    "tags": [
+      "backup"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/infra/T-INFRA-006.md"
+  },
+  {
+    "id": "T-INFRA-007",
+    "title": "Регулярные учения по восстановлению с замером фактических RTO/RPO",
+    "type": "INFRA",
+    "scope": "infra",
+    "capability": "backup",
+    "status": "draft",
+    "version": 1,
+    "owner": "role-continuity-manager",
+    "level": "MUST",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "source": [
+      "Каталог возможностей: модуль M-CONTINUITY «Непрерывность ИТ-услуг и аварийное восстановление»",
+      "COBIT 7: DSS04; ITIL (Version 5) / ITIL 4: Service continuity management; NIST CSF 2.0: PR.IR, RC.RP"
+    ],
+    "tags": [
+      "dr-drill"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/infra/T-INFRA-007.md"
+  },
+  {
+    "id": "T-INFRA-008",
+    "title": "Актуальный план непрерывности и аварийного восстановления (DRP)",
+    "type": "INFRA",
+    "scope": "infra",
+    "capability": "compute",
+    "status": "draft",
+    "version": 1,
+    "owner": "role-continuity-manager",
+    "level": "SHOULD",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "source": [
+      "Каталог возможностей: модуль M-CONTINUITY «Непрерывность ИТ-услуг и аварийное восстановление»",
+      "COBIT 7: DSS04; ITIL (Version 5) / ITIL 4: Service continuity management; NIST CSF 2.0: PR.IR, RC.RP"
+    ],
+    "tags": [
+      "drp",
+      "continuity"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/infra/T-INFRA-008.md"
+  },
+  {
+    "id": "T-ITSM-001",
+    "title": "Единый каталог услуг с владельцами и условиями предоставления",
+    "type": "ITSM",
+    "scope": "itsm",
+    "capability": "service-desk",
+    "status": "draft",
+    "version": 1,
+    "owner": "role-service-owner",
+    "level": "MUST",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "source": [
+      "Каталог возможностей: модуль M-SERVICE-SLA «Каталог услуг, дизайн сервисов и SLA»",
+      "COBIT 7: APO08, APO09; ITIL (Version 5) / ITIL 4: Service level management, Service catalog management, Service design, Relationship management"
+    ],
+    "tags": [
+      "catalog",
+      "itil"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/itsm/T-ITSM-001.md"
+  },
+  {
+    "id": "T-ITSM-002",
+    "title": "Соглашения SLA с измеримыми показателями и регулярной отчётностью",
+    "type": "ITSM",
+    "scope": "itsm",
+    "capability": "service-desk",
+    "status": "draft",
+    "version": 1,
+    "owner": "role-service-owner",
+    "level": "MUST",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "source": [
+      "Каталог возможностей: модуль M-SERVICE-SLA «Каталог услуг, дизайн сервисов и SLA»",
+      "COBIT 7: APO08, APO09; ITIL (Version 5) / ITIL 4: Service level management, Service catalog management, Service design, Relationship management"
+    ],
+    "tags": [
+      "sla",
+      "itil"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/itsm/T-ITSM-002.md"
+  },
+  {
+    "id": "T-ITSM-003",
+    "title": "Чек-лист проектирования услуги перед выводом в эксплуатацию",
+    "type": "ITSM",
+    "scope": "itsm",
+    "capability": "service-desk",
+    "status": "draft",
+    "version": 1,
+    "owner": "role-service-owner",
+    "level": "SHOULD",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "source": [
+      "Каталог возможностей: модуль M-SERVICE-SLA «Каталог услуг, дизайн сервисов и SLA»",
+      "COBIT 7: APO08, APO09; ITIL (Version 5) / ITIL 4: Service level management, Service catalog management, Service design, Relationship management"
+    ],
+    "tags": [
+      "service-design"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/itsm/T-ITSM-003.md"
+  },
+  {
+    "id": "T-ITSM-004",
+    "title": "Спецификация и трассируемость требований до проверок",
+    "type": "ITSM",
+    "scope": "itsm",
+    "capability": "change",
+    "status": "draft",
+    "version": 1,
+    "owner": "role-business-analyst",
+    "level": "MUST",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "source": [
+      "Каталог возможностей: модуль M-REQ-PPM «Управление требованиями, программами и проектами»",
+      "COBIT 7: BAI01, BAI02, BAI11; ITIL (Version 5) / ITIL 4: Business analysis, Project management"
+    ],
+    "basis": [
+      "iso-29148"
+    ],
+    "tags": [
+      "requirements"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/itsm/T-ITSM-004.md"
+  },
+  {
+    "id": "T-ITSM-005",
+    "title": "Координация зависимостей и выгод на уровне программы",
+    "type": "ITSM",
+    "scope": "itsm",
+    "capability": "change",
+    "status": "draft",
+    "version": 1,
+    "owner": "role-program-manager",
+    "level": "SHOULD",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "source": [
+      "Каталог возможностей: модуль M-REQ-PPM «Управление требованиями, программами и проектами»",
+      "COBIT 7: BAI01, BAI02, BAI11; ITIL (Version 5) / ITIL 4: Business analysis, Project management"
+    ],
+    "tags": [
+      "programs"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/itsm/T-ITSM-005.md"
+  },
+  {
+    "id": "T-ITSM-006",
+    "title": "Управляемый жизненный цикл проекта и контроль закрытия",
+    "type": "ITSM",
+    "scope": "itsm",
+    "capability": "change",
+    "status": "draft",
+    "version": 1,
+    "owner": "role-project-manager",
+    "level": "MUST",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "source": [
+      "Каталог возможностей: модуль M-REQ-PPM «Управление требованиями, программами и проектами»",
+      "COBIT 7: BAI01, BAI02, BAI11; ITIL (Version 5) / ITIL 4: Business analysis, Project management"
+    ],
+    "tags": [
+      "projects"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/itsm/T-ITSM-006.md"
+  },
+  {
+    "id": "T-ITSM-007",
+    "title": "Единая точка приёма и классификации обращений",
+    "type": "ITSM",
+    "scope": "itsm",
+    "capability": "service-desk",
+    "status": "draft",
+    "version": 1,
+    "owner": "role-service-desk",
+    "level": "MUST",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "source": [
+      "Каталог возможностей: модуль M-ITSM-IRP «Инциденты, запросы и управление проблемами»",
+      "COBIT 7: DSS02, DSS03; ITIL (Version 5) / ITIL 4: Incident management, Service request management, Service desk, Problem management"
+    ],
+    "tags": [
+      "service-desk"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/itsm/T-ITSM-007.md"
+  },
+  {
+    "id": "T-ITSM-008",
+    "title": "Процесс реагирования и коммуникации при инцидентах",
+    "type": "ITSM",
+    "scope": "itsm",
+    "capability": "service-desk",
+    "status": "draft",
+    "version": 1,
+    "owner": "role-incident-manager",
+    "level": "MUST",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "source": [
+      "Каталог возможностей: модуль M-ITSM-IRP «Инциденты, запросы и управление проблемами»",
+      "COBIT 7: DSS02, DSS03; ITIL (Version 5) / ITIL 4: Incident management, Service request management, Service desk, Problem management"
+    ],
+    "tags": [
+      "incident"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/itsm/T-ITSM-008.md"
+  },
+  {
+    "id": "T-ITSM-009",
+    "title": "Каталог типовых запросов на обслуживание с моделями исполнения",
+    "type": "ITSM",
+    "scope": "itsm",
+    "capability": "service-desk",
+    "status": "draft",
+    "version": 1,
+    "owner": "role-service-desk",
+    "level": "SHOULD",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "source": [
+      "Каталог возможностей: модуль M-ITSM-IRP «Инциденты, запросы и управление проблемами»",
+      "COBIT 7: DSS02, DSS03; ITIL (Version 5) / ITIL 4: Incident management, Service request management, Service desk, Problem management"
+    ],
+    "tags": [
+      "request"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/itsm/T-ITSM-009.md"
+  },
+  {
+    "id": "T-ITSM-010",
+    "title": "Анализ первопричин и база известных ошибок",
+    "type": "ITSM",
+    "scope": "itsm",
+    "capability": "service-desk",
+    "status": "draft",
+    "version": 1,
+    "owner": "role-problem-manager",
+    "level": "MUST",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "source": [
+      "Каталог возможностей: модуль M-ITSM-IRP «Инциденты, запросы и управление проблемами»",
+      "COBIT 7: DSS02, DSS03; ITIL (Version 5) / ITIL 4: Incident management, Service request management, Service desk, Problem management"
+    ],
+    "tags": [
+      "problem",
+      "rca"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/itsm/T-ITSM-010.md"
+  },
+  {
+    "id": "T-ITSM-011",
+    "title": "Классификация изменений по риску и облегчённое согласование",
+    "type": "ITSM",
+    "scope": "itsm",
+    "capability": "change",
+    "status": "draft",
+    "version": 1,
+    "owner": "role-change-manager",
+    "level": "MUST",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "source": [
+      "Каталог возможностей: модуль M-CHG-REL «Управление изменениями и релизами»",
+      "COBIT 7: BAI06, BAI07; ITIL (Version 5) / ITIL 4: Change enablement, Release management, Service validation and testing; DORA: Streamlining change approval"
+    ],
+    "tags": [
+      "change"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/itsm/T-ITSM-011.md"
+  },
+  {
+    "id": "T-ITSM-012",
+    "title": "Обязательный план отката и оценки влияния до выката",
+    "type": "ITSM",
+    "scope": "itsm",
+    "capability": "change",
+    "status": "draft",
+    "version": 1,
+    "owner": "role-change-manager",
+    "level": "MUST",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "source": [
+      "Каталог возможностей: модуль M-CHG-REL «Управление изменениями и релизами»",
+      "COBIT 7: BAI06, BAI07; ITIL (Version 5) / ITIL 4: Change enablement, Release management, Service validation and testing; DORA: Streamlining change approval"
+    ],
+    "tags": [
+      "rollback",
+      "change"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/itsm/T-ITSM-012.md"
+  },
+  {
+    "id": "T-ITSM-013",
+    "title": "Управление версиями и заметками о релизах",
+    "type": "ITSM",
+    "scope": "itsm",
+    "capability": "change",
+    "status": "draft",
+    "version": 1,
+    "owner": "role-release-manager",
+    "level": "SHOULD",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "source": [
+      "Каталог возможностей: модуль M-CHG-REL «Управление изменениями и релизами»",
+      "COBIT 7: BAI06, BAI07; ITIL (Version 5) / ITIL 4: Change enablement, Release management, Service validation and testing; DORA: Streamlining change approval"
+    ],
+    "tags": [
+      "release"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/itsm/T-ITSM-013.md"
+  },
+  {
+    "id": "T-ITSM-014",
+    "title": "Предварительная валидация и приёмка изменений перед продуктивом",
+    "type": "ITSM",
+    "scope": "itsm",
+    "capability": "change",
+    "status": "draft",
+    "version": 1,
+    "owner": "role-qa-engineering",
+    "level": "MUST",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "source": [
+      "Каталог возможностей: модуль M-CHG-REL «Управление изменениями и релизами»",
+      "COBIT 7: BAI06, BAI07; ITIL (Version 5) / ITIL 4: Change enablement, Release management, Service validation and testing; DORA: Streamlining change approval"
+    ],
+    "tags": [
+      "validation",
+      "acceptance"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/itsm/T-ITSM-014.md"
+  },
+  {
+    "id": "T-NET-001",
+    "title": "Сетевая сегментация и политика запрета по умолчанию",
+    "type": "NET",
+    "scope": "net",
+    "capability": "firewall",
+    "status": "draft",
+    "version": 1,
+    "owner": "role-platform-engineering",
+    "level": "MUST",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "source": [
+      "Каталог возможностей: модуль M-RUNTIME-SEC «Безопасность платформ, сетей и среды исполнения»",
+      "NIST CSF 2.0: PR.PS, PR.IR; OWASP SAMM v2.2.0: Environment Management, Operational Management; DevSecOps Assessment Framework: T-PROD-NETWORK, T-PROD-RUN"
+    ],
+    "basis": [
+      "nist-800-207"
+    ],
+    "tags": [
+      "network",
+      "segmentation"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/net/T-NET-001.md"
+  },
+  {
+    "id": "T-NET-002",
+    "title": "Шифрование и взаимная аутентификация межсервисного трафика",
+    "type": "NET",
+    "scope": "net",
+    "capability": "mesh",
+    "status": "draft",
+    "version": 1,
+    "owner": "role-platform-engineering",
+    "level": "SHOULD",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "source": [
+      "Каталог возможностей: модуль M-RUNTIME-SEC «Безопасность платформ, сетей и среды исполнения»",
+      "NIST CSF 2.0: PR.PS, PR.IR; OWASP SAMM v2.2.0: Environment Management, Operational Management; DevSecOps Assessment Framework: T-PROD-NETWORK, T-PROD-RUN"
+    ],
+    "basis": [
+      "spiffe-id",
+      "nist-800-207"
+    ],
+    "tags": [
+      "mtls",
+      "service-mesh"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/net/T-NET-002.md"
   },
   {
     "id": "T-OBS-001",
@@ -2132,6 +4594,470 @@
       "verified_by": []
     },
     "path": "catalog/obs/T-OBS-002.md"
+  },
+  {
+    "id": "T-OBS-003",
+    "title": "Централизованный сбор структурированных логов и распределённых трассировок",
+    "type": "OBS",
+    "scope": "obs",
+    "capability": "logs",
+    "status": "draft",
+    "version": 1,
+    "owner": "role-sre",
+    "level": "MUST",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "source": [
+      "Каталог возможностей: модуль M-OPS-OBS «Эксплуатация, наблюдаемость, доступность и мощности»",
+      "COBIT 7: DSS01, BAI04; ITIL (Version 5) / ITIL 4: Monitoring and event management, Availability management, Capacity and performance management; DORA: Monitoring and observability"
+    ],
+    "basis": [
+      "otlp"
+    ],
+    "tags": [
+      "observability",
+      "logs",
+      "traces"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/obs/T-OBS-003.md"
+  },
+  {
+    "id": "T-OBS-004",
+    "title": "Определение SLI/SLO и эксплуатационных дашбордов",
+    "type": "OBS",
+    "scope": "obs",
+    "capability": "dashboards",
+    "status": "draft",
+    "version": 1,
+    "owner": "role-sre",
+    "level": "SHOULD",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "source": [
+      "Каталог возможностей: модуль M-OPS-OBS «Эксплуатация, наблюдаемость, доступность и мощности»",
+      "COBIT 7: DSS01, BAI04; ITIL (Version 5) / ITIL 4: Monitoring and event management, Availability management, Capacity and performance management; DORA: Monitoring and observability"
+    ],
+    "tags": [
+      "slo",
+      "dashboards"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/obs/T-OBS-004.md"
+  },
+  {
+    "id": "T-OBS-005",
+    "title": "Прогнозирование и контроль мощностей и производительности",
+    "type": "OBS",
+    "scope": "obs",
+    "capability": "metrics",
+    "status": "draft",
+    "version": 1,
+    "owner": "role-sre",
+    "level": "SHOULD",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "source": [
+      "Каталог возможностей: модуль M-OPS-OBS «Эксплуатация, наблюдаемость, доступность и мощности»",
+      "COBIT 7: DSS01, BAI04; ITIL (Version 5) / ITIL 4: Monitoring and event management, Availability management, Capacity and performance management; DORA: Monitoring and observability"
+    ],
+    "tags": [
+      "capacity",
+      "performance"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/obs/T-OBS-005.md"
+  },
+  {
+    "id": "T-OBS-006",
+    "title": "Фильтрация, дедупликация и корреляция операционных событий",
+    "type": "OBS",
+    "scope": "obs",
+    "capability": "alerts",
+    "status": "draft",
+    "version": 1,
+    "owner": "role-sre",
+    "level": "SHOULD",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "source": [
+      "Каталог возможностей: модуль M-OPS-OBS «Эксплуатация, наблюдаемость, доступность и мощности»",
+      "COBIT 7: DSS01, BAI04; ITIL (Version 5) / ITIL 4: Monitoring and event management, Availability management, Capacity and performance management; DORA: Monitoring and observability"
+    ],
+    "tags": [
+      "events",
+      "alerting"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/obs/T-OBS-006.md"
+  },
+  {
+    "id": "T-SDLC-001",
+    "title": "Хранение кода и конфигураций в системе контроля версий с защитой веток",
+    "type": "SDLC",
+    "scope": "sdlc",
+    "capability": "git",
+    "status": "draft",
+    "version": 1,
+    "owner": "role-engineering-lead",
+    "level": "MUST",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "source": [
+      "Каталог возможностей: модуль M-SW-ENG «Разработка ПО и инженерные практики»",
+      "COBIT 7: BAI03; ITIL (Version 5) / ITIL 4: Software development and management; DORA: Code maintainability, Version control, Trunk-based development"
+    ],
+    "tags": [
+      "git",
+      "version-control"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/sdlc/T-SDLC-001.md"
+  },
+  {
+    "id": "T-SDLC-002",
+    "title": "Обязательное код-ревью перед слиянием в основную ветку",
+    "type": "SDLC",
+    "scope": "sdlc",
+    "capability": "git",
+    "status": "draft",
+    "version": 1,
+    "owner": "role-engineering-lead",
+    "level": "MUST",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "source": [
+      "Каталог возможностей: модуль M-SW-ENG «Разработка ПО и инженерные практики»",
+      "COBIT 7: BAI03; ITIL (Version 5) / ITIL 4: Software development and management; DORA: Code maintainability, Version control, Trunk-based development"
+    ],
+    "tags": [
+      "code-review"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/sdlc/T-SDLC-002.md"
+  },
+  {
+    "id": "T-SDLC-003",
+    "title": "Короткие ветки и разработка от основной ветки",
+    "type": "SDLC",
+    "scope": "sdlc",
+    "capability": "git",
+    "status": "draft",
+    "version": 1,
+    "owner": "role-engineering-lead",
+    "level": "SHOULD",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "source": [
+      "Каталог возможностей: модуль M-SW-ENG «Разработка ПО и инженерные практики»",
+      "COBIT 7: BAI03; ITIL (Version 5) / ITIL 4: Software development and management; DORA: Code maintainability, Version control, Trunk-based development"
+    ],
+    "tags": [
+      "trunk-based"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/sdlc/T-SDLC-003.md"
+  },
+  {
+    "id": "T-SDLC-004",
+    "title": "Контроль сопровождаемости кода и учёт технического долга",
+    "type": "SDLC",
+    "scope": "sdlc",
+    "capability": "git",
+    "status": "draft",
+    "version": 1,
+    "owner": "role-engineering-lead",
+    "level": "SHOULD",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "source": [
+      "Каталог возможностей: модуль M-SW-ENG «Разработка ПО и инженерные практики»",
+      "COBIT 7: BAI03; ITIL (Version 5) / ITIL 4: Software development and management; DORA: Code maintainability, Version control, Trunk-based development"
+    ],
+    "tags": [
+      "maintainability"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/sdlc/T-SDLC-004.md"
+  },
+  {
+    "id": "T-SDLC-005",
+    "title": "Воспроизводимый конвейер непрерывной интеграции",
+    "type": "SDLC",
+    "scope": "sdlc",
+    "capability": "ci",
+    "status": "draft",
+    "version": 1,
+    "owner": "role-platform-engineering",
+    "level": "MUST",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "source": [
+      "Каталог возможностей: модуль M-CICD «CI/CD и автоматизация поставки»",
+      "ITIL (Version 5) / ITIL 4: Deployment management; DORA: Continuous integration, Test automation, Deployment automation, Continuous delivery"
+    ],
+    "tags": [
+      "ci"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/sdlc/T-SDLC-005.md"
+  },
+  {
+    "id": "T-SDLC-006",
+    "title": "Автоматизированное тестирование как обязательный этап конвейера",
+    "type": "SDLC",
+    "scope": "sdlc",
+    "capability": "ci",
+    "status": "draft",
+    "version": 1,
+    "owner": "role-qa-engineering",
+    "level": "MUST",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "source": [
+      "Каталог возможностей: модуль M-CICD «CI/CD и автоматизация поставки»",
+      "ITIL (Version 5) / ITIL 4: Deployment management; DORA: Continuous integration, Test automation, Deployment automation, Continuous delivery"
+    ],
+    "tags": [
+      "testing",
+      "ci"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/sdlc/T-SDLC-006.md"
+  },
+  {
+    "id": "T-SDLC-007",
+    "title": "Автоматизированное развёртывание одного и того же артефакта по средам",
+    "type": "SDLC",
+    "scope": "sdlc",
+    "capability": "gitops",
+    "status": "draft",
+    "version": 1,
+    "owner": "role-platform-engineering",
+    "level": "SHOULD",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "source": [
+      "Каталог возможностей: модуль M-CICD «CI/CD и автоматизация поставки»",
+      "ITIL (Version 5) / ITIL 4: Deployment management; DORA: Continuous integration, Test automation, Deployment automation, Continuous delivery"
+    ],
+    "tags": [
+      "cd",
+      "deployment"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/sdlc/T-SDLC-007.md"
+  },
+  {
+    "id": "T-SDLC-008",
+    "title": "Поддержка постепенного выката и управляемого отката",
+    "type": "SDLC",
+    "scope": "sdlc",
+    "capability": "gitops",
+    "status": "draft",
+    "version": 1,
+    "owner": "role-platform-engineering",
+    "level": "SHOULD",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "source": [
+      "Каталог возможностей: модуль M-CICD «CI/CD и автоматизация поставки»",
+      "ITIL (Version 5) / ITIL 4: Deployment management; DORA: Continuous integration, Test automation, Deployment automation, Continuous delivery"
+    ],
+    "tags": [
+      "gitops",
+      "rollback"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/sdlc/T-SDLC-008.md"
+  },
+  {
+    "id": "T-SDLC-009",
+    "title": "Автоматическая генерация и хранение SBOM для каждого релиза",
+    "type": "SDLC",
+    "scope": "sdlc",
+    "capability": "oci",
+    "status": "draft",
+    "version": 1,
+    "owner": "role-security-engineers",
+    "level": "SHOULD",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "source": [
+      "Каталог возможностей: модуль M-SUPPLY-CHAIN «Безопасность цепочки поставок, зависимостей и артефактов»",
+      "NIST CSF 2.0: GV.SC; NIST SSDF 1.1: PO.3, PS.2, PS.3; OWASP SAMM v2.2.0: Secure Build"
+    ],
+    "tags": [
+      "sbom",
+      "supply-chain"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/sdlc/T-SDLC-009.md"
+  },
+  {
+    "id": "T-SDLC-010",
+    "title": "Криптографическая подпись артефактов и проверка при развёртывании",
+    "type": "SDLC",
+    "scope": "sdlc",
+    "capability": "oci",
+    "status": "draft",
+    "version": 1,
+    "owner": "role-security-engineers",
+    "level": "MUST",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "source": [
+      "Каталог возможностей: модуль M-SUPPLY-CHAIN «Безопасность цепочки поставок, зависимостей и артефактов»",
+      "NIST CSF 2.0: GV.SC; NIST SSDF 1.1: PO.3, PS.2, PS.3; OWASP SAMM v2.2.0: Secure Build"
+    ],
+    "tags": [
+      "signing",
+      "attestation"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/sdlc/T-SDLC-010.md"
+  },
+  {
+    "id": "T-SDLC-011",
+    "title": "Контроль внешних зависимостей, доверенные реестры и проверка Dockerfile",
+    "type": "SDLC",
+    "scope": "sdlc",
+    "capability": "packages",
+    "status": "draft",
+    "version": 1,
+    "owner": "role-platform-engineering",
+    "level": "MUST",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "source": [
+      "Каталог возможностей: модуль M-SUPPLY-CHAIN «Безопасность цепочки поставок, зависимостей и артефактов»",
+      "NIST CSF 2.0: GV.SC; NIST SSDF 1.1: PO.3, PS.2, PS.3; OWASP SAMM v2.2.0: Secure Build"
+    ],
+    "tags": [
+      "dependencies",
+      "containers"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/sdlc/T-SDLC-011.md"
+  },
+  {
+    "id": "T-SDLC-012",
+    "title": "Изоляция и укрепление сборочных конвейеров, SCM и серверов сборки",
+    "type": "SDLC",
+    "scope": "sdlc",
+    "capability": "ci",
+    "status": "draft",
+    "version": 1,
+    "owner": "role-platform-engineering",
+    "level": "MUST",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "source": [
+      "Каталог возможностей: модуль M-SUPPLY-CHAIN «Безопасность цепочки поставок, зависимостей и артефактов»",
+      "NIST CSF 2.0: GV.SC; NIST SSDF 1.1: PO.3, PS.2, PS.3; OWASP SAMM v2.2.0: Secure Build"
+    ],
+    "tags": [
+      "build-security",
+      "scm"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/sdlc/T-SDLC-012.md"
   },
   {
     "id": "T-SEC-001",
@@ -2257,6 +5183,720 @@
       "verified_by": []
     },
     "path": "catalog/sec/T-SEC-003.md"
+  },
+  {
+    "id": "T-SEC-004",
+    "title": "Сканирование секретов по истории, IaC, образам и журналам сборок",
+    "type": "SEC",
+    "scope": "sec",
+    "capability": "scan",
+    "status": "draft",
+    "version": 1,
+    "owner": "role-security-engineers",
+    "level": "MUST",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "source": [
+      "Пилот каталога возможностей: модуль M-SECRETS «Управление секретами»",
+      "DevSecOps Assessment Framework: T-DEV-SM, T-PROD-SM, T-CODE-SECDN"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/sec/T-SEC-004.md"
+  },
+  {
+    "id": "T-SEC-005",
+    "title": "Классификация данных по уровню конфиденциальности",
+    "type": "SEC",
+    "scope": "sec",
+    "capability": "scan",
+    "status": "draft",
+    "version": 1,
+    "owner": "role-security-engineers",
+    "level": "MUST",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "source": [
+      "Каталог возможностей: модуль M-DATA-SEC «Безопасность данных и криптография»",
+      "NIST CSF 2.0: PR.DS; COBIT 7: DSS05, APO14; ITIL (Version 5) / ITIL 4: Information security management"
+    ],
+    "basis": [
+      "iso-27001-2022"
+    ],
+    "tags": [
+      "data-security",
+      "classification"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/sec/T-SEC-005.md"
+  },
+  {
+    "id": "T-SEC-006",
+    "title": "Шифрование данных при передаче и хранении",
+    "type": "SEC",
+    "scope": "sec",
+    "capability": "scan",
+    "status": "draft",
+    "version": 1,
+    "owner": "role-security-engineers",
+    "level": "MUST",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "source": [
+      "Каталог возможностей: модуль M-DATA-SEC «Безопасность данных и криптография»",
+      "NIST CSF 2.0: PR.DS; COBIT 7: DSS05, APO14; ITIL (Version 5) / ITIL 4: Information security management"
+    ],
+    "basis": [
+      "nist-800-53r5"
+    ],
+    "tags": [
+      "encryption",
+      "tls"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/sec/T-SEC-006.md"
+  },
+  {
+    "id": "T-SEC-007",
+    "title": "Управление жизненным циклом криптографических ключей и сертификатов",
+    "type": "SEC",
+    "scope": "sec",
+    "capability": "scan",
+    "status": "draft",
+    "version": 1,
+    "owner": "role-security-engineers",
+    "level": "MUST",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "source": [
+      "Каталог возможностей: модуль M-DATA-SEC «Безопасность данных и криптография»",
+      "NIST CSF 2.0: PR.DS; COBIT 7: DSS05, APO14; ITIL (Version 5) / ITIL 4: Information security management"
+    ],
+    "basis": [
+      "nist-800-53r5"
+    ],
+    "tags": [
+      "kms",
+      "pki"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/sec/T-SEC-007.md"
+  },
+  {
+    "id": "T-SEC-008",
+    "title": "Обезличивание данных для тестов и подтверждённое удаление по сроку",
+    "type": "SEC",
+    "scope": "sec",
+    "capability": "scan",
+    "status": "draft",
+    "version": 1,
+    "owner": "role-security-engineers",
+    "level": "SHOULD",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "source": [
+      "Каталог возможностей: модуль M-DATA-SEC «Безопасность данных и криптография»",
+      "NIST CSF 2.0: PR.DS; COBIT 7: DSS05, APO14; ITIL (Version 5) / ITIL 4: Information security management"
+    ],
+    "tags": [
+      "masking",
+      "deletion"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/sec/T-SEC-008.md"
+  },
+  {
+    "id": "T-SEC-009",
+    "title": "Моделирование угроз и требования ИБ на этапе проектирования",
+    "type": "SEC",
+    "scope": "sec",
+    "capability": "scan",
+    "status": "draft",
+    "version": 1,
+    "owner": "role-appsec",
+    "level": "MUST",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "source": [
+      "Каталог возможностей: модуль M-APPSEC «Безопасная разработка (AppSec)»",
+      "NIST SSDF 1.1: PO.4, PW.1, PW.2, PW.4, PW.5, PW.6, PW.7, PW.8, PW.9; OWASP SAMM v2.2.0: Threat Assessment, Security Requirements, Secure Architecture, Secure Build, Secure Deployment, Architecture Assessment, Requirements-driven Testing, Security Testing; DevSecOps Assessment Framework: T-DEV-COMP, T-DEV-SRC, T-CODE-SPC, T-CODE-SST, T-CODE-SC, T-PREPROD-DAST, T-PREPROD-PENTEST, T-PREPROD-SECTEST, T-PREPROD-MANSEC, P-REQ-TM, P-REQ-RD, P-REQ-CR, P-REQ-STDR-App, P-REQ-STDR-Infr"
+    ],
+    "basis": [
+      "nist-800-53r5"
+    ],
+    "tags": [
+      "appsec",
+      "threat-modeling"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/sec/T-SEC-009.md"
+  },
+  {
+    "id": "T-SEC-010",
+    "title": "Автоматический анализ кода, зависимостей и IaC в CI",
+    "type": "SEC",
+    "scope": "sec",
+    "capability": "scan",
+    "status": "draft",
+    "version": 1,
+    "owner": "role-appsec",
+    "level": "MUST",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "source": [
+      "Каталог возможностей: модуль M-APPSEC «Безопасная разработка (AppSec)»",
+      "NIST SSDF 1.1: PO.4, PW.1, PW.2, PW.4, PW.5, PW.6, PW.7, PW.8, PW.9; OWASP SAMM v2.2.0: Threat Assessment, Security Requirements, Secure Architecture, Secure Build, Secure Deployment, Architecture Assessment, Requirements-driven Testing, Security Testing; DevSecOps Assessment Framework: T-DEV-COMP, T-DEV-SRC, T-CODE-SPC, T-CODE-SST, T-CODE-SC, T-PREPROD-DAST, T-PREPROD-PENTEST, T-PREPROD-SECTEST, T-PREPROD-MANSEC, P-REQ-TM, P-REQ-RD, P-REQ-CR, P-REQ-STDR-App, P-REQ-STDR-Infr"
+    ],
+    "tags": [
+      "sast",
+      "sca",
+      "iac"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/sec/T-SEC-010.md"
+  },
+  {
+    "id": "T-SEC-011",
+    "title": "Динамическое тестирование (DAST) и проверки требований ИБ в preprod",
+    "type": "SEC",
+    "scope": "sec",
+    "capability": "scan",
+    "status": "draft",
+    "version": 1,
+    "owner": "role-appsec",
+    "level": "SHOULD",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "source": [
+      "Каталог возможностей: модуль M-APPSEC «Безопасная разработка (AppSec)»",
+      "NIST SSDF 1.1: PO.4, PW.1, PW.2, PW.4, PW.5, PW.6, PW.7, PW.8, PW.9; OWASP SAMM v2.2.0: Threat Assessment, Security Requirements, Secure Architecture, Secure Build, Secure Deployment, Architecture Assessment, Requirements-driven Testing, Security Testing; DevSecOps Assessment Framework: T-DEV-COMP, T-DEV-SRC, T-CODE-SPC, T-CODE-SST, T-CODE-SC, T-PREPROD-DAST, T-PREPROD-PENTEST, T-PREPROD-SECTEST, T-PREPROD-MANSEC, P-REQ-TM, P-REQ-RD, P-REQ-CR, P-REQ-STDR-App, P-REQ-STDR-Infr"
+    ],
+    "tags": [
+      "dast",
+      "security-testing"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/sec/T-SEC-011.md"
+  },
+  {
+    "id": "T-SEC-012",
+    "title": "Ручное ревью безопасности и пентест критичных релизов",
+    "type": "SEC",
+    "scope": "sec",
+    "capability": "scan",
+    "status": "draft",
+    "version": 1,
+    "owner": "role-appsec",
+    "level": "SHOULD",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "source": [
+      "Каталог возможностей: модуль M-APPSEC «Безопасная разработка (AppSec)»",
+      "NIST SSDF 1.1: PO.4, PW.1, PW.2, PW.4, PW.5, PW.6, PW.7, PW.8, PW.9; OWASP SAMM v2.2.0: Threat Assessment, Security Requirements, Secure Architecture, Secure Build, Secure Deployment, Architecture Assessment, Requirements-driven Testing, Security Testing; DevSecOps Assessment Framework: T-DEV-COMP, T-DEV-SRC, T-CODE-SPC, T-CODE-SST, T-CODE-SC, T-PREPROD-DAST, T-PREPROD-PENTEST, T-PREPROD-SECTEST, T-PREPROD-MANSEC, P-REQ-TM, P-REQ-RD, P-REQ-CR, P-REQ-STDR-App, P-REQ-STDR-Infr"
+    ],
+    "tags": [
+      "pentest",
+      "manual-review"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/sec/T-SEC-012.md"
+  },
+  {
+    "id": "T-SEC-013",
+    "title": "Непрерывное сканирование уязвимостей и консолидация результатов",
+    "type": "SEC",
+    "scope": "sec",
+    "capability": "vuln",
+    "status": "draft",
+    "version": 1,
+    "owner": "role-security-engineers",
+    "level": "MUST",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "source": [
+      "Каталог возможностей: модуль M-VULN-MGT «Управление уязвимостями и дефектами ИБ»",
+      "NIST SSDF 1.1: RV.1, RV.2, RV.3; OWASP SAMM v2.2.0: Defect Management; DevSecOps Assessment Framework: T-PREPROD-VULN, T-PROD-VULN, T-PROD-DAST, T-PROD-PENTEST, P-DEFECT-MNG, P-DEFECT-CNS"
+    ],
+    "basis": [
+      "cis-controls-v8-1"
+    ],
+    "tags": [
+      "vulnerability-management"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/sec/T-SEC-013.md"
+  },
+  {
+    "id": "T-SEC-014",
+    "title": "Приоритизация уязвимостей по риску и SLA устранения",
+    "type": "SEC",
+    "scope": "sec",
+    "capability": "vuln",
+    "status": "draft",
+    "version": 1,
+    "owner": "role-security-engineers",
+    "level": "MUST",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "source": [
+      "Каталог возможностей: модуль M-VULN-MGT «Управление уязвимостями и дефектами ИБ»",
+      "NIST SSDF 1.1: RV.1, RV.2, RV.3; OWASP SAMM v2.2.0: Defect Management; DevSecOps Assessment Framework: T-PREPROD-VULN, T-PROD-VULN, T-PROD-DAST, T-PROD-PENTEST, P-DEFECT-MNG, P-DEFECT-CNS"
+    ],
+    "tags": [
+      "sla",
+      "triage"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/sec/T-SEC-014.md"
+  },
+  {
+    "id": "T-SEC-015",
+    "title": "Подтверждение исправления и временный учёт исключений",
+    "type": "SEC",
+    "scope": "sec",
+    "capability": "vuln",
+    "status": "draft",
+    "version": 1,
+    "owner": "role-security-engineers",
+    "level": "MUST",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "source": [
+      "Каталог возможностей: модуль M-VULN-MGT «Управление уязвимостями и дефектами ИБ»",
+      "NIST SSDF 1.1: RV.1, RV.2, RV.3; OWASP SAMM v2.2.0: Defect Management; DevSecOps Assessment Framework: T-PREPROD-VULN, T-PROD-VULN, T-PROD-DAST, T-PROD-PENTEST, P-DEFECT-MNG, P-DEFECT-CNS"
+    ],
+    "tags": [
+      "remediation",
+      "waiver"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/sec/T-SEC-015.md"
+  },
+  {
+    "id": "T-SEC-016",
+    "title": "Анализ причин повторяющихся уязвимостей и информирование",
+    "type": "SEC",
+    "scope": "sec",
+    "capability": "vuln",
+    "status": "draft",
+    "version": 1,
+    "owner": "role-security-engineers",
+    "level": "SHOULD",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "source": [
+      "Каталог возможностей: модуль M-VULN-MGT «Управление уязвимостями и дефектами ИБ»",
+      "NIST SSDF 1.1: RV.1, RV.2, RV.3; OWASP SAMM v2.2.0: Defect Management; DevSecOps Assessment Framework: T-PREPROD-VULN, T-PROD-VULN, T-PROD-DAST, T-PROD-PENTEST, P-DEFECT-MNG, P-DEFECT-CNS"
+    ],
+    "tags": [
+      "rca",
+      "advisory"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/sec/T-SEC-016.md"
+  },
+  {
+    "id": "T-SEC-017",
+    "title": "Укрепление конфигураций ОС, кластеров и контейнеров по базовым профилям",
+    "type": "SEC",
+    "scope": "sec",
+    "capability": "ids",
+    "status": "draft",
+    "version": 1,
+    "owner": "role-platform-engineering",
+    "level": "MUST",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "source": [
+      "Каталог возможностей: модуль M-RUNTIME-SEC «Безопасность платформ, сетей и среды исполнения»",
+      "NIST CSF 2.0: PR.PS, PR.IR; OWASP SAMM v2.2.0: Environment Management, Operational Management; DevSecOps Assessment Framework: T-PROD-NETWORK, T-PROD-RUN"
+    ],
+    "basis": [
+      "cis-controls-v8-1"
+    ],
+    "tags": [
+      "hardening",
+      "baseline"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/sec/T-SEC-017.md"
+  },
+  {
+    "id": "T-SEC-018",
+    "title": "Мониторинг и защита среды исполнения (runtime) от аномальной активности",
+    "type": "SEC",
+    "scope": "sec",
+    "capability": "ids",
+    "status": "draft",
+    "version": 1,
+    "owner": "role-security-engineers",
+    "level": "SHOULD",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "source": [
+      "Каталог возможностей: модуль M-RUNTIME-SEC «Безопасность платформ, сетей и среды исполнения»",
+      "NIST CSF 2.0: PR.PS, PR.IR; OWASP SAMM v2.2.0: Environment Management, Operational Management; DevSecOps Assessment Framework: T-PROD-NETWORK, T-PROD-RUN"
+    ],
+    "tags": [
+      "runtime",
+      "edr"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/sec/T-SEC-018.md"
+  },
+  {
+    "id": "T-SEC-019",
+    "title": "Регулярная проверка защищённости периметра и устойчивости продуктивных сервисов",
+    "type": "SEC",
+    "scope": "sec",
+    "capability": "vuln",
+    "status": "draft",
+    "version": 1,
+    "owner": "role-security-engineers",
+    "level": "SHOULD",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "source": [
+      "Каталог возможностей: модуль M-RUNTIME-SEC «Безопасность платформ, сетей и среды исполнения»",
+      "NIST CSF 2.0: PR.PS, PR.IR; OWASP SAMM v2.2.0: Environment Management, Operational Management; DevSecOps Assessment Framework: T-PROD-NETWORK, T-PROD-RUN"
+    ],
+    "tags": [
+      "resilience",
+      "waf"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/sec/T-SEC-019.md"
+  },
+  {
+    "id": "T-SEC-020",
+    "title": "Непрерывный сбор и корреляция событий безопасности (SIEM)",
+    "type": "SEC",
+    "scope": "sec",
+    "capability": "siem",
+    "status": "draft",
+    "version": 1,
+    "owner": "role-secops",
+    "level": "MUST",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "source": [
+      "Каталог возможностей: модуль M-SECOPS-IR «Мониторинг ИБ, реагирование и восстановление»",
+      "NIST CSF 2.0: DE.CM, DE.AE, RS.MA, RS.AN, RS.CO, RS.MI, RC.RP, RC.CO; OWASP SAMM v2.2.0: Incident Management; COBIT 7: DSS05"
+    ],
+    "basis": [
+      "nist-800-92"
+    ],
+    "tags": [
+      "siem",
+      "monitoring"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/sec/T-SEC-020.md"
+  },
+  {
+    "id": "T-SEC-021",
+    "title": "Классификация, триаж и расследование инцидентов ИБ",
+    "type": "SEC",
+    "scope": "sec",
+    "capability": "siem",
+    "status": "draft",
+    "version": 1,
+    "owner": "role-secops",
+    "level": "MUST",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "source": [
+      "Каталог возможностей: модуль M-SECOPS-IR «Мониторинг ИБ, реагирование и восстановление»",
+      "NIST CSF 2.0: DE.CM, DE.AE, RS.MA, RS.AN, RS.CO, RS.MI, RC.RP, RC.CO; OWASP SAMM v2.2.0: Incident Management; COBIT 7: DSS05"
+    ],
+    "tags": [
+      "incident-response"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/sec/T-SEC-021.md"
+  },
+  {
+    "id": "T-SEC-022",
+    "title": "Плейбуки сдерживания, восстановления и коммуникации при инцидентах ИБ",
+    "type": "SEC",
+    "scope": "sec",
+    "capability": "siem",
+    "status": "draft",
+    "version": 1,
+    "owner": "role-secops",
+    "level": "MUST",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "source": [
+      "Каталог возможностей: модуль M-SECOPS-IR «Мониторинг ИБ, реагирование и восстановление»",
+      "NIST CSF 2.0: DE.CM, DE.AE, RS.MA, RS.AN, RS.CO, RS.MI, RC.RP, RC.CO; OWASP SAMM v2.2.0: Incident Management; COBIT 7: DSS05"
+    ],
+    "tags": [
+      "playbooks",
+      "recovery"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/sec/T-SEC-022.md"
+  },
+  {
+    "id": "T-SEC-023",
+    "title": "Разбор уроков и обновление детектов после инцидента ИБ",
+    "type": "SEC",
+    "scope": "sec",
+    "capability": "siem",
+    "status": "draft",
+    "version": 1,
+    "owner": "role-secops",
+    "level": "SHOULD",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "source": [
+      "Каталог возможностей: модуль M-SECOPS-IR «Мониторинг ИБ, реагирование и восстановление»",
+      "NIST CSF 2.0: DE.CM, DE.AE, RS.MA, RS.AN, RS.CO, RS.MI, RC.RP, RC.CO; OWASP SAMM v2.2.0: Incident Management; COBIT 7: DSS05"
+    ],
+    "tags": [
+      "lessons-learned"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/sec/T-SEC-023.md"
+  },
+  {
+    "id": "T-SEC-024",
+    "title": "Ролевое обучение безопасной разработке для инженеров",
+    "type": "SEC",
+    "scope": "sec",
+    "capability": "scan",
+    "status": "draft",
+    "version": 1,
+    "owner": "role-appsec",
+    "level": "SHOULD",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "source": [
+      "Каталог возможностей: модуль M-SEC-EDU «Обучение, осведомлённость и культура ИБ»",
+      "NIST CSF 2.0: PR.AT; OWASP SAMM v2.2.0: Education & Guidance; DevSecOps Assessment Framework: P-EDU-AWR, P-EDU-KB"
+    ],
+    "tags": [
+      "secure-coding",
+      "training"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/sec/T-SEC-024.md"
+  },
+  {
+    "id": "T-SEC-025",
+    "title": "Актуальная база знаний и практических руководств по ИБ",
+    "type": "SEC",
+    "scope": "sec",
+    "capability": "scan",
+    "status": "draft",
+    "version": 1,
+    "owner": "role-appsec",
+    "level": "SHOULD",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "source": [
+      "Каталог возможностей: модуль M-SEC-EDU «Обучение, осведомлённость и культура ИБ»",
+      "NIST CSF 2.0: PR.AT; OWASP SAMM v2.2.0: Education & Guidance; DevSecOps Assessment Framework: P-EDU-AWR, P-EDU-KB"
+    ],
+    "tags": [
+      "knowledge-base",
+      "guidance"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/sec/T-SEC-025.md"
+  },
+  {
+    "id": "T-SEC-026",
+    "title": "Регулярная проверка осведомлённости и учебные сценарии",
+    "type": "SEC",
+    "scope": "sec",
+    "capability": "scan",
+    "status": "draft",
+    "version": 1,
+    "owner": "role-security-engineers",
+    "level": "SHOULD",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "source": [
+      "Каталог возможностей: модуль M-SEC-EDU «Обучение, осведомлённость и культура ИБ»",
+      "NIST CSF 2.0: PR.AT; OWASP SAMM v2.2.0: Education & Guidance; DevSecOps Assessment Framework: P-EDU-AWR, P-EDU-KB"
+    ],
+    "tags": [
+      "awareness",
+      "drills"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/sec/T-SEC-026.md"
+  },
+  {
+    "id": "T-SEC-027",
+    "title": "Оценка и реестр рисков информационной безопасности",
+    "type": "SEC",
+    "scope": "sec",
+    "capability": "vuln",
+    "status": "draft",
+    "version": 1,
+    "owner": "role-ciso",
+    "level": "MUST",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "source": [
+      "Каталог возможностей: модуль M-SEC-GOV «Управление ИБ, политики, роли и риски ИБ»",
+      "COBIT 7: APO13; ITIL (Version 5) / ITIL 4: Information security management; NIST CSF 2.0: GV.OC, GV.RM, GV.RR, GV.PO, GV.OV, ID.RA, ID.IM"
+    ],
+    "basis": [
+      "iso-27001-2022",
+      "nist-800-53r5"
+    ],
+    "tags": [
+      "security-risk"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [],
+      "verified_by": []
+    },
+    "path": "catalog/sec/T-SEC-027.md"
   },
   {
     "id": "T-GOV-001",
