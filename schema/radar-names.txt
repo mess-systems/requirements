@@ -17,6 +17,7 @@ cachyos|CachyOS
 chezmoi|chezmoi
 cilium|Cilium
 clickhouse|ClickHouse
+cloudflare-r2|Cloudflare R2
 cloudnative-pg|CloudNativePG
 coder|Coder
 couchdb|Apache CouchDB
@@ -88,9 +89,11 @@ pomerium|Pomerium
 postgresql|PostgreSQL
 prometheus|Prometheus
 promptfoo|promptfoo
+proxmox-backup-server|Proxmox Backup Server
 proxmox-ve|Proxmox VE
 qdrant|Qdrant
 restic|Restic
+restic-rest-server|Restic rest-server
 rustdesk|RustDesk
 rustfs|RustFS
 s3|S3 API

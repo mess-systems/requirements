@@ -1,0 +1,24 @@
+id: infra-backup
+kind: class
+title: Резервное копирование и восстановление
+version: 0.1.0
+status: draft
+owner: role-platform-engineering
+blueprint: infra-backup
+blueprint_status: draft
+description: >-
+  Профиль типовой архитектуры infra-backup: резервное копирование серверов, виртуальных машин,
+  контейнеров и баз данных, защита копий, обнаружение аномалий и учения по восстановлению.
+includes: [ent-baseline@0.1]
+items:
+  - {id: T-INFRA-005, stage: 1}
+  - {id: T-INFRA-006, stage: 1}
+  - {id: T-INFRA-007, stage: 1}
+  - {id: T-INFRA-008, stage: 1}
+  - {id: T-INFRA-009, stage: 1}
+  - {id: T-DATA-005, stage: 1}
+  - {id: T-SEC-022, stage: 1}
+  - {id: T-SEC-028, stage: 1}
+  - {id: T-OBS-003, stage: 1}
+  - {id: T-OBS-005, stage: 1}
+  - {id: T-GOV-010, stage: 1}

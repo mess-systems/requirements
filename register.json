@@ -4061,6 +4061,67 @@
     "path": "catalog/infra/T-INFRA-008.md"
   },
   {
+    "id": "T-INFRA-009",
+    "title": "Защищённая резервная копия вне прав источника",
+    "type": "INFRA",
+    "scope": "infra",
+    "capability": "backup",
+    "status": "draft",
+    "version": 1,
+    "owner": "role-platform-engineering",
+    "level": "MUST",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "params": {
+      "detection_time_class_1": {
+        "type": "integer",
+        "default": null,
+        "unit": "дней",
+        "description": "целевое время обнаружения порчи для систем класса 1; не определено"
+      },
+      "detection_time_class_2": {
+        "type": "integer",
+        "default": null,
+        "unit": "дней",
+        "description": "целевое время обнаружения порчи для систем класса 2; не определено"
+      },
+      "detection_time_class_3": {
+        "type": "integer",
+        "default": null,
+        "unit": "дней",
+        "description": "целевое время обнаружения порчи для систем класса 3; не определено"
+      }
+    },
+    "source": [
+      "Типовая архитектура infra-backup, разделы 2.3 и 10.2",
+      "NIST CSF 2.0: PR.DS, PR.IR, RC.RP"
+    ],
+    "tags": [
+      "backup"
+    ],
+    "checks": [
+      "infra-backup#M22",
+      "infra-backup#M23"
+    ],
+    "realizations": [
+      "cloudflare-r2",
+      "restic",
+      "restic-rest-server",
+      "proxmox-backup-server",
+      "cloudnative-pg"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [
+        "T-INFRA-006"
+      ],
+      "verified_by": []
+    },
+    "path": "catalog/infra/T-INFRA-009.md"
+  },
+  {
     "id": "T-ITSM-001",
     "title": "Единый каталог услуг с владельцами и условиями предоставления",
     "type": "ITSM",
@@ -5897,6 +5958,58 @@
       "verified_by": []
     },
     "path": "catalog/sec/T-SEC-027.md"
+  },
+  {
+    "id": "T-SEC-028",
+    "title": "Обнаружение порчи и компрометации данных до удаления резервных копий",
+    "type": "SEC",
+    "scope": "sec",
+    "capability": "siem",
+    "status": "draft",
+    "version": 1,
+    "owner": "role-secops",
+    "level": "MUST",
+    "applies_to": [
+      "corp",
+      "product"
+    ],
+    "params": {
+      "alert_minutes": {
+        "type": "integer",
+        "default": 5,
+        "unit": "мин",
+        "description": "максимальное время от обнаружения аномалии до остановки очистки и оповещения"
+      }
+    },
+    "source": [
+      "Типовая архитектура infra-backup, разделы 2.4 и 10.2",
+      "NIST CSF 2.0: DE.CM, DE.AE, RS.MI, RC.RP"
+    ],
+    "tags": [
+      "backup",
+      "detection"
+    ],
+    "checks": [
+      "infra-backup#M24",
+      "infra-backup#M25"
+    ],
+    "realizations": [
+      "wazuh",
+      "prometheus",
+      "alertmanager",
+      "ansible",
+      "restic",
+      "proxmox-backup-server"
+    ],
+    "links": {
+      "adr": [],
+      "depends_on": [
+        "T-INFRA-006",
+        "T-INFRA-009"
+      ],
+      "verified_by": []
+    },
+    "path": "catalog/sec/T-SEC-028.md"
   },
   {
     "id": "T-GOV-001",
