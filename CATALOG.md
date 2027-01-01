@@ -181,7 +181,7 @@
 | [T-INFRA-006](catalog/infra/T-INFRA-006.md) | Автоматизированное резервное копирование с защитой копий от удаления | backup | MUST | draft | infra-backup (MUST) |  |
 | [T-INFRA-007](catalog/infra/T-INFRA-007.md) | Регулярные учения по восстановлению с замером фактических RTO/RPO | backup | MUST | draft | infra-backup (MUST) |  |
 | [T-INFRA-008](catalog/infra/T-INFRA-008.md) | Актуальный план непрерывности и аварийного восстановления (DRP) | compute | SHOULD | draft | infra-backup (SHOULD) |  |
-| [T-INFRA-009](catalog/infra/T-INFRA-009.md) | Защита резервных копий от системы, которая их создаёт | backup | MUST | draft | infra-backup (MUST) | infra-backup#M22, infra-backup#M23 |
+| [T-INFRA-009](catalog/infra/T-INFRA-009.md) | Защищённая резервная копия вне прав источника | backup | MUST | draft | infra-backup (MUST) | infra-backup#M22, infra-backup#M23 |
 
 ### itsm
 
@@ -268,7 +268,7 @@
 | [T-SEC-025](catalog/sec/T-SEC-025.md) | Актуальная база знаний и практических руководств по ИБ | scan | SHOULD | draft |  |  |
 | [T-SEC-026](catalog/sec/T-SEC-026.md) | Регулярная проверка осведомлённости и учебные сценарии | scan | SHOULD | draft |  |  |
 | [T-SEC-027](catalog/sec/T-SEC-027.md) | Оценка и реестр рисков информационной безопасности | vuln | MUST | draft |  |  |
-| [T-SEC-028](catalog/sec/T-SEC-028.md) | Обнаружение шифрования и компрометации данных до удаления резервных копий | siem | MUST | draft | infra-backup (MUST) | infra-backup#M24, infra-backup#M25 |
+| [T-SEC-028](catalog/sec/T-SEC-028.md) | Обнаружение порчи и компрометации данных до удаления резервных копий | siem | MUST | draft | infra-backup (MUST) | infra-backup#M24, infra-backup#M25 |
 
 ## Источники и где они используются
 

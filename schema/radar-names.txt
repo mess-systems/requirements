@@ -93,6 +93,7 @@ proxmox-backup-server|Proxmox Backup Server
 proxmox-ve|Proxmox VE
 qdrant|Qdrant
 restic|Restic
+restic-rest-server|Restic rest-server
 rustdesk|RustDesk
 rustfs|RustFS
 s3|S3 API

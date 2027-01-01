@@ -4062,7 +4062,7 @@
   },
   {
     "id": "T-INFRA-009",
-    "title": "Защита резервных копий от системы, которая их создаёт",
+    "title": "Защищённая резервная копия вне прав источника",
     "type": "INFRA",
     "scope": "infra",
     "capability": "backup",
@@ -4074,6 +4074,26 @@
       "corp",
       "product"
     ],
+    "params": {
+      "detection_time_class_1": {
+        "type": "integer",
+        "default": null,
+        "unit": "дней",
+        "description": "целевое время обнаружения порчи для систем класса 1; не определено"
+      },
+      "detection_time_class_2": {
+        "type": "integer",
+        "default": null,
+        "unit": "дней",
+        "description": "целевое время обнаружения порчи для систем класса 2; не определено"
+      },
+      "detection_time_class_3": {
+        "type": "integer",
+        "default": null,
+        "unit": "дней",
+        "description": "целевое время обнаружения порчи для систем класса 3; не определено"
+      }
+    },
     "source": [
       "Типовая архитектура infra-backup, разделы 2.3 и 10.2",
       "NIST CSF 2.0: PR.DS, PR.IR, RC.RP"
@@ -4088,7 +4108,9 @@
     "realizations": [
       "cloudflare-r2",
       "restic",
-      "proxmox-backup-server"
+      "restic-rest-server",
+      "proxmox-backup-server",
+      "cloudnative-pg"
     ],
     "links": {
       "adr": [],
@@ -5939,7 +5961,7 @@
   },
   {
     "id": "T-SEC-028",
-    "title": "Обнаружение шифрования и компрометации данных до удаления резервных копий",
+    "title": "Обнаружение порчи и компрометации данных до удаления резервных копий",
     "type": "SEC",
     "scope": "sec",
     "capability": "siem",
@@ -5952,24 +5974,6 @@
       "product"
     ],
     "params": {
-      "canary_count": {
-        "type": "integer",
-        "default": 2,
-        "unit": "файлов",
-        "description": "минимальное число canary-файлов в каждой важной системе"
-      },
-      "size_change_percent": {
-        "type": "integer",
-        "default": 30,
-        "unit": "%",
-        "description": "допустимое отклонение размера и степени сжатия от медианы предыдущих исправных копий"
-      },
-      "baseline_count": {
-        "type": "integer",
-        "default": 7,
-        "unit": "копий",
-        "description": "число предыдущих исправных копий того же задания для расчёта медианы"
-      },
       "alert_minutes": {
         "type": "integer",
         "default": 5,
@@ -5994,7 +5998,8 @@
       "prometheus",
       "alertmanager",
       "ansible",
-      "restic"
+      "restic",
+      "proxmox-backup-server"
     ],
     "links": {
       "adr": [],
