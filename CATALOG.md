@@ -2,7 +2,7 @@
 
 *Сгенерирован `scripts/generate.py`, не редактировать вручную.*
 
-Выпуск каталога: **0.1.0**. Типовых требований: **178**. Профилей: **6**.
+Выпуск каталога: **0.1.0**. Типовых требований: **180**. Профилей: **7**.
 
 Уровень (MUST, SHOULD, MAY) — сила формулировки по RFC 2119 и RFC 8174. Приоритет по MoSCoW задаёт проект в `adoption.yaml`.
 
@@ -16,6 +16,7 @@
 | [ai-usage-baseline](profiles/sets/ai-usage-baseline.yaml) | set | 0.1.0 | proposed |  |  | 6 (6) |
 | [ent-baseline](profiles/sets/ent-baseline.yaml) | set | 0.1.0 | proposed |  |  | 14 (14) |
 | [iam-access-management](profiles/classes/iam-access-management.yaml) | class | 0.1.0 | draft | iam-access-management | ent-baseline@0.1 | 30 (44) |
+| [infra-backup](profiles/classes/infra-backup.yaml) | class | 0.1.0 | draft | infra-backup | ent-baseline@0.1 | 11 (25) |
 
 ## Требования по доменам naming-standard
 
@@ -80,7 +81,7 @@
 | [T-DATA-002](catalog/data/T-DATA-002.md) | Автоматические проверки качества при приёме и преобразовании | ingest | SHOULD | draft |  |  |
 | [T-DATA-003](catalog/data/T-DATA-003.md) | Прослеживаемость происхождения данных (lineage) | warehouse | SHOULD | draft |  |  |
 | [T-DATA-004](catalog/data/T-DATA-004.md) | Версионирование миграций схем БД в системе контроля версий | sql | MUST | draft |  |  |
-| [T-DATA-005](catalog/data/T-DATA-005.md) | Предварительная проверка миграций на совместимость и план восстановления | transform | MUST | draft |  |  |
+| [T-DATA-005](catalog/data/T-DATA-005.md) | Предварительная проверка миграций на совместимость и план восстановления | transform | MUST | draft | infra-backup (MUST) |  |
 | [T-DATA-006](catalog/data/T-DATA-006.md) | Запрет ручных изменений схемы в продуктивных базах данных | sql | MUST | draft |  |  |
 | [T-DATA-007](catalog/data/T-DATA-007.md) | Происхождение, лицензионная чистота и версионирование ИИ-датасетов | data-catalog | MUST | draft |  |  |
 | [T-DATA-008](catalog/data/T-DATA-008.md) | Контроль прав доступа, фильтрация и актуальность баз знаний RAG | docstore | MUST | draft |  |  |
@@ -105,7 +106,7 @@
 | [T-GOV-007](catalog/gov/T-GOV-007.md) | Актуальный репозиторий архитектуры и эталонных моделей | archrepo | MUST | draft |  |  |
 | [T-GOV-008](catalog/gov/T-GOV-008.md) | Фиксация значимых архитектурных решений в формате ADR | adr | MUST | draft |  |  |
 | [T-GOV-009](catalog/gov/T-GOV-009.md) | Регламент технологических экспериментов и вывода в стандарт | catalog | SHOULD | draft |  |  |
-| [T-GOV-010](catalog/gov/T-GOV-010.md) | Система менеджмента качества и регулярные метрики процессов | policy | SHOULD | draft |  |  |
+| [T-GOV-010](catalog/gov/T-GOV-010.md) | Система менеджмента качества и регулярные метрики процессов | policy | SHOULD | draft | infra-backup (SHOULD) |  |
 | [T-GOV-011](catalog/gov/T-GOV-011.md) | Единый реестр рисков ИТ и критерии приемлемости риска | policy | MUST | draft |  |  |
 | [T-GOV-012](catalog/gov/T-GOV-012.md) | Матрица внутренних контролей и применимых внешних требований | audit | MUST | draft |  |  |
 | [T-GOV-013](catalog/gov/T-GOV-013.md) | План независимых проверок и отслеживание замечаний аудита | audit | SHOULD | draft |  |  |
@@ -176,10 +177,11 @@
 | [T-INFRA-002](catalog/infra/T-INFRA-002.md) | Декларативное описание инфраструктуры как кода | compute | MUST | draft |  |  |
 | [T-INFRA-003](catalog/infra/T-INFRA-003.md) | Платформенные шаблоны самообслуживания с базовыми политиками | k8s | SHOULD | draft |  |  |
 | [T-INFRA-004](catalog/infra/T-INFRA-004.md) | Логическая и сетевая изоляция сред разработки, теста и продуктива | storage | MUST | draft |  |  |
-| [T-INFRA-005](catalog/infra/T-INFRA-005.md) | Определение RTO и RPO по критичности бизнес-услуг | backup | MUST | draft |  |  |
-| [T-INFRA-006](catalog/infra/T-INFRA-006.md) | Автоматизированное резервное копирование с защитой копий от удаления | backup | MUST | draft |  |  |
-| [T-INFRA-007](catalog/infra/T-INFRA-007.md) | Регулярные учения по восстановлению с замером фактических RTO/RPO | backup | MUST | draft |  |  |
-| [T-INFRA-008](catalog/infra/T-INFRA-008.md) | Актуальный план непрерывности и аварийного восстановления (DRP) | compute | SHOULD | draft |  |  |
+| [T-INFRA-005](catalog/infra/T-INFRA-005.md) | Определение RTO и RPO по критичности бизнес-услуг | backup | MUST | draft | infra-backup (MUST) |  |
+| [T-INFRA-006](catalog/infra/T-INFRA-006.md) | Автоматизированное резервное копирование с защитой копий от удаления | backup | MUST | draft | infra-backup (MUST) |  |
+| [T-INFRA-007](catalog/infra/T-INFRA-007.md) | Регулярные учения по восстановлению с замером фактических RTO/RPO | backup | MUST | draft | infra-backup (MUST) |  |
+| [T-INFRA-008](catalog/infra/T-INFRA-008.md) | Актуальный план непрерывности и аварийного восстановления (DRP) | compute | SHOULD | draft | infra-backup (SHOULD) |  |
+| [T-INFRA-009](catalog/infra/T-INFRA-009.md) | Защита резервных копий от системы, которая их создаёт | backup | MUST | draft | infra-backup (MUST) | infra-backup#M22, infra-backup#M23 |
 
 ### itsm
 
@@ -213,9 +215,9 @@
 |---|---|---|---|---|---|---|
 | [T-OBS-001](catalog/obs/T-OBS-001.md) | Метрики работы в формате OpenMetrics | metrics | SHOULD | proposed | ent-baseline (SHOULD) |  |
 | [T-OBS-002](catalog/obs/T-OBS-002.md) | Правила оповещения для типовых отказов | alerts | SHOULD | proposed | ent-baseline (SHOULD) |  |
-| [T-OBS-003](catalog/obs/T-OBS-003.md) | Централизованный сбор структурированных логов и распределённых трассировок | logs | MUST | draft |  |  |
+| [T-OBS-003](catalog/obs/T-OBS-003.md) | Централизованный сбор структурированных логов и распределённых трассировок | logs | MUST | draft | infra-backup (MUST) |  |
 | [T-OBS-004](catalog/obs/T-OBS-004.md) | Определение SLI/SLO и эксплуатационных дашбордов | dashboards | SHOULD | draft |  |  |
-| [T-OBS-005](catalog/obs/T-OBS-005.md) | Прогнозирование и контроль мощностей и производительности | metrics | SHOULD | draft |  |  |
+| [T-OBS-005](catalog/obs/T-OBS-005.md) | Прогнозирование и контроль мощностей и производительности | metrics | SHOULD | draft | infra-backup (SHOULD) |  |
 | [T-OBS-006](catalog/obs/T-OBS-006.md) | Фильтрация, дедупликация и корреляция операционных событий | alerts | SHOULD | draft |  |  |
 
 ### sdlc
@@ -260,12 +262,13 @@
 | [T-SEC-019](catalog/sec/T-SEC-019.md) | Регулярная проверка защищённости периметра и устойчивости продуктивных сервисов | vuln | SHOULD | draft |  |  |
 | [T-SEC-020](catalog/sec/T-SEC-020.md) | Непрерывный сбор и корреляция событий безопасности (SIEM) | siem | MUST | draft |  |  |
 | [T-SEC-021](catalog/sec/T-SEC-021.md) | Классификация, триаж и расследование инцидентов ИБ | siem | MUST | draft |  |  |
-| [T-SEC-022](catalog/sec/T-SEC-022.md) | Плейбуки сдерживания, восстановления и коммуникации при инцидентах ИБ | siem | MUST | draft |  |  |
+| [T-SEC-022](catalog/sec/T-SEC-022.md) | Плейбуки сдерживания, восстановления и коммуникации при инцидентах ИБ | siem | MUST | draft | infra-backup (MUST) |  |
 | [T-SEC-023](catalog/sec/T-SEC-023.md) | Разбор уроков и обновление детектов после инцидента ИБ | siem | SHOULD | draft |  |  |
 | [T-SEC-024](catalog/sec/T-SEC-024.md) | Ролевое обучение безопасной разработке для инженеров | scan | SHOULD | draft |  |  |
 | [T-SEC-025](catalog/sec/T-SEC-025.md) | Актуальная база знаний и практических руководств по ИБ | scan | SHOULD | draft |  |  |
 | [T-SEC-026](catalog/sec/T-SEC-026.md) | Регулярная проверка осведомлённости и учебные сценарии | scan | SHOULD | draft |  |  |
 | [T-SEC-027](catalog/sec/T-SEC-027.md) | Оценка и реестр рисков информационной безопасности | vuln | MUST | draft |  |  |
+| [T-SEC-028](catalog/sec/T-SEC-028.md) | Обнаружение шифрования и компрометации данных до удаления резервных копий | siem | MUST | draft | infra-backup (MUST) | infra-backup#M24, infra-backup#M25 |
 
 ## Источники и где они используются
 
